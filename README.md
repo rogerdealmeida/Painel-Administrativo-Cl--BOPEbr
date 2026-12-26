@@ -1,22 +1,35 @@
-# Painel Administrativo Clã BOPEbr
+# Painel de Indicadores | Clã BOPEbr
 
-## Estado desta versão
+## Visão geral
 
-Esta entrega contém o painel público de consulta do Clash of Clans, adaptado para ser servido como página inicial estática pela Vercel.
+Painel estático para acompanhar indicadores de participação, pontuação e evolução dos membros do clã no Clash of Clans.
 
-- Arquivo principal: `index.html`
-- Não requer instalação de dependências ou banco de dados para exibir os dados já incorporados.
-- Não contém telefones dos membros.
-- Os dados exibidos são uma fotografia da planilha usada na geração desta versão. Alterações futuras na planilha não aparecem automaticamente.
+## Conteúdo
 
-## Publicação na Vercel
+- Visão geral dos indicadores do mês selecionado.
+- Filtros por mês e jogador.
+- Ranking mensal e classificação completa.
+- Evolução da pontuação ao longo dos meses disponíveis.
+- Registros por tipo de atividade.
+- Perfil individual com histórico de pontuação.
 
-O projeto está preparado para hospedagem estática: mantenha `index.html` na raiz do repositório e use as configurações automáticas da Vercel, sem comando de build e sem diretório de saída adicional.
+## Arquivos
 
-## Limitação importante
+- `index.html`: aplicação do painel, com HTML, CSS e JavaScript.
+- `Clã BOPEbr Liderança 20251108_002634.jpg`: identidade visual do clã.
 
-A área administrativa com autenticação real, importação persistente de Excel, histórico de versões e restauração ainda não está implementada nesta versão. Não coloque senha no HTML ou JavaScript: isso não protegeria o acesso. Para habilitar essa função será necessário um serviço de autenticação e armazenamento no servidor, ou um fluxo de atualização via GitHub Actions com permissões restritas.
+## Dados e atualização
+
+Os indicadores exibidos são dados incorporados ao HTML a partir da planilha de referência. Portanto, esta versão é uma fotografia dos dados disponíveis no momento da geração. Atualizar a planilha não atualiza o painel automaticamente; é necessário gerar e publicar uma nova versão.
+
+## Publicação
+
+O projeto é estático e pode ser publicado pela Vercel a partir da branch `main`, sem dependências de build ou banco de dados. O repositório GitHub permanece privado; a visibilidade do site é controlada separadamente pela Vercel.
+
+## Segurança e limitações
+
+Esta versão é somente para consulta. Ainda não possui login administrativo, banco de dados, importação de Excel pelo site, trilha de auditoria ou restauração de versões. Não inclua credenciais, senhas ou dados pessoais desnecessários no HTML, pois os dados enviados ao navegador podem ser inspecionados pelos visitantes.
 
 ## Custos
 
-Esta estrutura estática não exige serviços pagos. O uso da Vercel Hobby está sujeito aos limites e termos do plano gratuito. Não habilite recursos pagos nem adicione método de pagamento para este projeto.
+A aplicação estática não exige serviços pagos. A hospedagem depende dos limites e termos vigentes do plano Vercel Hobby. Não habilite recursos pagos para este projeto.

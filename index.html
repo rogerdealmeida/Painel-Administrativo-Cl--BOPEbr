@@ -52,8 +52,4 @@ $('analysis-members').innerHTML=drawAnalysisLine(memberValues,true);
 const penaltyValues=DATA.months.map(m=>({m,v:DATA.rows.filter(r=>r.Mes===m&&(player==='Todos'||r.Nick===player)&&Number(r['Punição']||0)>0).length})),penaltyMax=Math.max(1,...penaltyValues.map(x=>x.v));
 $('analysis-penalties').innerHTML=penaltyValues.map(x=>{const h=Math.max(3,Math.round(x.v/penaltyMax*132));return '<div class="analysis-column"><b>'+x.v+'</b><i style="height:'+h+'px"></i><small>'+x.m.slice(0,3)+'</small></div>'}).join('');
 }
-="height:'+h+'px"></i><small>'+x.m.slice(0,3)+'</small></div>'}).join('');
-const penaltyValues=DATA.months.map(m=>({m,v:DATA.rows.filter(r=>r.Mes===m&&(player==='Todos'||r.Nick===player)&&Number(r['Punição']||0)>0).length})),penaltyMax=Math.max(1,...penaltyValues.map(x=>x.v));
-$('analysis-penalties').innerHTML=penaltyValues.map(x=>{const h=Math.max(3,Math.round(x.v/penaltyMax*132));return '<div class="analysis-column"><b>'+x.v+'</b><i style="height:'+h+'px"></i><small>'+x.m.slice(0,3)+'</small></div>'}).join('');
-}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}$('month').addEventListener('change',render);$('player').addEventListener('change',render);render();</script></body></html>

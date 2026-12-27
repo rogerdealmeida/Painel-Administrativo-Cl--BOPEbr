@@ -132,6 +132,7 @@ $('profile').innerHTML=current?'<h3>'+esc(p)+'</h3><p>Pontos no mês: <b>'+fmt(c
 
 function render(){renderBase();const m=$('month').value,p=$('player').value;const selected=DATA.rows.filter(x=>x.Mes===m&&(p==='Todos'||x.Nick===p));renderAnalysis(m,p,selected);renderAdherence(selected);renderRaidsAndGames(selected);renderIntegrity()}
 function drawAnalysisLine(values,area,percent=false){
+if(!Array.isArray(values)||values.length===0)return '<div class="empty">Sem dados para exibir neste gráfico.</div>';
 const W=680,H=220,L=38,R=16,T=16,B=38,innerW=W-L-R,innerH=H-T-B;
 const max=Math.max(1,...values.map(x=>Number(x.v)||0));
 const pts=values.map((x,i)=>({x:L+(values.length<=1?innerW/2:i*innerW/(values.length-1)),y:T+innerH-(Number(x.v)||0)/max*innerH,v:Number(x.v)||0,m:x.m}));

@@ -30,7 +30,9 @@ const KPI_IMAGES = {
   barbarian: '/src/assets/images/kpi_barbarian_1798472497472.jpg',
   archerQueen: '/src/assets/images/kpi_archer_queen_1798472498207.jpg',
   blueDragon: '/src/assets/images/kpi_blue_dragon_1798472497826.jpg',
-  barbarianKing: '/src/assets/images/kpi_barbarian_king_1798472499026.jpg'
+  barbarianKing: '/src/assets/images/kpi_barbarian_king_1798472499026.jpg',
+  minionPrince: '/src/assets/images/kpi_minion_prince_1798474713289.jpg',
+  royalChampion: '/src/assets/images/kpi_royal_champion_1798474823167.jpg'
 };
 
 const RAID_STAGE_STYLES = [
@@ -464,7 +466,7 @@ function podiumHtml(s) {
   const slots = [
     { row: top[1], cls: 'second', place: '2', img: KPI_IMAGES.archerQueen, isCoc: false },
     { row: top[0], cls: 'first', place: '1', img: KPI_IMAGES.barbarianKing, isCoc: false },
-    { row: top[2], cls: 'third', place: '3', cocKey: 'archer', isCoc: true }
+    { row: top[2], cls: 'third', place: '3', img: KPI_IMAGES.royalChampion, isCoc: false }
   ];
 
   return `<div class="podium-stage">${slots.map(item => {
@@ -690,7 +692,7 @@ function renderOverview(s) {
       title: 'Presença em Guerras',
       value: s.war.active ? pct(s.war.rate) : '—',
       deltaObj: kpi4Delta,
-      img: KPI_IMAGES.barbarianKing,
+      img: KPI_IMAGES.royalChampion,
       glyph: ICONS.shield,
       border: 'rgba(245,158,11,0.68)',
       glow: 'rgba(245,158,11,0.18)',
@@ -847,11 +849,12 @@ function renderOverview(s) {
           : '<div class="empty">Nenhum jogador abaixo da meta de 70% neste mês.</div>'}
       </div>
       <div class="clan-banner-card">
-        <div class="clan-banner-crest">
-          <img src="/Cl%C3%A3%20BOPEbr%20Lideran%C3%A7a%2020251108_002634.jpg" alt="Emblema BOPEbr" onerror="this.style.display='none'">
+        <img class="clan-banner-bg" src="/src/assets/images/clan_banner_coc_1798474031535.jpg" alt="Guerra de Clãs BOPEbr" loading="lazy" decoding="async" onerror="this.style.display='none'">
+        <div class="clan-banner-scrim" aria-hidden="true"></div>
+        <div class="clan-banner-copy">
+          <div class="clan-banner-wordmark">BOPE<span>br</span></div>
+          <div class="clan-banner-motto">FORÇA · UNIÃO · EVOLUÇÃO</div>
         </div>
-        <div class="clan-banner-wordmark">BOPE<span>br</span></div>
-        <div class="clan-banner-motto">FORÇA · UNIÃO · EVOLUÇÃO</div>
       </div>
     </article>
     <p class="note">Todos os números refletem diretamente os registros da planilha Clash Tunado.xlsx (${esc(s.month)}: ${s.players} membros, pontuação máxima ${fmt(s.maxPts)} pts). Meses sem dados na origem (Janeiro, Fevereiro e Maio) não são preenchidos artificialmente.</p>

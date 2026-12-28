@@ -125,13 +125,116 @@ tbody tr:hover{background:#29202a}tbody tr:last-child td{border-bottom:0}
 @media(max-width:1120px){.app{grid-template-columns:215px minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-main,.grid-bottom{grid-template-columns:minmax(0,1fr)}.dist-layout{grid-template-columns:135px minmax(0,1fr)}}
 @media(max-width:720px){.app{display:block}.sidebar{position:relative;width:100%;height:auto;padding:10px 12px;border-right:0;border-bottom:1px solid #38232a}.brand{padding:4px 5px 11px;margin-bottom:8px}.logo{width:42px;height:42px;flex-basis:42px}.brand-name{font-size:16px}.brand small{font-size:8px}.nav-label,.sidebar-foot{display:none}.nav{display:flex;overflow-x:auto;gap:5px;padding-bottom:2px}.nav button{width:auto;min-width:max-content;padding:9px 10px;font-size:10px;gap:7px}.nav-icon{width:auto}.main{padding:16px 12px 22px}.topbar{display:block;margin-bottom:16px}h1{font-size:23px}.filters{justify-content:flex-start;margin-top:14px}.filter{flex:1;min-width:125px}.filter select{width:100%;min-width:0}.status{align-self:end}.kpis{gap:8px}.kpi{padding:13px}.kpi strong{font-size:25px}.kpi-head{font-size:9px}.panel{padding:13px}.section-grid{grid-template-columns:1fr}.dist-layout{grid-template-columns:116px minmax(0,1fr);gap:10px}.donut{width:112px;height:112px}.donut:before{inset:14px}.dist-legend{gap:8px}}
 @media(max-width:390px){.kpis{grid-template-columns:1fr 1fr}.kpi strong{font-size:22px}.dist-layout{grid-template-columns:1fr;justify-items:center}.dist-legend{width:100%}.metric-grid{grid-template-columns:1fr 1fr}}
+
+/* Identidade visual inspirada na referência BOPEbr */
+.app{grid-template-columns:278px minmax(0,1fr)}
+body{background:radial-gradient(ellipse at 76% -12%,#4a0a18 0,#1c0c13 24%,#08090d 68%);background-attachment:fixed}
+.sidebar{padding:16px 14px;background:linear-gradient(180deg,#111116 0%,#09090d 100%);border-right:1px solid #4b1b28;box-shadow:9px 0 34px #0005}
+.brand{padding:7px 9px 18px;margin-bottom:12px;border-bottom:1px solid #49212b}
+.brand-top{align-items:center;gap:14px}
+.logo{width:74px;height:74px;flex:0 0 74px;border-radius:50%;border:2px solid #e52d49;background:radial-gradient(circle at 50% 42%,#36101a 0,#130d13 66%,#08090d 100%);box-shadow:0 0 0 5px #5d142633,0 0 27px #ec163d55;color:#fff;font-size:42px;letter-spacing:0}
+.logo span{filter:drop-shadow(0 0 6px #ff5267);line-height:1}
+.brand-name{font-size:21px;letter-spacing:-.6px}
+.brand small{font-size:9px;letter-spacing:1px;color:#ded2d7}
+.brand-caption{margin:13px 0 0;text-align:center;color:#ff778a;font-size:9px;font-weight:850;letter-spacing:2px}
+.nav-label{padding:13px 12px 8px;color:#85818d}
+.nav{gap:3px}
+.nav button{padding:12px 12px;border-radius:9px;font-size:12px}
+.nav button.active{background:linear-gradient(100deg,#650f22,#310d16);box-shadow:inset 3px 0 #ff405e,0 0 19px #e5092720}
+.sidebar-foot{background:linear-gradient(145deg,#2a1019,#111116);border-color:#672437}
+.main{padding:21px clamp(17px,2vw,31px) 24px}
+.topbar{align-items:center;margin-bottom:18px}
+.eyebrow{font-size:10px;letter-spacing:2.3px}
+h1{font-size:29px;font-weight:900;letter-spacing:-.8px}
+.subtitle{font-size:11px}
+.filters{gap:8px}
+.status{border-radius:8px;background:#102319;box-shadow:0 0 15px #35d58a12}
+.kpis{gap:12px;margin-bottom:13px}
+.kpi{min-height:128px;padding:16px 17px;background:linear-gradient(145deg,#1d2029 0%,#10131a 100%);border:1px solid #3d4859;border-radius:13px;box-shadow:0 10px 28px #0005,inset 0 1px #ffffff09}
+.kpi:nth-child(1),.kpi:nth-child(2){border-color:#244f7d}
+.kpi:nth-child(3){border-color:#3c5848}
+.kpi:nth-child(4){border-color:#6b5030}
+.kpi strong{font-size:29px;margin:10px 0 5px}
+.kpi:nth-child(4) strong{font-size:23px}
+.kpi-symbol{width:34px;height:34px;border-radius:10px;font-size:19px;background:#ffffff0c}
+.panel{background:linear-gradient(145deg,#1c1e27 0%,#101117 100%);border:1px solid #414452;border-radius:13px;box-shadow:0 10px 26px #0005,inset 0 1px #ffffff0a;padding:16px}
+.panel-head{margin-bottom:13px}
+.panel h2{font-size:14px;letter-spacing:.15px}
+.panel-sub{font-size:10px}
+.grid-main{grid-template-columns:minmax(0,1.18fr) minmax(340px,.82fr);gap:13px;margin-bottom:13px}
+.grid-main>.panel{min-height:340px}
+.performance-chart{height:auto;min-height:260px}
+.performance-chart .gridline{stroke:#303a48;stroke-dasharray:3 5}
+.performance-chart .trend-line{fill:none;stroke:#27aeff;stroke-width:3.8;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1200;stroke-dashoffset:1200;animation:drawTrend 1.45s cubic-bezier(.2,.7,.2,1) forwards}
+.performance-chart .trend-dot{fill:#1bb1ff;stroke:#e3f5ff;stroke-width:1.8;filter:drop-shadow(0 0 5px #168fff);transform-box:fill-box;transform-origin:center;animation:dotPop .55s cubic-bezier(.2,.8,.2,1) both}
+.performance-chart .line-label{fill:#f2f6ff;font-size:11px;font-weight:850}
+.performance-chart .bar-label{fill:#fff;font-size:11px;font-weight:850}
+.chart-column rect{transform-box:fill-box;transform-origin:center bottom;animation:columnRise .9s cubic-bezier(.2,.75,.2,1) both}
+.chart-column:nth-of-type(2) rect{animation-delay:.08s}.chart-column:nth-of-type(3) rect{animation-delay:.16s}.chart-column:nth-of-type(4) rect{animation-delay:.24s}.chart-column:nth-of-type(5) rect{animation-delay:.32s}.chart-column:nth-of-type(6) rect{animation-delay:.4s}.chart-column:nth-of-type(7) rect{animation-delay:.48s}.chart-column:nth-of-type(8) rect{animation-delay:.56s}.chart-column:nth-of-type(9) rect{animation-delay:.64s}
+.legend{gap:16px;margin-top:2px;font-size:10px}
+.legend i{width:9px;height:9px;box-shadow:0 0 8px currentColor}
+.legend span:first-child i{background:#23a9ff!important}.legend span:last-child i{background:#ff9e21!important}
+.podium{min-height:248px;padding:13px 4px 0;align-items:end;gap:10px;background:radial-gradient(ellipse at 50% 55%,#4b1421 0,#20121a 42%,transparent 76%);border-radius:12px}
+.podium-avatar{width:56px;height:56px;background:linear-gradient(145deg,#343846,#10121a);border-color:#788092;color:#fff;box-shadow:0 4px 15px #0008}
+.podium-person.first .podium-avatar{width:68px;height:68px;border-color:#f2c15c;color:#ffe08c;background:linear-gradient(145deg,#60431d,#17151a);box-shadow:0 0 22px #f0b83d44}
+.podium-person.first .podium-avatar:before{content:"♛";position:absolute;transform:translateY(-38px);font-size:21px;color:#ffda78;text-shadow:0 0 10px #ffb933}
+.podium-person{position:relative;z-index:1}
+.podium-name{font-size:11px}
+.podium-rate{font-size:11px}
+.podium-base{border-color:#6e5d3c;background:linear-gradient(180deg,#6a4b20,#221b16);color:#ffdc8a;font-size:25px}
+.podium-person.third .podium-base{background:linear-gradient(180deg,#653c31,#211717);color:#f1b6a3}
+.podium-person:not(.first):not(.third) .podium-base{background:linear-gradient(180deg,#384b67,#151b27);color:#bfd9ff}
+.overview-bottom{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr) minmax(0,.92fr);gap:13px}
+.overview-bottom>.panel{min-height:228px}
+.activity-feed{display:grid;gap:2px}
+.activity-feed-row{display:grid;grid-template-columns:27px minmax(0,1fr) auto;gap:9px;align-items:center;padding:8px 0;border-bottom:1px solid #2d333e;animation:fadeSlide .55s ease both;animation-delay:var(--feed-delay)}
+.activity-feed-row:last-child{border-bottom:0}
+.feed-icon{width:25px;height:25px;border-radius:50%;display:grid;place-items:center;color:var(--feed-color);background:color-mix(in srgb,var(--feed-color) 16%,transparent);border:1px solid color-mix(in srgb,var(--feed-color) 42%,transparent);font-weight:900}
+.feed-copy{min-width:0}.feed-copy strong{display:block;font-size:11px}.feed-copy small{display:block;margin-top:2px;color:#969eaa;font-size:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.activity-feed-row>b{font-size:10px;color:var(--feed-color)}
+.feed-track{height:4px;margin-top:6px;background:#30333d;border-radius:9px;overflow:hidden}
+.feed-track i{display:block;width:var(--feed-width);height:100%;background:var(--feed-color);border-radius:9px;transform-origin:left;animation:fillGrow .9s cubic-bezier(.2,.7,.2,1) both}
+.dist-layout{grid-template-columns:126px minmax(0,1fr);gap:13px}
+.donut{width:122px;height:122px;box-shadow:0 0 22px #0008,inset 0 0 10px #ffffff12;border:1px solid #ffffff16}
+.donut:before{inset:15px;background:#141820}
+.donut.animated-donut{animation:donutEnter .95s cubic-bezier(.2,.75,.2,1) both}
+.donut-center strong{font-size:27px}
+.dist-legend{gap:13px}
+.dist-row{grid-template-columns:9px minmax(0,1fr) auto;gap:7px;font-size:9px}
+.dist-row span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.raid-month-chart{height:156px;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));align-items:end;gap:8px;padding:10px 1px 0;border-bottom:1px solid #424450}
+.raid-month-column{height:100%;min-width:0;display:grid;grid-template-rows:18px 1fr 20px;justify-items:center;align-items:end;gap:4px;animation:fadeSlide .4s ease both;animation-delay:var(--column-delay)}
+.raid-month-column b{font-size:9px;color:#e8e5f2}
+.raid-month-column i{width:min(26px,72%);height:var(--column-height);min-height:3px;display:block;align-self:end;border-radius:6px 6px 1px 1px;background:linear-gradient(180deg,#b76aff,#6d2acb);box-shadow:0 0 13px #8b40e833;transform-origin:bottom;animation:columnRise .95s cubic-bezier(.2,.75,.2,1) both;animation-delay:var(--column-delay)}
+.raid-month-column small{font-size:9px;color:#a9aab8}
+.overview-footer{margin-top:13px;display:flex;align-items:center;gap:24px;flex-wrap:wrap;padding:12px 16px;border:1px solid #4b2833;border-radius:11px;background:linear-gradient(90deg,#271018,#11151d 48%,#190e15);color:#b7bfcc;font-size:10px}
+.overview-footer span{display:flex;align-items:center;gap:6px}.overview-footer b{color:#fff;font-size:11px}
+.footer-dot{width:7px;height:7px;border-radius:50%;background:#43ce85;box-shadow:0 0 9px #43ce85}
+.kpi{animation:fadeSlide .55s cubic-bezier(.2,.7,.2,1) both}
+.kpi:nth-child(2){animation-delay:.07s}.kpi:nth-child(3){animation-delay:.14s}.kpi:nth-child(4){animation-delay:.21s}
+.view.active .panel{animation:fadeSlide .5s cubic-bezier(.2,.7,.2,1) both}
+.view.active .panel:nth-child(2){animation-delay:.06s}.view.active .panel:nth-child(3){animation-delay:.12s}
+.fill{transform-origin:left;animation:fillGrow 1.05s cubic-bezier(.2,.7,.2,1) both}
+.chart .line{stroke-dasharray:1200;stroke-dashoffset:1200;animation:drawTrend 1.4s ease forwards}
+.chart .dot{transform-box:fill-box;transform-origin:center;animation:dotPop .55s ease both}
+@keyframes fillGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes columnRise{from{transform:scaleY(0);opacity:.3}to{transform:scaleY(1);opacity:1}}
+@keyframes drawTrend{to{stroke-dashoffset:0}}
+@keyframes dotPop{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes donutEnter{from{transform:rotate(-32deg) scale(.72);opacity:0}to{transform:rotate(0) scale(1);opacity:1}}
+@keyframes fadeSlide{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:1120px){.app{grid-template-columns:228px minmax(0,1fr)}.overview-bottom{grid-template-columns:repeat(2,minmax(0,1fr))}.overview-bottom>.panel:last-child{grid-column:1/-1}}
+@media(max-width:720px){.app{display:block}.sidebar{position:relative;width:100%;height:auto;padding:10px 12px;border-right:0;border-bottom:1px solid #38232a}.brand{padding:4px 5px 11px;margin-bottom:8px}.logo{width:43px;height:43px;flex-basis:43px;font-size:27px}.brand-caption{display:none}.brand-name{font-size:16px}.brand small{font-size:8px}.nav-label,.sidebar-foot{display:none}.nav{display:flex;overflow-x:auto;gap:5px;padding-bottom:2px}.nav button{width:auto;min-width:max-content;padding:9px 10px;font-size:10px;gap:7px}.nav-icon{width:auto}.main{padding:16px 12px 22px}.topbar{display:block;margin-bottom:16px}h1{font-size:23px}.filters{justify-content:flex-start;margin-top:14px}.filter{flex:1;min-width:125px}.filter select{width:100%;min-width:0}.status{align-self:end}.grid-main{grid-template-columns:minmax(0,1fr)}.grid-main>.panel{min-height:0}.overview-bottom{grid-template-columns:1fr}.overview-bottom>.panel:last-child{grid-column:auto}.dist-layout{grid-template-columns:116px minmax(0,1fr);gap:10px}.donut{width:112px;height:112px}.donut:before{inset:14px}.dist-legend{gap:8px}.podium{min-height:210px}.overview-footer{gap:12px;padding:10px}.raid-month-chart{grid-template-columns:repeat(9,minmax(24px,1fr));gap:5px;overflow-x:auto}}
+@media(max-width:390px){.kpis{grid-template-columns:1fr 1fr}.kpi strong{font-size:22px}.dist-layout{grid-template-columns:1fr;justify-items:center}.dist-legend{width:100%}.metric-grid{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <div class="app">
 <aside class="sidebar">
   <div class="brand">
-    <div class="brand-top"><div class="logo">BOPE</div><div><div class="brand-name">CLÃ BOPE<span>br</span></div><small>JUNTOS SOMOS MAIS FORTES</small></div></div>
+    <div class="brand-top"><div class="logo"><span>☠</span></div><div><div class="brand-name">CLÃ BOPE<span>br</span></div><small>JUNTOS SOMOS MAIS FORTES</small></div></div>
+    <div class="brand-caption">FORÇA · UNIÃO · EVOLUÇÃO</div>
   </div>
   <div class="nav-label">Painel administrativo</div>
   <nav class="nav" aria-label="Navegação do dashboard">
@@ -220,8 +323,10 @@ function playerFilterOptions(){
  if([...p.options].some(o=>o.value===previous))p.value=previous;
 }
 function monthlyTrend(){
+ const selectedPlayer=$('player').value;
  return DATA.months.map(m=>{
- const rows=monthRows(m),values=rows.map(adherenceOf).filter(v=>v!==null);
+ const rows=monthRows(m).filter(r=>selectedPlayer==='Todos'||String(r.Nick||'')===selectedPlayer);
+ const values=rows.map(adherenceOf).filter(v=>v!==null);
  const raids=rows.reduce((n,r)=>n+raidCount(r),0);
  const players=rows.length;
  return {month:m,adherence:average(values),raids,raidRate:players?raids/(players*4)*100:null,players,points:rows.reduce((n,r)=>n+scoreOf(r),0)};
@@ -250,40 +355,70 @@ function podium(s){
  const layout=[top[1],top[0],top[2]];
  return '<div class="podium">'+layout.map((r,i)=>r?'<div class="podium-person '+(i===1?'first':i===2?'third':'')+'"><div class="podium-avatar">'+esc(String(r.Nick||'?').slice(0,2).toUpperCase())+'</div><div class="podium-name" title="'+esc(r.Nick)+'">'+esc(r.Nick||'Sem Nick')+'</div><div class="podium-rate">'+pct(adherenceOf(r))+'</div><div class="podium-base">'+(i===1?'1':i===0?'2':'3')+'º</div></div>':'<div></div>').join('')+'</div>';
 }
+function comboChart(data){
+ const valid=data.filter(x=>x.adherence!==null);
+ if(!data.length)return '<div class="empty">Sem dados para este gráfico.</div>';
+ const W=760,H=300,L=48,R=20,T=28,B=48,innerW=W-L-R,innerH=H-T-B;
+ const maxRaids=Math.max(1,...data.map(x=>x.raids||0));
+ const step=innerW/data.length,barW=Math.min(48,step*.48);
+ const grid=[0,25,50,75,100].map(v=>{
+  const y=T+innerH-v/100*innerH;
+  return '<line class="gridline" x1="'+L+'" y1="'+y+'" x2="'+(W-R)+'" y2="'+y+'"/><text x="'+(L-10)+'" y="'+(y+4)+'" text-anchor="end">'+v+'%</text>';
+ }).join('');
+ const bars=data.map((d,i)=>{
+  const x=L+step*i+step/2-barW/2;
+  const h=d.raids?Math.max(3,d.raids/maxRaids*innerH*.52):2;
+  const y=T+innerH-h;
+  return '<g class="chart-column"><rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+barW.toFixed(1)+'" height="'+h.toFixed(1)+'" rx="7" fill="url(#raidGradient)"/><text x="'+(x+barW/2).toFixed(1)+'" y="'+(y-9).toFixed(1)+'" text-anchor="middle" class="bar-label">'+d.raids+'</text><text x="'+(L+step*i+step/2).toFixed(1)+'" y="'+(H-14)+'" text-anchor="middle">'+esc(d.month.slice(0,3))+'</text></g>';
+ }).join('');
+ const pts=valid.map(d=>{
+  const i=data.indexOf(d),x=L+step*i+step/2,y=T+innerH-(d.adherence/100)*innerH;
+  return {x,y,d};
+ });
+ const path=pts.map((p,i)=>(i?'L':'M')+p.x.toFixed(1)+','+p.y.toFixed(1)).join(' ');
+ const line=pts.length?'<path class="trend-line" d="'+path+'"/>'+pts.map(p=>'<circle class="trend-dot" cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="6"><title>'+esc(p.d.month)+': '+pct(p.d.adherence)+'</title></circle><text class="line-label" x="'+p.x.toFixed(1)+'" y="'+(p.y-15).toFixed(1)+'" text-anchor="middle">'+fmt(p.d.adherence)+'%</text>').join(''):'';
+ return '<svg class="chart performance-chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Evolução mensal da aderência e das participações em raides"><defs><linearGradient id="raidGradient" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#ffad27"/><stop offset="100%" stop-color="#e56b08"/></linearGradient></defs>'+grid+bars+line+'</svg>';
+}
+function activityFeed(items){
+ return '<div class="activity-feed">'+items.map((x,i)=>'<div class="activity-feed-row" style="--feed-color:'+x.color+';--feed-delay:'+(i*90)+'ms"><span class="feed-icon">'+x.symbol+'</span><div class="feed-copy"><strong>'+x.name+'</strong><small>'+x.detail+'</small><div class="feed-track"><i style="--feed-width:'+Math.max(0,Math.min(100,x.rate||0))+'%"></i></div></div><b>'+ (x.active?pct(x.rate):'—') +'</b></div>').join('')+'</div>';
+}
+function raidMonthlyChart(data){
+ const max=Math.max(1,...data.map(x=>x.raids||0));
+ return '<div class="raid-month-chart">'+data.map((d,i)=>{
+  const h=d.raids?Math.max(4,d.raids/max*100):2;
+  return '<div class="raid-month-column" style="--column-height:'+h+'%;--column-delay:'+(i*80)+'ms"><b>'+d.raids+'</b><i></i><small>'+esc(d.month.slice(0,3))+'</small></div>';
+ }).join('')+'</div>';
+}
 function renderOverview(s){
  const trend=monthlyTrend();
- const activities=[
-  {name:'Guerras',count:s.war.count,total:s.war.opportunities,rate:s.war.rate,active:s.war.active,color:'#e64b61'},
-  {name:'Raides',count:s.raidActivity.count,total:s.raidActivity.opportunities,rate:s.raidActivity.rate,active:s.raidActivity.active,color:'#399cff'},
-  {name:'Jogos de clã',count:s.games.count,total:s.games.opportunities,rate:s.games.rate,active:s.games.active,color:'#9f67f4'},
-  {name:'Evento especial',count:s.event.count,total:s.event.opportunities,rate:s.event.rate,active:s.event.active,color:'#e7cf50'}
- ];
  const groups=s.groups.map(g=>({name:g.name,count:g.count,share:s.players?g.count/s.players*100:0,color:g.color}));
  const total=groups.reduce((n,g)=>n+g.share,0);
  const stops=[];let acc=0;groups.forEach(g=>{const next=acc+(total?g.share/total*100:0);stops.push(g.color+' '+acc+'% '+next+'%');acc=next;});
  const donutStyle='background:conic-gradient('+(total?stops.join(','):'#383842 0 100%')+')';
  const best=s.top;
- const insights=[];
- if(best)insights.push({symbol:'1',title:'Líder de pontuação',desc:best.Nick+' · '+fmt(scoreOf(best))+' pontos e '+pct(adherenceOf(best))+' de aderência.'});
- const perfect=s.rows.filter(r=>adherenceOf(r)!==null&&adherenceOf(r)>=99.9);
- insights.push({symbol:'✓',title:'Aderência máxima',desc:perfect.length+' jogador(es) atingiram 100% neste mês.'});
- insights.push({symbol:'4',title:'Raides completas',desc:s.rows.filter(r=>raidCount(r)===4).length+' jogador(es) participaram das quatro etapas.'});
- insights.push({symbol:'↗',title:'Participação em raides',desc:s.raidRate===null?'Sem oportunidades registradas.':pct(s.raidRate)+' das quatro oportunidades por jogador.'});
+ const recent=[
+  {symbol:'✓',name:'Guerras',detail:s.war.active?s.war.count+' participações em '+s.war.opportunities+' oportunidades':'Não previstas neste mês',rate:s.war.rate,color:'#399cff',active:s.war.active},
+  {symbol:'✣',name:'Raides',detail:s.raidActivity.count+' participações em '+s.raidActivity.opportunities+' oportunidades',rate:s.raidActivity.rate,color:'#ff9e21',active:s.raidActivity.active},
+  {symbol:'◈',name:'Jogos de clã',detail:s.games.active?s.games.count+' de '+s.games.opportunities+' jogadores':'Não previstos neste mês',rate:s.games.rate,color:'#9f67f4',active:s.games.active},
+  {symbol:'★',name:'Evento especial',detail:s.event.active?s.event.count+' participações registradas':'Não previsto neste mês',rate:s.event.rate,color:'#43ce85',active:s.event.active}
+ ];
  $('view-overview').innerHTML=
  '<div class="kpis">'+
- kpi('Jogadores no mês',fmt(s.players),'Registros do mês selecionado','♟','#ff5267')+
- kpi('Pontuação total',fmt(s.points),'Soma dos pontos recalculados','▥','#399cff')+
- kpi('Aderência média',pct(s.avg),'Pontuação sobre o máximo mensal','◎','#43ce85')+
- kpi('Participações em raides',fmt(s.raids),s.slots+' oportunidades · '+pct(s.raidRate),'✣','#f1b83d')+
+ kpi('Total de jogadores',fmt(s.players),'Jogadores com registro no mês','♟','#399cff')+
+ kpi('Total de raides',fmt(s.raids),s.slots+' oportunidades · '+pct(s.raidRate),'▦','#399cff')+
+ kpi('Aderência média',pct(s.avg),'Desempenho médio do mês','🏆','#43ce85')+
+ kpi('Top jogador',best?(best.Nick||'Sem Nick'):'—',best?pct(adherenceOf(best))+' de aderência · '+fmt(scoreOf(best))+' pts':'Sem registros','♛','#f1b83d')+
  '</div>'+
  '<div class="grid-main">'+
- panel('Evolução do desempenho','Aderência média mensal de todos os registros', '<div class="chart-wrap">'+lineSvg(trend,'adherence','#ff5267',v=>fmt(v)+'%',0,100)+'</div><div class="legend"><span><i style="--c:#ff5267"></i>Aderência média</span></div>')+
- panel('Ranking do clã','Destaques por pontuação e aderência',podium(s),'<button class="link-btn" data-go="ranking">Ver ranking →</button>')+
+ panel('Evolução do desempenho','Aderência média e participações em raides por mês','<div class="chart-wrap">'+comboChart(trend)+'</div><div class="legend"><span><i style="--c:#23a9ff"></i>Aderência</span><span><i style="--c:#ff9e21"></i>Raides realizadas</span></div>')+
+ panel('Ranking do clã','Destaques do mês · pontuação e aderência',podium(s),'<button class="link-btn" data-go="ranking">Ver ranking →</button>')+
  '</div>'+
- '<div class="grid-bottom">'+
- panel('Atividades do mês','Participações registradas ÷ oportunidades previstas',barRows(activities.map(a=>({...a,value:a.active?a.count+'/'+a.total+' · '+pct(a.rate):'Não prevista'}))))+
- panel('Distribuição de aderência','Faixas de desempenho no mês selecionado','<div class="dist-layout"><div class="donut" style="'+donutStyle+'"><div class="donut-center"><strong>'+s.players+'</strong><small>jogadores</small></div></div><div class="dist-legend">'+groups.map(g=>'<div class="dist-row" style="--c:'+g.color+'"><i></i><span>'+g.name+' ('+GROUPS.find(x=>x.name===g.name).range+')</span><b>'+g.count+' · '+pct(g.share)+'</b></div>').join('')+'</div></div>')+
- '</div><div style="margin-top:14px">'+panel('Destaques do mês','Indicadores extraídos dos registros disponíveis','<div class="insight-list">'+insights.map(i=>'<div class="insight"><div class="insight-mark">'+i.symbol+'</div><div><strong>'+i.title+'</strong><small>'+i.desc+'</small></div></div>').join('')+'</div>')+'</div>';
+ '<div class="overview-bottom">'+
+ panel('Atividades do mês','Resumo de participação nas atividades',activityFeed(recent))+
+ panel('Distribuição de aderência','Jogadores por faixa de desempenho','<div class="dist-layout"><div class="donut animated-donut" style="'+donutStyle+'"><div class="donut-center"><strong>'+s.players+'</strong><small>jogadores</small></div></div><div class="dist-legend">'+groups.map(g=>'<div class="dist-row" style="--c:'+g.color+'"><i></i><span>'+g.name+' ('+GROUPS.find(x=>x.name===g.name).range+')</span><b>'+g.count+' · '+pct(g.share)+'</b></div>').join('')+'</div></div>')+
+ panel('Raides e jogos de clã','Participações mensais · quatro etapas por jogador',raidMonthlyChart(trend))+
+ '</div>'+
+ '<div class="overview-footer"><span><i class="footer-dot"></i> Dados carregados da planilha</span><span>Jogadores no mês: <b>'+s.players+'</b></span><span>Raides: <b>'+s.raids+'/'+s.slots+'</b></span><span>Aderência média: <b>'+pct(s.avg)+'</b></span></div>';
 }
 function renderActivities(s){
  const groups=[

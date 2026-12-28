@@ -1301,6 +1301,101 @@ tbody tr:last-child td{border-bottom:0}
 }
 </style>
 
+<style id="bopebr-mobile-consistency">
+/* No celular, preservar a identidade visual do desktop.
+   A navegação vira um menu lateral recolhível; os dados apenas se reorganizam. */
+.menu-toggle{
+ display:none;width:38px;height:38px;flex:0 0 38px;align-items:center;justify-content:center;
+ flex-direction:column;gap:4px;border:1px solid #46556d;border-radius:8px;
+ background:#172438;color:#fff
+}
+.menu-toggle span{display:block;width:16px;height:2px;border-radius:2px;background:#edb943}
+.nav-backdrop{display:none}
+@media(max-width:720px){
+ .app{display:block;min-height:100vh}
+ .sidebar{
+  position:fixed;inset:0 auto 0 0;width:min(84vw,300px);height:100dvh;max-height:none;
+  overflow-y:auto;z-index:60;display:flex;flex-direction:column;padding:16px 13px;
+  border-right:1px solid #3e2a35;border-bottom:0;border-radius:0;
+  background:linear-gradient(180deg,#101722 0%,#090f19 100%);
+  box-shadow:16px 0 42px #0009;transform:translateX(-105%);
+  transition:transform .24s ease;overscroll-behavior:contain
+ }
+ .sidebar.is-open{transform:translateX(0)}
+ .brand{
+  display:grid;justify-items:center;grid-template-columns:1fr;grid-template-rows:auto auto auto;
+  gap:0;padding:7px 6px 16px;margin:0 0 11px;border-bottom:1px solid #354052;text-align:center
+ }
+ .brand-top{grid-column:auto;grid-row:auto;display:flex;justify-content:center;flex:initial}
+ .logo.logo-image{
+  width:82px;height:82px;flex:0 0 82px;border-radius:50%;
+  border:2px solid var(--gold);background:radial-gradient(circle,#26354a,#0b1422 72%);
+  box-shadow:0 0 0 4px #edb94319,0 0 25px #edb94335
+ }
+ .brand-name{grid-column:auto;grid-row:auto;margin-top:7px;font-size:24px}
+ .brand-caption{grid-column:auto;grid-row:auto;display:block;margin-top:6px;font-size:10px;letter-spacing:.7px}
+ .nav-label,.nav-group-title{display:block}
+ .nav{display:grid;gap:4px;overflow:visible;padding:0}
+ .nav button{
+  flex:initial;width:100%;min-width:0;min-height:37px;padding:8px 9px;
+  border-radius:8px;font-size:11px;gap:10px
+ }
+ .nav-icon{width:22px;height:22px;flex:0 0 22px}
+ .nav-icon svg{width:18px;height:18px}
+ .sidebar-foot{display:block;margin-top:auto}
+ .menu-toggle{display:flex}
+ .nav-backdrop{
+  display:block;position:fixed;inset:0;z-index:55;width:100%;height:100%;
+  padding:0;border:0;border-radius:0;background:#020713b8;
+  opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s,visibility .2s
+ }
+ .nav-backdrop.is-visible{opacity:1;visibility:visible;pointer-events:auto}
+ body.menu-open{overflow:hidden}
+ .main{width:100%;min-width:0;padding:11px 10px 18px}
+ .topbar{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-items:start;margin-bottom:10px;padding-bottom:9px}
+ .page-heading{display:flex;align-items:center;gap:9px;min-width:0}
+ .page-heading>div{min-width:0}
+ h1{font-size:21px}
+ .subtitle{font-size:10px}
+ .header-filters{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .header-filters .filter{min-width:0}
+ .header-filters select{width:100%;min-width:0;padding:9px 8px;font-size:11px}
+ .header-filters .status{grid-column:1/-1;justify-self:start;padding:7px 9px}
+ .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:9px}
+ .kpi{padding:10px;border-radius:10px}
+ .kpi strong{font-size:21px}
+ .kpi-head{font-size:8px}
+ .kpi-symbol{width:27px;height:27px;font-size:14px}
+ .panel{padding:11px;border-radius:10px}
+ .panel-head{align-items:flex-start;gap:7px}
+ .panel h2{font-size:12px}
+ .grid-main.overview-mid,.overview-lower,.section-grid{grid-template-columns:minmax(0,1fr);gap:8px}
+ .overview-mid>.panel,.overview-lower>.panel,.overview-lower>.panel:last-child{grid-column:1/-1;min-height:0}
+ .performance-chart{min-height:0;max-height:none}
+ .podium{min-height:190px}
+ .overview-distribution{grid-template-columns:91px minmax(0,1fr);gap:8px}
+ .overview-donut{width:88px;height:88px}
+ .overview-donut:before{inset:11px}
+ .overview-dist-legend{gap:7px}
+ .raid-rate-chart{grid-template-columns:repeat(9,minmax(42px,1fr));gap:6px;overflow-x:auto;overscroll-behavior-x:contain}
+ .table-wrap{max-width:100%;overflow-x:auto}
+ .table-wrap table{min-width:620px}
+ .overview-alerts table{min-width:660px}
+}
+@media(max-width:380px){
+ .main{padding-left:8px;padding-right:8px}
+ .kpi{padding:8px}
+ .kpi strong{font-size:19px}
+ .kpi-head{letter-spacing:.35px}
+ .overview-distribution{grid-template-columns:1fr;justify-items:center}
+ .overview-dist-legend{width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+ .sidebar{transition:none}
+ .nav-backdrop{transition:none}
+}
+</style>
+
 </head>
 <body>
 <div class="app"><aside class="sidebar" id="sidebar"><div class="brand"><div class="brand-top"><div class="logo logo-image"><img src="./Cl%C3%A3%20BOPEbr%20Lideran%C3%A7a%2020251108_002634.jpg" alt="Emblema BOPEbr"></div></div><div class="brand-name">BOPE<span>br</span></div><div class="brand-caption">Juntos somos<br>mais fortes</div></div><div class="nav-label">NAVEGAÇÃO</div><nav class="nav" aria-label="Navegação do dashboard">

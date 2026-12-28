@@ -752,7 +752,7 @@ async function loadData(){
  const m=$('month');m.innerHTML='';
  DATA.months.forEach(month=>{const o=document.createElement('option');o.value=month;o.textContent=month;m.append(o)});
  m.value=DATA.months.includes('Dezembro')?'Dezembro':DATA.months[DATA.months.length-1];
- playerFilterOptions();$('status-text').textContent=DATA.rows.length+' registros carregados';
+ playerFilterOptions();syncFilterSummary();$('status-text').textContent=DATA.rows.length+' registros carregados';
  render();goTab(location.hash.slice(1)||'overview',false);
 }
 document.querySelectorAll('.nav [data-tab]').forEach(b=>b.addEventListener('click',()=>goTab(b.dataset.tab)));

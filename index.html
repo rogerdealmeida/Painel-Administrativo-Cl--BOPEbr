@@ -1039,7 +1039,7 @@ select{min-width:126px;padding:7px 9px;border-radius:4px;background:#111925;bord
  .overview-donut{width:92px;height:92px}
 }
 
-</style>
+.supercell-icon{display:block;width:100%;height:100%;max-width:34px;max-height:34px;object-fit:contain;filter:drop-shadow(0 2px 4px #0008)}.kpi-symbol{overflow:visible;background:transparent!important;padding:0!important}.kpi-symbol .supercell-icon{width:31px;height:31px;max-width:31px;max-height:31px}.feed-icon{display:grid;place-items:center;overflow:visible;background:transparent!important}.feed-icon .supercell-icon{width:27px;height:27px;max-width:27px;max-height:27px}</style>
 </head>
 <body>
 <div class="app"><aside class="sidebar" id="sidebar"><div class="brand"><div class="brand-top"><div class="logo logo-image"><img src="./Cl%C3%A3%20BOPEbr%20Lideran%C3%A7a%2020251108_002634.jpg" alt="Emblema BOPEbr"></div></div><div class="brand-name">BOPE<span>br</span></div><div class="brand-caption">Juntos somos<br>mais fortes</div></div><div class="nav-label">NAVEGAÇÃO</div><nav class="nav" aria-label="Navegação do dashboard">
@@ -1148,9 +1148,18 @@ function lineSvg(data,key,color,format,min=0,maxOverride=null){
  return '<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img"><defs><linearGradient id="lineArea" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="'+color+'" stop-opacity=".16"/><stop offset="100%" stop-color="'+color+'" stop-opacity="0"/></linearGradient></defs>'+grid+'<path d="'+path+' L'+pts[pts.length-1].x+','+(T+innerH)+' L'+pts[0].x+','+(T+innerH)+' Z" fill="url(#lineArea)"/><path class="line" d="'+path+'"/>'+dots+labels+'</svg>';
 }
 function barRows(items){return '<div class="bar-list">'+items.map(x=>'<div class="bar-row"><span class="bar-label">'+esc(x.name)+'</span><div class="track"><div class="fill" style="--w:'+Math.max(0,Math.min(100,x.rate||0))+'%;background:linear-gradient(90deg,'+(x.color||'#9d1028')+','+(x.color||'#ff5267')+')"></div></div><span class="bar-value">'+(x.active===false?'Não prevista':esc(x.value??(x.count+'/'+x.total+' · '+pct(x.rate))))+'</span></div>').join('')+'</div>';}
+
+const SUPERCELL_ICON_FILES={Barbarian:'Icon_HV_Barbarian.png',Archer:'Icon_HV_Archer.png',Wizard:'Icon_HV_Wizard.png',Dragon:'Icon_HV_Dragon.png',HogRider:'Icon_HV_Hog_Rider.png',Pekka:'Icon_HV_P.E.K.K.A.png',BarbarianKing:'Icon_HV_Hero_Barbarian_King.png',ArcherQueen:'Icon_HV_Hero_Archer_Queen.png',GrandWarden:'Icon_HV_Hero_Grand_Warden.png',RoyalChampion:'Icon_HV_Hero_Royal_Champion.png'};
+const SUPERCELL_ICON_DATA={};
+async function loadSupercellAssets(){await Promise.all(Object.entries(SUPERCELL_ICON_FILES).map(async([key,file])=>{try{const response=await fetch('./assets/supercell/'+file+'.b64');if(!response.ok)throw new Error('HTTP '+response.status);const data=(await response.text()).trim();if(data)SUPERCELL_ICON_DATA[key]='data:image/png;base64,'+data;}catch(error){console.warn('Ícone do Fan Kit indisponível:',file,error);}}));}
+function supercellImage(key,alt,extra=''){const src=SUPERCELL_ICON_DATA[key];return src?'<img class="supercell-icon '+extra+'" src="'+src+'" alt="'+esc(alt||'')+'" loading="eager">':'';}
+function supercellIconForKpi(title){const map={'Membros ativos':'Barbarian','Total de raides':'HogRider','Aderência média':'ArcherQueen','Participação em guerras':'BarbarianKing','Guerras':'BarbarianKing','Raides':'HogRider','Jogos de clã':'Pekka','Evento especial':'Wizard','Participações':'BarbarianKing','Presença geral':'BarbarianKing','Batalhas previstas':'Dragon','Jogadores analisados':'Archer','Participações em raides':'HogRider','Aderência de raides':'HogRider','Quatro raides':'Dragon'};return map[title]||null;}
+function supercellIconForActivity(name){return ({'Guerras':'BarbarianKing','Raides':'HogRider','Jogos de clã':'Pekka','Evento especial':'Wizard'})[name]||null;}
+
 function kpi(title,value,detail,symbol,color){
- const themed=({"Jogadores":"👑","Jogadores ativos":"👑","Participações em guerras":"⚔️","Presença nas guerras":"🛡️","Presença geral":"🛡️","Batalhas previstas":"🏰","Jogadores analisados":"👑","Participações em raides":"🐉","Aderência de raides":"🐉","Quatro raides":"🐲","Jogos de clã":"🎯","Aderência média":"🛡️","Excelente":"🏆","Bom":"⭐","Regular ou ruim":"⚠️","Inconsistências":"📜","Duplicidades":"🧩","Valores fora do padrão":"🚨"}[title]||symbol);
- return '<article class="kpi" style="--accent:'+color+';--glow:'+color+'"><div class="kpi-head"><span>'+title+'</span><span class="kpi-symbol" aria-hidden="true">'+themed+'</span></div><strong title="'+esc(value)+'">'+esc(value)+'</strong><small>'+detail+'</small></article>';
+ const themed=({"Jogadores":"♟","Jogadores ativos":"♟","Participações em guerras":"⚔","Presença nas guerras":"⚔","Presença geral":"⚔","Batalhas previstas":"🏰","Jogadores analisados":"♟","Participações em raides":"✦","Aderência de raides":"✦","Quatro raides":"✦","Jogos de clã":"♜","Aderência média":"◎","Excelente":"★","Bom":"★","Regular ou ruim":"!","Inconsistências":"≡","Duplicidades":"◇","Valores fora do padrão":"!"}[title]||symbol);
+ const asset=supercellIconForKpi(title);const icon=asset?supercellImage(asset,title):themed;
+ return '<article class="kpi" style="--accent:'+color+';--glow:'+color+'"><div class="kpi-head"><span>'+title+'</span><span class="kpi-symbol" aria-hidden="true">'+icon+'</span></div><strong title="'+esc(value)+'">'+esc(value)+'</strong><small>'+detail+'</small></article>';
 }
 function panel(title,sub,body,action=''){return '<article class="panel"><div class="panel-head"><div><h2>'+title+'</h2><div class="panel-sub">'+sub+'</div></div>'+action+'</div>'+body+'</article>';}
 function table(headers,rows){return '<div class="table-wrap"><table><thead><tr>'+headers.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows+'</tbody></table></div>';}
@@ -1174,7 +1183,7 @@ function comboChart(data){
  return '<svg class="chart performance-chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Evolução mensal da aderência e das participações em raides"><defs><linearGradient id="overviewRaidGradient" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#ef4444"/><stop offset="100%" stop-color="#991b1b"/></linearGradient></defs>'+grid+bars+line+'</svg>';
 }
 function activityFeed(items){
- return '<div class="activity-feed">'+items.map((x,i)=>'<div class="activity-feed-row" style="--feed-color:'+x.color+';--feed-delay:'+(i*90)+'ms"><span class="feed-icon">'+x.symbol+'</span><div class="feed-copy"><strong>'+x.name+'</strong><small>'+x.detail+'</small><div class="feed-track"><i style="--feed-width:'+Math.max(0,Math.min(100,x.rate||0))+'%"></i></div></div><b>'+ (x.active?pct(x.rate):'—') +'</b></div>').join('')+'</div>';
+ return '<div class="activity-feed">'+items.map((x,i)=>{const asset=supercellIconForActivity(x.name);const icon=asset?supercellImage(asset,x.name):x.symbol;return '<div class="activity-feed-row" style="--feed-color:'+x.color+';--feed-delay:'+(i*90)+'ms"><span class="feed-icon">'+icon+'</span><div class="feed-copy"><strong>'+x.name+'</strong><small>'+x.detail+'</small><div class="feed-track"><i style="--feed-width:'+Math.max(0,Math.min(100,x.rate||0))+'%"></i></div></div><b>'+ (x.active?pct(x.rate):'—') +'</b></div>';}).join('')+'</div>';
 }
 function raidMonthlyChart(data){
  const max=Math.max(1,...data.map(x=>x.raids||0));
@@ -1413,6 +1422,7 @@ async function loadData(){
  const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
  const raw=await new Response(stream).arrayBuffer();
  DATA=JSON.parse(new TextDecoder().decode(raw));
+ await loadSupercellAssets();
  if(!DATA?.rows?.length||!DATA?.months?.length)throw new Error('A planilha não retornou registros válidos.');
  const m=$('month');m.innerHTML='';
  DATA.months.forEach(month=>{const o=document.createElement('option');o.value=month;o.textContent=month;m.append(o)});

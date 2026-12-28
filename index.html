@@ -227,7 +227,15 @@ h1{font-size:29px;font-weight:900;letter-spacing:-.8px}
 @media(max-width:720px){.app{display:block}.sidebar{position:relative;width:100%;height:auto;padding:10px 12px;border-right:0;border-bottom:1px solid #38232a}.brand{padding:4px 5px 11px;margin-bottom:8px}.logo{width:43px;height:43px;flex-basis:43px;font-size:27px}.brand-caption{display:none}.brand-name{font-size:16px}.brand small{font-size:8px}.nav-label,.sidebar-foot{display:none}.nav{display:flex;overflow-x:auto;gap:5px;padding-bottom:2px}.nav button{width:auto;min-width:max-content;padding:9px 10px;font-size:10px;gap:7px}.nav-icon{width:auto}.main{padding:16px 12px 22px}.topbar{display:block;margin-bottom:16px}h1{font-size:23px}.filters{justify-content:flex-start;margin-top:14px}.filter{flex:1;min-width:125px}.filter select{width:100%;min-width:0}.status{align-self:end}.grid-main{grid-template-columns:minmax(0,1fr)}.grid-main>.panel{min-height:0}.overview-bottom{grid-template-columns:1fr}.overview-bottom>.panel:last-child{grid-column:auto}.dist-layout{grid-template-columns:116px minmax(0,1fr);gap:10px}.donut{width:112px;height:112px}.donut:before{inset:14px}.dist-legend{gap:8px}.podium{min-height:210px}.overview-footer{gap:12px;padding:10px}.raid-month-chart{grid-template-columns:repeat(9,minmax(24px,1fr));gap:5px;overflow-x:auto}}
 @media(max-width:390px){.kpis{grid-template-columns:1fr 1fr}.kpi strong{font-size:22px}.dist-layout{grid-template-columns:1fr;justify-items:center}.dist-legend{width:100%}.metric-grid{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
-.logo.logo-image{overflow:hidden;padding:0;background:#08090d}.logo.logo-image img{display:block;width:100%;height:100%;object-fit:contain;padding:4px}</style>
+.logo.logo-image{overflow:hidden;padding:0;background:#08090d}.logo.logo-image img{display:block;width:100%;height:100%;object-fit:contain;padding:4px}
+.nav button{gap:10px;padding:9px 10px}.nav-icon{width:31px;height:31px;flex:0 0 31px;display:grid;place-items:center;border-radius:10px;color:var(--tab-color,#aab0bf);background:color-mix(in srgb,var(--tab-color,#aab0bf) 13%,transparent);border:1px solid color-mix(in srgb,var(--tab-color,#aab0bf) 28%,transparent);box-shadow:inset 0 1px #ffffff12,0 0 12px color-mix(in srgb,var(--tab-color,#aab0bf) 12%,transparent)}
+.nav-icon svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 3px currentColor)}.nav button.active .nav-icon{color:var(--tab-color,#ff8391);background:color-mix(in srgb,var(--tab-color,#ff8391) 22%,transparent)}
+.main{padding:16px clamp(14px,1.7vw,26px) 20px}.topbar{margin-bottom:13px;gap:12px}.kpis{gap:10px;margin-bottom:10px}.kpi{min-height:0;padding:13px 14px 12px}.kpi strong{margin:8px 0 4px}.panel{padding:13px}.panel-head{margin-bottom:10px}.grid-main{gap:10px;margin-bottom:10px}.grid-main>.panel,.overview-bottom>.panel{min-height:0}.grid-bottom,.overview-bottom,.section-grid{gap:10px}.podium{min-height:190px;margin:4px 0 8px;padding-top:8px}.metric-grid{gap:9px}.metric-mini{padding:10px}.bar-list,.player-bars{gap:9px}
+.war-player-list{display:grid;gap:9px}.war-player-row{display:grid;grid-template-columns:minmax(70px,1fr) minmax(65px,1.35fr) 64px;gap:9px;align-items:center}.war-player-name{font-size:10px;font-weight:750;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.war-player-row .track{height:9px}.war-player-value{text-align:right;font-size:10px;font-weight:800;color:#e6e7ef;white-space:nowrap}.war-player-row .fill{background:linear-gradient(90deg,#9d1731,#ff6078)}
+@media(max-width:1120px){.app{grid-template-columns:245px minmax(0,1fr)}.grid-main{grid-template-columns:minmax(0,1fr)}.grid-main>.panel{min-height:0}}
+@media(max-width:720px){.app{display:block}.sidebar{position:sticky;top:0;width:100%;height:auto;padding:8px 10px 7px;z-index:20;border:0;border-bottom:1px solid #51202c;background:linear-gradient(180deg,#121117f5,#09090df5);backdrop-filter:blur(14px)}.brand{padding:2px 4px 8px;margin-bottom:6px}.logo{width:43px;height:43px;flex-basis:43px}.brand-caption,.nav-label,.sidebar-foot{display:none}.brand-name{font-size:16px}.brand small{font-size:8px}.nav{display:flex;gap:5px;overflow-x:auto;padding:2px 0 4px;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch}.nav::-webkit-scrollbar{display:none}.nav button{flex:0 0 auto;width:auto;min-width:max-content;gap:6px;padding:6px 8px;font-size:10px;scroll-snap-align:start}.nav-icon{width:25px;height:25px;flex-basis:25px;border-radius:8px}.nav-icon svg{width:15px;height:15px}.main{padding:12px 10px 18px}.topbar{display:block;margin-bottom:11px}h1{font-size:22px;margin:4px 0}.filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:10px}.filter{min-width:0;gap:4px}.filter select{width:100%;min-width:0;padding:9px 8px;font-size:12px}.status{grid-column:1/-1;justify-self:start;padding:7px 9px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:8px}.kpi{padding:10px;border-radius:11px}.kpi strong{font-size:23px;margin:7px 0 3px}.kpi-head{font-size:8px;letter-spacing:.6px}.kpi-symbol{width:27px;height:27px;font-size:15px}.kpi small{font-size:9px}.panel{padding:11px;border-radius:11px}.panel-head{margin-bottom:9px}.panel h2{font-size:13px}.grid-main,.grid-bottom,.overview-bottom,.section-grid{grid-template-columns:minmax(0,1fr);gap:8px}.overview-bottom>.panel:last-child{grid-column:auto}.dist-layout{grid-template-columns:100px minmax(0,1fr);gap:9px}.donut{width:96px;height:96px}.donut:before{inset:12px}.donut-center strong{font-size:22px}.podium{min-height:170px;padding-top:5px}.podium-avatar{width:48px;height:48px}.podium-person.first .podium-avatar{width:58px;height:58px}.overview-footer{gap:8px;padding:8px;font-size:9px;flex-wrap:wrap}.table-wrap{max-width:100%;overscroll-behavior-x:contain}table{min-width:570px}th,td{padding:9px 10px;font-size:10px}.war-player-row{grid-template-columns:minmax(65px,.9fr) minmax(55px,1.3fr) 58px;gap:6px}.war-player-name,.war-player-value{font-size:9px}.bar-row{grid-template-columns:68px minmax(45px,1fr) 62px;gap:7px}.bar-label,.bar-value{font-size:9px}}
+@media(max-width:390px){.main{padding-left:8px;padding-right:8px}.kpi strong{font-size:21px}.dist-layout{grid-template-columns:1fr;justify-items:center}.dist-legend{width:100%}.metric-grid{grid-template-columns:1fr 1fr}.nav button{padding:6px 7px}}
+</style>
 </head>
 <body>
 <div class="app">
@@ -238,14 +246,15 @@ h1{font-size:29px;font-weight:900;letter-spacing:-.8px}
   </div>
   <div class="nav-label">Painel administrativo</div>
   <nav class="nav" aria-label="Navegação do dashboard">
-    <button class="active" data-tab="overview"><span class="nav-icon">⌂</span>Visão geral</button>
-    <button data-tab="activities"><span class="nav-icon">▥</span>Atividades</button>
-    <button data-tab="evolution"><span class="nav-icon">⌁</span>Evolução</button>
-    <button data-tab="ranking"><span class="nav-icon">♜</span>Ranking</button>
-    <button data-tab="analysis"><span class="nav-icon">◉</span>Análise de desempenho</button>
-    <button data-tab="adherence-analysis"><span class="nav-icon">◌</span>Percentual de aderência</button>
-    <button data-tab="raids"><span class="nav-icon">✣</span>Raides e jogos de clã</button>
-    <button data-tab="integrity"><span class="nav-icon">⬡</span>Consistência dos dados</button>
+    <button class="active" data-tab="overview" style="--tab-color:#45a8ff"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span>Visão geral</button>
+    <button data-tab="activities" style="--tab-color:#a879ff"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="8" height="7" rx="1"/><rect x="13" y="4" width="8" height="7" rx="1"/><rect x="3" y="13" width="8" height="7" rx="1"/><rect x="13" y="13" width="8" height="7" rx="1"/></svg></span>Atividades</button>
+    <button data-tab="evolution" style="--tab-color:#39c6a2"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17 9 11l4 4 8-9"/><path d="M15 6h6v6"/></svg></span>Evolução</button>
+    <button data-tab="ranking" style="--tab-color:#f2bd4e"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v4a4 4 0 0 1-8 0z"/><path d="M8 6H4v2a4 4 0 0 0 4 4M16 6h4v2a4 4 0 0 1-4 4M12 12v5m-5 3h10m-8-3h6"/></svg></span>Ranking</button>
+    <button data-tab="analysis" style="--tab-color:#55b8ff"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11h4v9M10 20V5h4v15M16 20v-7h4v7"/><path d="M2 21h20"/></svg></span>Análise de desempenho</button>
+    <button data-tab="adherence-analysis" style="--tab-color:#48d28c"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18a8 8 0 1 1 16 0"/><path d="m12 14 4-5"/><path d="M7 18h10"/></svg></span>Percentual de aderência</button>
+    <button data-tab="wars" style="--tab-color:#ff647b"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 4 16 16M20 4 4 20"/></svg></span>Guerras</button>
+     <button data-tab="raids" style="--tab-color:#b67cff"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4m0 1c5-4 9 4 14 0v10c-5 4-9-4-14 0"/></svg></span>Raides e jogos de clã</button>
+    <button data-tab="integrity" style="--tab-color:#f1a65b"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 6v5c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/><path d="m8 12 3 3 5-6"/></svg></span>Consistência dos dados</button>
   </nav>
   <div class="sidebar-foot"><strong>BOPEbr · CLÃ</strong></div>
 </aside>
@@ -269,6 +278,7 @@ h1{font-size:29px;font-weight:900;letter-spacing:-.8px}
   <section class="view" id="view-ranking" data-view="ranking"></section>
   <section class="view" id="view-analysis" data-view="analysis"></section>
   <section class="view" id="view-adherence-analysis" data-view="adherence-analysis"></section>
+  <section class="view" id="view-wars" data-view="wars"></section>
   <section class="view" id="view-raids" data-view="raids"></section>
   <section class="view" id="view-integrity" data-view="integrity"></section>
 </main>
@@ -499,6 +509,20 @@ function renderRaids(s){
  panel('Jogos de clã','Participação registrada no mês',gamesActive?'<div class="metric-grid"><div class="metric-mini"><small>Participantes</small><strong>'+gamePlayers+'</strong></div><div class="metric-mini"><small>Total de jogadores</small><strong>'+s.players+'</strong></div></div><div style="margin-top:18px">'+barRows([{name:'Jogos de clã',count:gamePlayers,total:s.players,rate:s.games.rate,value:pct(s.games.rate),color:'#9f67f4'}])+'</div>':'<div class="empty">Jogos de clã não previstos neste mês.</div>')+
  '</div><div style="margin-top:14px">'+panel('Detalhamento por jogador','Aderência de raides calculada sobre quatro oportunidades',table(['Posição','Jogador','Raides','Aderência','Jogos de clã'],rows))+'</div>';
 }
+
+function renderWars(s){
+ const groups=[1,2,3,4].map(n=>{
+  const keys=SCORE_KEYS.slice(0,8).filter(k=>k.startsWith('Guerra '+n+' - ')),active=keys.filter(k=>weightOf(s.month,k)>0);
+  const players=s.rows.map(r=>{const count=active.filter(k=>participate(r,k)).length;return {nick:r.Nick||'Sem Nick',count,total:active.length,rate:active.length?count/active.length*100:0};}).sort((a,b)=>b.count-a.count||a.nick.localeCompare(b.nick,'pt-BR'));
+  const rows=players.map(p=>'<div class="war-player-row"><span class="war-player-name" title="'+esc(p.nick)+'">'+esc(p.nick)+'</span><div class="track"><div class="fill" style="--w:'+p.rate+'%"></div></div><span class="war-player-value">'+p.count+'/'+p.total+' · '+pct(p.rate)+'</span></div>').join('');
+  return {number:n,keys:active,players,body:active.length&&players.length?'<div class="war-player-list">'+rows+'</div>':'<div class="empty">'+(active.length?'Sem jogadores neste filtro.':'Guerra não prevista neste mês.')+'</div>'};
+ });
+ const opportunities=groups.reduce((sum,g)=>sum+g.keys.length*s.players,0),count=groups.reduce((sum,g)=>sum+g.players.reduce((n,p)=>n+p.count,0),0);
+ const complete=s.rows.filter(r=>{const max=groups.reduce((n,g)=>n+g.keys.length,0),done=groups.reduce((n,g)=>n+g.keys.filter(k=>participate(r,k)).length,0);return max>0&&done===max;}).length;
+ const rate=opportunities?count/opportunities*100:null,cards=groups.map(g=>panel('Guerra '+g.number,g.keys.length+' batalha(s) prevista(s) · participação individual',g.body)).join('');
+ const detail=s.rank.map(r=>{const vals=groups.map(g=>g.keys.length?g.keys.filter(k=>participate(r,k)).length+'/'+g.keys.length+' · '+pct(g.keys.filter(k=>participate(r,k)).length/g.keys.length*100):'—'),total=groups.reduce((n,g)=>n+g.keys.filter(k=>participate(r,k)).length,0),max=groups.reduce((n,g)=>n+g.keys.length,0);return '<tr><td><b>'+esc(r.Nick||'Sem Nick')+'</b></td>'+vals.map(v=>'<td>'+v+'</td>').join('')+'<td><b>'+total+'/'+max+'</b></td><td>'+pct(max?total/max*100:null)+'</td></tr>';}).join('');
+ $('view-wars').innerHTML='<div class="kpis">'+kpi('Participações em guerras',count,opportunities+' oportunidades possíveis','⚔','#ff647b')+kpi('Presença nas guerras',pct(rate),'Participações ÷ oportunidades previstas','◎','#399cff')+kpi('Jogadores com presença total',complete,'Participaram de todas as batalhas previstas','♛','#43ce85')+kpi('Guerras previstas',groups.filter(g=>g.keys.length).length,'De quatro grupos de guerra','▣','#f1b83d')+'</div><div class="section-grid">'+cards+'</div><div style="margin-top:10px">'+panel('Resumo individual por jogador','Quantidade de batalhas e percentual de presença em cada guerra',detail?table(['Jogador','Guerra 1','Guerra 2','Guerra 3','Guerra 4','Total','Presença'],detail):'<div class="empty">Sem registros para este filtro.</div>')+'</div><p class="note">Cada batalha prevista no mês conta como uma oportunidade. Campos sem peso previsto não entram no cálculo. Os filtros de mês e jogador são aplicados aos gráficos e à tabela.</p>';
+}
 function integrityIssues(){
  const issues=[];
  for(const m of DATA.months){
@@ -537,6 +561,7 @@ const META={
  ranking:['Ranking','Classificação de jogadores por pontuação e aderência.'],
  analysis:['Análise de desempenho','Comparação de pontuação, participação e penalidades.'],
  'adherence-analysis':['Percentual de aderência','Distribuição dos jogadores nas quatro faixas de aderência.'],
+ wars:['Guerras','Participação individual dos jogadores nas batalhas previstas em cada guerra.'],
  raids:['Raides e jogos de clã','Participação nas quatro etapas de raid e nos jogos de clã.'],
  integrity:['Consistência dos dados','Validação de duplicidades, campos e cálculos da planilha.']
 };
@@ -552,7 +577,7 @@ function goTab(tab,update=true){
 function render(){
  if(!DATA)return;
  const s=currentStats();
- renderOverview(s);renderActivities(s);renderEvolution(s);renderRanking(s);renderAnalysis(s);renderAdherence(s);renderRaids(s);renderIntegrity();
+ renderOverview(s);renderActivities(s);renderEvolution(s);renderRanking(s);renderAnalysis(s);renderAdherence(s);renderWars(s);renderRaids(s);renderIntegrity();
 }
 async function loadData(){
  const response=await fetch('/index.html',{cache:'no-store'});

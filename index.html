@@ -580,12 +580,182 @@ tbody tr:hover{background:#1a293d}
 .error button{margin-left:auto;background:#991b1b;color:white;border:1px solid #ef4444;border-radius:7px;padding:7px 11px;font-size:11px}
 @media(max-width:720px){#view-overview[aria-busy="true"] .overview-mid>.panel{min-height:205px}#error-area{padding:0 10px 14px}}
 
+
+/* BOPEbr Command Center: layout de referência */
+:root{--bg:#070d18;--panel:#0d1727;--panel2:#111e31;--line:#344257;--text:#f4f7fc;--muted:#9aa9bd;--red:#e22635;--red2:#ff5665;--blue:#149bff;--green:#13c982;--gold:#e7b541}
+body{background:radial-gradient(ellipse at 78% -18%,#243047 0,#111a2a 27%,#070d18 70%);background-attachment:fixed;color:#f5f7fb}
+.app{grid-template-columns:194px minmax(0,1fr)}
+.sidebar{position:sticky;top:0;height:100vh;overflow-y:auto;padding:15px 11px 13px;background:linear-gradient(180deg,#090f1b 0%,#070c15 100%);border-right:1px solid #26364b;box-shadow:10px 0 34px #0007}
+.brand{display:grid;justify-items:center;text-align:center;padding:8px 6px 16px;margin:0 0 14px;border-bottom:1px solid #29384d}
+.brand-top{justify-content:center;gap:0}
+.logo.logo-image{width:104px;height:104px;flex:0 0 104px;border-radius:50%;border:2px solid #d7a83d;background:radial-gradient(circle at 50% 45%,#27364d,#0b1422 72%);box-shadow:0 0 0 5px #d7a83d16,0 0 26px #e7b54133}
+.logo.logo-image img{padding:5px;object-fit:contain}
+.brand-name{margin-top:7px;font-size:26px;letter-spacing:-.7px;color:#fff}
+.brand-name span{color:#e8b844}
+.brand-caption{margin:8px 0 0;color:#d5dbea;font-size:12px;line-height:1.4;font-weight:650;letter-spacing:.1px}
+.nav-label,.nav-group-title{padding:11px 9px 7px;color:#7e91ab;font-size:9px;font-weight:900;letter-spacing:1.45px}
+.nav-group-title{margin-top:8px;padding-top:11px;border-top:1px solid #243248;color:#d2a94d}
+.nav{gap:4px}
+.nav button{padding:10px 10px;border-radius:9px;font-size:11px;color:#d3dbe8;gap:10px}
+.nav button:hover{background:#17263c;border-color:#30445e}
+.nav button.active{background:linear-gradient(100deg,#d91f32,#8f1425);border-color:#f04451;color:#fff;box-shadow:inset 3px 0 #ff9ca5,0 5px 18px #ed233522}
+.nav-icon{color:#aabbd2}
+.nav button.active .nav-icon{color:#fff}
+.sidebar-foot{margin-top:auto;padding:11px 9px;text-align:center;background:linear-gradient(145deg,#17243a,#0c1524);border:1px solid #34445b;border-radius:10px}
+.sidebar-foot strong{font-size:12px;color:#f0b83d}
+.sidebar-foot small{font-size:9px;color:#9eacc0;letter-spacing:.35px}
+.main{padding:17px clamp(14px,1.6vw,25px) 24px}
+.topbar{align-items:center;gap:16px;margin-bottom:13px;padding:0 0 13px;border-bottom:1px solid #26364b}
+.page-heading{gap:11px}
+.eyebrow{color:#e5b441;font-size:9px;letter-spacing:1.8px}
+h1{font-size:29px;font-weight:900;letter-spacing:-.8px;margin:3px 0 4px;color:#f7f8fc}
+.subtitle{font-size:11px;color:#aab7c9}
+.header-filters{display:grid;grid-template-columns:minmax(125px,1fr) minmax(145px,1fr) auto;gap:8px;align-items:end}
+.filter label{color:#9baac0;font-size:9px;letter-spacing:1px}
+.header-filters select{width:100%;min-width:0;padding:10px 11px;border:1px solid #34455f;border-radius:9px;background:#101c2d;color:#f4f7fb;font-size:11px}
+.header-filters select:focus{border-color:#e2b24b;box-shadow:0 0 0 3px #e2b24b1d}
+.header-filters .status{padding:10px 11px;background:#0e2b25;border-color:#17634b;color:#a9f1d2;font-size:9px;border-radius:9px}
+.status i{background:#18d58b;box-shadow:0 0 9px #18d58b}
+.kpis.overview-kpis{grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin-bottom:12px}
+.overview-kpis .kpi{min-height:116px;padding:14px 15px 12px;border:1px solid #36465e;border-radius:12px;background:linear-gradient(145deg,#15233a 0%,#0c1626 80%);box-shadow:0 9px 25px #0005,inset 0 1px #ffffff0b}
+.overview-kpis .kpi:nth-child(1),.overview-kpis .kpi:nth-child(2){border-top:2px solid #168fff}
+.overview-kpis .kpi:nth-child(3){border-top:2px solid #13c982}
+.overview-kpis .kpi:nth-child(4){border-top:2px solid #e7b541}
+.overview-kpis .kpi-head{font-size:9px;color:#b8c5d8;letter-spacing:.75px}
+.overview-kpis .kpi-symbol{width:35px;height:35px;border-radius:10px;background:#ffffff0b;font-size:19px}
+.overview-kpis .kpi strong{font-size:clamp(23px,2vw,31px);margin:9px 0 5px;color:#f7f9fd}
+.overview-kpis .kpi:nth-child(4) strong{font-size:clamp(20px,1.8vw,27px)}
+.overview-kpis .kpi small{font-size:9px;color:#94a6bf}
+.panel{padding:14px 15px;border-radius:12px;border:1px solid #35445a;background:linear-gradient(145deg,#121f32 0%,#0b1422 100%);box-shadow:0 9px 24px #0005,inset 0 1px #ffffff08}
+.panel-head{align-items:center;margin-bottom:11px}
+.panel h2{font-size:14px;font-weight:850;color:#f2f5fa}
+.panel-sub{font-size:9px;color:#93a5be;margin-top:4px}
+.link-btn{padding:7px 10px;border-radius:8px;border-color:#40516b;color:#a9d7ff;font-size:9px;white-space:nowrap}
+.link-btn:hover{background:#172a41;border-color:#168fff}
+.grid-main.overview-mid{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(330px,.82fr);gap:12px;margin:0 0 12px}
+.overview-mid>.panel:first-child,.overview-mid>.panel:nth-child(2){grid-column:auto;min-height:318px}
+.overview-mid .chart-wrap{max-height:none}
+.performance-chart{width:100%;height:auto;min-height:245px;max-height:275px}
+.performance-chart .gridline{stroke:#35435a;stroke-dasharray:3 5}
+.performance-chart text{fill:#a9b7ca}
+.performance-chart .trend-line{fill:none;stroke:#149bff;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1200;stroke-dashoffset:1200;animation:drawTrend 1.4s cubic-bezier(.2,.7,.2,1) forwards}
+.performance-chart .trend-dot{fill:#18a8ff;stroke:#e8f4ff;stroke-width:1.7;filter:drop-shadow(0 0 5px #168fff);transform-box:fill-box;transform-origin:center;animation:dotPop .5s cubic-bezier(.2,.8,.2,1) both}
+.performance-chart .line-label{fill:#f0f6ff;font-size:11px;font-weight:850}
+.performance-chart .chart-column rect{fill:url(#overviewRaidGradient);filter:drop-shadow(0 0 6px #ef444433)}
+.performance-chart .chart-column text{fill:#b7c4d6;font-size:10px}
+.legend{gap:15px;margin-top:4px;color:#b5c4d8;font-size:9px}
+.legend i{width:9px;height:9px;box-shadow:0 0 8px currentColor}
+.legend span:first-child i{background:#168fff!important}.legend span:last-child i{background:#ef4444!important}
+.podium{min-height:250px;padding:10px 5px 0;align-items:end;gap:9px;background:radial-gradient(ellipse at 50% 55%,#263348 0,#172235 44%,transparent 78%);border-radius:10px}
+.podium-person{min-width:0}
+.podium-avatar{width:55px;height:55px;margin-bottom:8px;border:2px solid #64748b;background:linear-gradient(145deg,#34455f,#101a2a);color:#eaf1fa;font-size:15px;box-shadow:0 4px 15px #0008}
+.podium-person.first .podium-avatar{width:69px;height:69px;border-color:#f1c55f;background:linear-gradient(145deg,#6a4c21,#19202b);color:#ffe39a;box-shadow:0 0 24px #e7b5414d}
+.podium-person.first .podium-avatar:before{content:"♛";position:absolute;transform:translateY(-43px);font-size:20px;color:#ffd66d;text-shadow:0 0 10px #f6b833}
+.podium-name{font-size:10px;color:#f4f6fa}
+.podium-rate{font-size:11px;color:#f7c85b;font-weight:850}
+.podium-base{padding:7px 3px 5px;border:1px solid #526078;border-bottom:0;border-radius:8px 8px 0 0;background:linear-gradient(180deg,#3b4b63,#172133);color:#d7e4f5;font-size:25px}
+.podium-person.first .podium-base{padding:14px 3px 6px;border-color:#9f7832;background:linear-gradient(180deg,#735321,#281f18);color:#ffe18a}
+.podium-person.third .podium-base{background:linear-gradient(180deg,#70412f,#2b1b1a);color:#f5c0a4;border-color:#80523f}
+.overview-lower{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.overview-lower>.panel{grid-column:span 4;min-width:0;min-height:214px}
+.overview-activity{padding:3px 0 8px;border-bottom:1px solid #29384d}
+.overview-activity:last-child{border-bottom:0}
+.activity-feed{display:grid;gap:1px}
+.activity-feed-row{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:8px;padding:8px 0;border-bottom:1px solid #29384d;animation:fadeSlide .45s ease both;animation-delay:var(--feed-delay)}
+.activity-feed-row:last-child{border-bottom:0}
+.feed-icon{width:25px;height:25px;border-radius:8px;background:#1b2c43;color:var(--feed-color);border:1px solid color-mix(in srgb,var(--feed-color) 42%,transparent);display:grid;place-items:center;font-size:12px;font-weight:900}
+.feed-copy{min-width:0}
+.feed-copy strong{font-size:10px;color:#eef3fa}
+.feed-copy small{font-size:8px;color:#91a4be}
+.feed-track{height:4px;margin-top:5px;background:#27374d;border-radius:9px;overflow:hidden}
+.feed-track i{display:block;width:var(--feed-width);height:100%;background:var(--feed-color);border-radius:9px;transform-origin:left;animation:fillGrow .85s cubic-bezier(.2,.7,.2,1) both}
+.activity-feed-row>b{font-size:9px;color:var(--feed-color)}
+.overview-distribution{display:grid;grid-template-columns:112px minmax(0,1fr);gap:11px;align-items:center;min-height:150px}
+.overview-donut{width:108px;height:108px;background:var(--donut-background);box-shadow:0 0 20px #0005;animation:donutIn .8s ease both}
+.overview-donut:before{inset:14px;background:#101b2b;border:1px solid #40506a}
+.overview-donut strong{font-size:23px;color:#f7f9fc}
+.overview-donut small{font-size:8px;color:#9cacbf}
+.overview-dist-legend{gap:9px}
+.overview-dist-row{grid-template-columns:8px minmax(0,1fr) auto;gap:7px}
+.overview-dist-row>i{width:8px;height:8px;border-radius:50%}
+.overview-dist-row>span b{font-size:9px;color:#f0f4fa}
+.overview-dist-row>span small{font-size:8px;color:#8fa2bb}
+.overview-dist-row>strong{font-size:9px;color:#eff4fa}
+.overview-dist-row>strong small{font-size:8px;color:#91a4bb}
+.overview-lower .bar-list{gap:13px;padding-top:12px}
+.overview-lower .bar-row{grid-template-columns:54px minmax(45px,1fr) 78px;gap:8px}
+.overview-lower .bar-label,.overview-lower .bar-value{font-size:8px;color:#cbd6e5}
+.overview-lower .track{height:9px;background:#25354b}
+.overview-lower .fill{background:linear-gradient(90deg,#1265b8,#18aaff)!important;box-shadow:0 0 9px #168fff33}
+.overview-alerts{margin:0 0 5px}
+.overview-alerts>.panel{padding:14px 15px}
+.overview-alerts table{min-width:720px}
+.overview-alerts th,.overview-alerts td{padding:9px 10px}
+.alert-pill{display:inline-flex;padding:4px 7px;border-radius:6px;border:1px solid #8b2937;background:#381821;color:#ff8d99;font-weight:850}
+.alert-meter{display:inline-block;vertical-align:middle;width:68px;height:5px;margin-left:6px;border-radius:99px;background:#29384b;overflow:hidden}
+.alert-meter i{display:block;width:var(--alert-width);height:100%;background:linear-gradient(90deg,#e11d32,#ff6877);border-radius:99px}
+.table-wrap{border-color:#2b3b52}
+th{background:#142238;color:#9eb0c8}
+th,td{border-bottom-color:#29394f}
+tbody tr:hover{background:#17283e}
+.note{font-size:9px;line-height:1.6;color:#8799b1;margin-top:10px}
+.error{background:#321720;border-color:#813044;color:#fecdd3}
+@media(max-width:1200px){
+ .app{grid-template-columns:184px minmax(0,1fr)}
+ .sidebar{padding-left:9px;padding-right:9px}
+ .logo.logo-image{width:86px;height:86px;flex-basis:86px}
+ .overview-kpis .kpi{padding:12px}
+ .overview-mid>.panel:first-child,.overview-mid>.panel:nth-child(2){min-height:285px}
+ .podium{min-height:225px}
+ .overview-lower>.panel{grid-column:span 6}
+ .overview-lower>.panel:last-child{grid-column:span 6}
+}
+@media(max-width:980px){
+ .grid-main.overview-mid{grid-template-columns:1fr}
+ .overview-mid>.panel:first-child,.overview-mid>.panel:nth-child(2){grid-column:1/-1;min-height:0}
+ .overview-lower>.panel{grid-column:span 6}
+}
+@media(max-width:720px){
+ .app{display:block}
+ .sidebar{padding:16px 13px;background:#09111e}
+ .brand{padding:4px 7px 13px}
+ .logo.logo-image{width:78px;height:78px;flex-basis:78px}
+ .brand-name{font-size:22px}
+ .brand-caption{font-size:11px}
+ .main{padding:11px 10px 18px}
+ .topbar{display:grid;gap:10px;align-items:start;margin-bottom:11px;padding-bottom:10px}
+ .page-heading{align-items:center}
+ h1{font-size:22px}
+ .header-filters{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .header-filters .status{grid-column:1/-1;justify-self:start;padding:7px 9px}
+ .overview-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .overview-kpis .kpi{min-height:91px;padding:10px}
+ .overview-kpis .kpi strong{font-size:21px}
+ .grid-main.overview-mid,.overview-lower{grid-template-columns:1fr;gap:9px}
+ .overview-mid>.panel:first-child,.overview-mid>.panel:nth-child(2),.overview-lower>.panel{grid-column:1/-1;min-height:0}
+ .performance-chart{min-height:190px;max-height:225px}
+ .podium{min-height:215px}
+ .overview-distribution{grid-template-columns:100px minmax(0,1fr);gap:9px}
+ .overview-donut{width:96px;height:96px}
+ .overview-lower .bar-row{grid-template-columns:56px minmax(48px,1fr) 74px}
+ .overview-alerts{margin-top:0}
+ .overview-alerts table{min-width:700px}
+}
+@media(max-width:390px){
+ .overview-kpis .kpi strong{font-size:19px}
+ .overview-kpis .kpi-head{font-size:8px}
+ .overview-distribution{grid-template-columns:1fr;justify-items:center}
+ .overview-dist-legend{width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+ .performance-chart .trend-line,.performance-chart .trend-dot,.chart-column rect,.feed-track i,.overview-donut{animation:none!important}
+}
 </style>
 </head>
 <body>
-<div class="app"><aside class="sidebar" id="sidebar"><div class="brand"><div class="brand-top"><div class="logo logo-image"><img src="./Cl%C3%A3%20BOPEbr%20Lideran%C3%A7a%2020251108_002634.jpg" alt="Emblema BOPEbr"></div><div class="brand-name">BOPE<span>br</span></div></div></div><div class="nav-label">NAVEGAÇÃO</div><nav class="nav" aria-label="Navegação do dashboard">
+<div class="app"><aside class="sidebar" id="sidebar"><div class="brand"><div class="brand-top"><div class="logo logo-image"><img src="./Cl%C3%A3%20BOPEbr%20Lideran%C3%A7a%2020251108_002634.jpg" alt="Emblema BOPEbr"></div></div><div class="brand-name">BOPE<span>br</span></div><div class="brand-caption">Juntos somos<br>mais fortes</div></div><div class="nav-label">NAVEGAÇÃO</div><nav class="nav" aria-label="Navegação do dashboard">
 <button class="active" data-tab="overview"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="9" width="16" height="12" rx="2"/><path d="M8 9V4h3v5m2 0V4h3v5M9 21v-5h6v5M4 13H2m20 0h-2"/></svg></span>Visão geral</button><button data-tab="activities"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 7 3-3 4 4-3 3M4 20l9-9m-5-3 4-4 5 5-4 4M3 21l4-4"/></svg></span>Atividades</button><button data-tab="evolution"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17 9 11l4 4 8-9"/><path d="M15 6h6v6M3 21h18"/></svg></span>Evolução</button><button data-tab="ranking"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0V4Zm0 2H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4M12 13v5m-4 3h8m-7-3h6"/></svg></span>Ranking</button><button data-tab="analysis"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h17M8 15v-4m5 4V7m5 8V3"/></svg></span>Análise de desempenho</button><button data-tab="adherence-analysis"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg></span>Percentual de aderência</button><div class="nav-group-title">BATALHAS</div><button data-tab="wars"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 4 7 7m-4-9 4 4-5 5-4-4 4-5Zm9 9 7 7m-2-18 4 4-5 5-4-4 5-5ZM3 21l6-6m12 6-6-6"/></svg></span>Guerras</button><button data-tab="raids"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20c2-3 4-4 7-4 4 0 5-3 4-6l3-3 2 2-1 3 2 2-4 2c-1 4-4 6-8 6H4Z"/><path d="m14 7 2-4 3 2m-8 8-3-2-3 2 1 3"/></svg></span>Raides e jogos de clã</button><div class="nav-group-title">SISTEMA</div><button data-tab="integrity"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z"/><path d="M9 8h6m-6 4h6m-6 4h4"/></svg></span>Consistência dos dados</button></nav><div class="sidebar-foot"><strong>BOPEbr · CLÃ</strong><small>Central de acompanhamento</small></div></aside><button class="nav-backdrop" id="nav-backdrop" aria-label="Fechar menu"></button><main class="main">
-  <header class="topbar"><div class="page-heading"><button class="menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span><span></span></button><div><div class="eyebrow">PAINEL ADMINISTRATIVO</div><h1 id="page-title">Visão geral</h1><p class="subtitle" id="page-subtitle">Acompanhamento de participação e desempenho do clã.</p></div></div><div class="filters header-filters"><div class="filter"><label for="month">Mês</label><select id="month"><option>Preparando dados...</option></select></div><div class="filter"><label for="player">Jogador</label><select id="player"><option value="Todos">Todos os jogadores</option></select></div><div class="status"><i></i><span id="status-text">Preparando painel</span></div></div></header>
+  <header class="topbar"><div class="page-heading"><button class="menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span><span></span></button><div><div class="eyebrow">CENTRAL DE COMANDO</div><h1 id="page-title">Clã BOPEbr</h1><p class="subtitle" id="page-subtitle">Dashboard Administrativo · Acompanhamento do clã</p></div></div><div class="filters header-filters"><div class="filter"><label for="month">Mês</label><select id="month"><option>Preparando dados...</option></select></div><div class="filter"><label for="player">Jogador</label><select id="player"><option value="Todos">Todos os jogadores</option></select></div><div class="status"><i></i><span id="status-text">Preparando painel</span></div></div></header>
 
   <section class="view active" id="view-overview" data-view="overview" aria-busy="true">
  <div class="kpis overview-kpis">
@@ -707,12 +877,12 @@ function comboChart(data){
  const W=760,H=300,L=48,R=20,T=28,B=48,innerW=W-L-R,innerH=H-T-B,maxRaids=Math.max(1,...data.map(x=>x.raids||0));
  const step=innerW/data.length,barW=Math.min(42,step*.42);
  const grid=[0,50,100].map(v=>{const y=T+innerH-v/100*innerH;return '<line class="gridline" x1="'+L+'" y1="'+y+'" x2="'+(W-R)+'" y2="'+y+'"/><text x="'+(L-10)+'" y="'+(y+4)+'" text-anchor="end">'+v+'%</text>'}).join('');
- const bars=data.map((d,i)=>{const x=L+step*i+step/2-barW/2,h=d.raids?Math.max(3,d.raids/maxRaids*innerH*.5):2,y=T+innerH-h;return '<g class="chart-column"><rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+barW.toFixed(1)+'" height="'+h.toFixed(1)+'" rx="6" fill="url(#raidGradient)"><title>'+esc(d.month)+': '+d.raids+' raides</title></rect><text x="'+(L+step*i+step/2).toFixed(1)+'" y="'+(H-14)+'" text-anchor="middle">'+esc(d.month.slice(0,3))+'</text></g>';}).join('');
+ const bars=data.map((d,i)=>{const x=L+step*i+step/2-barW/2,h=d.raids?Math.max(3,d.raids/maxRaids*innerH*.5):2,y=T+innerH-h;return '<g class="chart-column"><rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+barW.toFixed(1)+'" height="'+h.toFixed(1)+'" rx="6" fill="url(#overviewRaidGradient)"><title>'+esc(d.month)+': '+d.raids+' raides</title></rect><text x="'+(L+step*i+step/2).toFixed(1)+'" y="'+(H-14)+'" text-anchor="middle">'+esc(d.month.slice(0,3))+'</text></g>';}).join('');
  const pts=valid.map(d=>{const i=data.indexOf(d),x=L+step*i+step/2,y=T+innerH-(d.adherence/100)*innerH;return {x,y,d};});
  const path=pts.map((p,i)=>(i?'L':'M')+p.x.toFixed(1)+','+p.y.toFixed(1)).join(' ');
  const labels=pts.length<=6?pts:[pts[0],...pts.slice().sort((a,b)=>b.d.adherence-a.d.adherence).slice(0,1),pts[pts.length-1]].filter((p,i,a)=>a.findIndex(x=>x.d===p.d)===i);
  const line=pts.length?'<path class="trend-line" d="'+path+'"/>'+pts.map(p=>'<circle class="trend-dot" cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="4"><title>'+esc(p.d.month)+': '+pct(p.d.adherence)+'</title></circle>').join('')+labels.map(p=>'<text class="line-label" x="'+p.x.toFixed(1)+'" y="'+(p.y-12).toFixed(1)+'" text-anchor="middle">'+fmt(p.d.adherence)+'%</text>').join(''):'';
- return '<svg class="chart performance-chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Evolução mensal da aderência e das participações em raides"><defs><linearGradient id="raidGradient" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#55a9ef"/><stop offset="100%" stop-color="#347eb7"/></linearGradient></defs>'+grid+bars+line+'</svg>';
+ return '<svg class="chart performance-chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Evolução mensal da aderência e das participações em raides"><defs><linearGradient id="overviewRaidGradient" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#ef4444"/><stop offset="100%" stop-color="#991b1b"/></linearGradient></defs>'+grid+bars+line+'</svg>';
 }
 function activityFeed(items){
  return '<div class="activity-feed">'+items.map((x,i)=>'<div class="activity-feed-row" style="--feed-color:'+x.color+';--feed-delay:'+(i*90)+'ms"><span class="feed-icon">'+x.symbol+'</span><div class="feed-copy"><strong>'+x.name+'</strong><small>'+x.detail+'</small><div class="feed-track"><i style="--feed-width:'+Math.max(0,Math.min(100,x.rate||0))+'%"></i></div></div><b>'+ (x.active?pct(x.rate):'—') +'</b></div>').join('')+'</div>';
@@ -725,64 +895,63 @@ function raidMonthlyChart(data){
  }).join('')+'</div>';
 }
 function renderOverview(s){
- const trend=monthlyTrend(),top=s.rank.slice(0,5),maxScore=Math.max(1,...top.map(r=>scoreOf(r)));
- const topBars=top.length?'<div class="top-five-list">'+top.map((r,n)=>{
-  const score=scoreOf(r);
-  return '<div class="top-five-row"><div class="top-five-head"><span><b>'+(n+1)+'º</b> '+esc(r.Nick||'Sem Nick')+'</span><strong>'+fmt(score)+' pts</strong></div><div class="top-five-track"><i style="--bar-width:'+(score/maxScore*100)+'%"></i></div><small>'+pct(adherenceOf(r))+' de aderência</small></div>';
- }).join('')+'</div>':'<div class="empty">Sem jogadores neste mês e filtro.</div>';
-
+ const trend=monthlyTrend();
  const activityItems=[
-  {name:'Guerras',stats:s.war,color:'#ef4444'},
-  {name:'Raides',stats:s.raidActivity,color:'#3b82f6'},
-  {name:'Jogos de clã',stats:s.games,color:'#f59e0b'},
-  {name:'Evento especial',stats:s.event,color:'#94a3b8'}
+  {name:'Guerras',stats:s.war,color:'#ef4444',symbol:'⚔'},
+  {name:'Raides',stats:s.raidActivity,color:'#168fff',symbol:'✦'},
+  {name:'Jogos de clã',stats:s.games,color:'#f4b942',symbol:'🏆'},
+  {name:'Evento especial',stats:s.event,color:'#9d7cff',symbol:'◆'}
  ];
- const activityMarkup='<div class="overview-activity-list">'+activityItems.map(item=>{
-  const a=item.stats,rate=a.active&&a.rate!==null?a.rate:0;
-  return '<div class="overview-activity"><div class="overview-activity-head"><strong>'+item.name+'</strong><span>'+(a.active?fmt(a.count)+' / '+fmt(a.opportunities):'Não prevista')+'</span></div><div class="overview-activity-track"><i style="--activity-width:'+rate+'%;--activity-color:'+item.color+'"></i></div><small>'+(a.active?pct(a.rate)+' de participação':'Sem atividade prevista neste mês')+'</small></div>';
- }).join('')+'</div>';
-
- const validDistribution=s.groups.reduce((n,g)=>n+g.count,0);
- const palette=['#ef4444','#64748b','#3b82f6','#f59e0b'];
+ const activityMarkup=activityFeed(activityItems.map(item=>{
+  const a=item.stats;
+  return {name:item.name,detail:a.active?fmt(a.count)+' de '+fmt(a.opportunities)+' participações':'Não prevista neste mês',rate:a.rate||0,active:a.active,color:item.color,symbol:item.symbol};
+ }));
+ const distribution=s.groups.slice().reverse();
+ const colorById={excellent:'#10b981',good:'#1495ed',regular:'#f3b91f',bad:'#ef4444'};
+ const validDistribution=distribution.reduce((n,g)=>n+g.count,0);
  let offset=0;
- const stops=s.groups.map((g,i)=>{
+ const stops=distribution.map(g=>{
   const start=offset,share=validDistribution?g.count/validDistribution*100:0;
   offset+=share;
-  return g.count?palette[i]+' '+start.toFixed(2)+'% '+offset.toFixed(2)+'%':null;
+  return g.count?colorById[g.id]+' '+start.toFixed(2)+'% '+offset.toFixed(2)+'%':null;
  }).filter(Boolean);
- const donutBackground=stops.length?'conic-gradient('+stops.join(',')+')':'conic-gradient(#344054 0 100%)';
- const distMarkup='<div class="overview-distribution"><div class="overview-donut" style="--donut-background:'+donutBackground+'"><div><strong>'+validDistribution+'</strong><small>com aderência</small></div></div><div class="overview-dist-legend">'+s.groups.map((g,i)=>{
+ const donutBackground=stops.length?'conic-gradient('+stops.join(',')+')':'conic-gradient(#334155 0 100%)';
+ const distMarkup='<div class="overview-distribution"><div class="overview-donut" style="--donut-background:'+donutBackground+'"><div><strong>'+validDistribution+'</strong><small>jogadores</small></div></div><div class="overview-dist-legend">'+distribution.map(g=>{
   const share=validDistribution?g.count/validDistribution*100:0;
-  return '<div class="overview-dist-row"><i style="--dist-color:'+palette[i]+'"></i><span><b>'+g.name+'</b><small>'+g.range+'</small></span><strong>'+g.count+' <small>'+pct(share)+'</small></strong></div>';
+  return '<div class="overview-dist-row"><i style="--dist-color:'+colorById[g.id]+'"></i><span><b>'+g.name+'</b><small>'+g.range+'</small></span><strong>'+g.count+' <small>'+pct(share)+'</small></strong></div>';
  }).join('')+'</div></div>';
-
  const raidStages=RAID_KEYS.map((key,i)=>{
   const count=s.rows.filter(r=>participate(r,key)).length;
-  return {name:'Raide '+(i+1),count,total:s.players,rate:s.players?count/s.players*100:0,color:'#f59e0b'};
+  return {name:'Raide '+(i+1),count,total:s.players,rate:s.players?count/s.players*100:0,color:'#168fff',value:s.players?count+'/'+s.players+' · '+pct(count/s.players*100):'—'};
  });
- const raidMarkup=s.players?barRows(raidStages.map(x=>({...x,value:x.count+'/'+x.total+' · '+pct(x.rate)}))):'<div class="empty">Sem jogadores para este filtro.</div>';
-
- const alerts=s.rank.filter(r=>adherenceOf(r)!==null&&adherenceOf(r)<70);
- const alertRows=alerts.map(r=>'<tr><td><b>'+esc(r.Nick||'Sem Nick')+'</b></td><td><span class="alert-pill">'+pct(adherenceOf(r))+'</span></td><td>'+esc(groupOf(adherenceOf(r))?.name||'Sem faixa')+'</td><td>'+fmt(scoreOf(r))+' pts</td></tr>').join('');
-
+ const raidMarkup=s.players?barRows(raidStages):'<div class="empty">Sem jogadores para este filtro.</div>';
+ const warKeys=SCORE_KEYS.slice(0,8).filter(key=>weightOf(s.month,key)>0);
+ const alerts=s.rank.filter(r=>adherenceOf(r)!==null&&adherenceOf(r)<70).sort((a,b)=>adherenceOf(a)-adherenceOf(b));
+ const alertRows=alerts.map((r,i)=>{
+  const raids=raidCount(r),wars=warKeys.filter(key=>participate(r,key)).length;
+  const rate=adherenceOf(r);
+  return '<tr><td><b>'+(i+1)+'</b></td><td><b>'+esc(r.Nick||'Sem Nick')+'</b></td><td><span class="alert-pill">'+pct(rate)+'</span><div class="alert-meter"><i style="--alert-width:'+Math.max(0,Math.min(100,rate))+'%"></i></div></td><td>'+raids+'/4</td><td>'+(warKeys.length?wars+'/'+warKeys.length:'—')+'</td><td><b>'+fmt(scoreOf(r))+'</b></td></tr>';
+ }).join('');
+ const rankingAction='<button class="link-btn" type="button" data-go="ranking">Ver ranking <span aria-hidden="true">→</span></button>';
+ const alertAction='<button class="link-btn" type="button" data-go="adherence-analysis">Ver análise <span aria-hidden="true">→</span></button>';
  $('view-overview').innerHTML=
  '<div class="kpis overview-kpis">'+
-  kpi('Membros ativos',fmt(s.players),'Com registro no mês selecionado','👑','#3b82f6')+
-  kpi('Média de aderência',pct(s.avg),'Média individual deste mês','🛡️','#f59e0b')+
-  kpi('Participações em raides',fmt(s.raids),s.slots+' oportunidades no mês','🐉','#3b82f6')+
-  kpi('Presença em guerras',s.war.opportunities?pct(s.war.rate):'—',s.war.count+' de '+s.war.opportunities+' oportunidades','⚔️','#ef4444')+
+  kpi('Membros ativos',fmt(s.players),'Com registro no mês selecionado','♟','#168fff')+
+  kpi('Total de raides',fmt(s.raids),fmt(s.slots)+' oportunidades possíveis','⚔','#168fff')+
+  kpi('Aderência média',pct(s.avg),'Média individual do mês','🛡','#10b981')+
+  kpi('Participação em guerras',s.war.opportunities?pct(s.war.rate):'—',fmt(s.war.count)+' de '+fmt(s.war.opportunities)+' participações','🏆','#f3b91f')+
  '</div>'+
  '<div class="grid-main overview-mid">'+
-  panel('Evolução mensal','Aderência média em cada mês, sem acumular períodos','<div class="chart-wrap">'+lineSvg(trend,'adherence','#3b82f6',v=>fmt(v)+'%',0,100)+'</div><div class="legend"><span><i style="--c:#3b82f6"></i>Aderência média mensal</span></div>')+
-  panel('Top 5 jogadores','Classificação por pontuação no mês selecionado',topBars)+
+  panel('Evolução do clã','Aderência média e participações em raides por mês, sem acumular períodos','<div class="chart-wrap">'+comboChart(trend)+'</div><div class="legend"><span><i style="--c:#168fff"></i>Aderência média</span><span><i style="--c:#ef4444"></i>Participações em raides</span></div>')+
+  panel('Ranking do clã','Os três primeiros por pontuação no mês selecionado',podium(s),rankingAction)+
  '</div>'+
  '<div class="overview-lower">'+
   panel('Atividades do mês','Participação nas atividades previstas',activityMarkup)+
-  panel('Distribuição de aderência','Faixas dos jogadores com cálculo válido',distMarkup)+
-  panel('Participação nas raides','Jogadores presentes em cada uma das quatro etapas',raidMarkup)+
+  panel('Distribuição de aderência','Faixas calculadas a partir dos registros válidos',distMarkup)+
+  panel('Participação nas raides','Presenças em cada uma das quatro etapas',raidMarkup)+
  '</div>'+
- '<div class="overview-alerts">'+panel('Abaixo da meta de aderência','Jogadores com resultado inferior a 70% no mês selecionado',alertRows?table(['Jogador','Aderência','Faixa','Pontuação'],alertRows):'<div class="empty">Nenhum jogador abaixo da meta neste mês.</div>')+'</div>'+
- '<p class="note">Os indicadores e alertas usam somente o mês selecionado. A evolução mostra cada mês como resultado independente, sem acumulado. A planilha atual não registra vitória/derrota nas guerras nem pontuação individual de raides; por isso, o painel mostra presença e participação.</p>';
+ '<div class="overview-alerts">'+panel('Jogadores abaixo da meta ('+alerts.length+')','Aderência inferior a 70% no mês selecionado',alertRows?table(['Pos.','Jogador','Aderência','Raides','Guerras','Pontuação'],alertRows):'<div class="empty">Nenhum jogador abaixo da meta neste mês.</div>',alertAction)+'</div>'+
+ '<p class="note">Os indicadores usam somente o mês selecionado. A evolução mostra cada mês como resultado independente. A planilha registra presença em guerras e participações em raides, mas não registra vitória/derrota nem pontuação individual de raides.</p>';
 }
 function renderActivities(s){
  const groups=[
@@ -922,7 +1091,7 @@ function renderIntegrity(){
  '</div>'+panel('Detalhamento das inconsistências','Problemas encontrados na planilha original',rows?table(['Mês','Tipo','Jogador','Campo','Valor','Detalhe'],rows):'<div class="empty">Nenhuma inconsistência encontrada neste mês e filtro.</div>')+'<p class="note">Esta aba identifica inconsistências. Não altera nem corrige a planilha automaticamente.</p>';
 }
 const META={
- overview:['Clã BOPEbr','Desempenho e participação no mês selecionado.'],
+ overview:['Clã BOPEbr','Dashboard Administrativo · Central de Comando.'],
  activities:['Atividades','Participação por categoria e por etapa de atividade.'],
  evolution:['Evolução','Histórico mensal dos indicadores calculados com a planilha.'],
  ranking:['Ranking','Classificação de jogadores por pontuação e aderência.'],

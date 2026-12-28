@@ -8,7 +8,7 @@
 <style>
 :root{color-scheme:dark;--bg:#07080c;--panel:#11141b;--line:#303744;--red:#e50927;--red2:#ff5267;--text:#f4f6fa;--muted:#9ca6b5;--blue:#42a5ff;--green:#35d58a}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 50% -20%,#40111b 0,#111019 38%,#07080c 75%);font:14px Inter,ui-sans-serif,system-ui,Segoe UI,Arial;color:var(--text);min-height:100vh}
+html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#05060a;font:14px Inter,ui-sans-serif,system-ui,Segoe UI,Arial;color:var(--text)}
 header{max-width:1500px;margin:auto;padding:18px 22px 12px;display:flex;align-items:center;justify-content:space-between;gap:18px}
 .brand{display:flex;align-items:center;gap:12px;min-width:0}
 .mark{width:42px;height:42px;border:1px solid #b6293b;border-radius:12px;background:linear-gradient(145deg,#310b13,#0c0d12);display:grid;place-items:center;box-shadow:0 0 22px #e5092733;color:#fff;font-weight:950;font-size:13px;letter-spacing:-1px}
@@ -20,50 +20,28 @@ a.back:hover,button:hover{border-color:#e50927;background:#201018}
 select{min-width:145px;cursor:pointer}
 button{cursor:pointer}
 button.active{background:#50101d;border-color:#ff5267;box-shadow:0 0 16px #e5092730}
-main{max-width:1500px;margin:auto;padding:0 18px 22px}
+main{width:100vw;height:100vh;margin:0;padding:0}
 .toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:7px 4px 12px}
 .tabs{display:flex;gap:7px;flex-wrap:wrap}
 .tabs button{font-size:12px;font-weight:750;padding:9px 14px}
 .tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.stage{height:min(76vh,850px);min-height:560px;position:relative;overflow:hidden;border:1px solid #35313d;border-radius:18px;background:radial-gradient(ellipse at 50% 55%,#20202b 0,#0b0d13 63%,#06070b 100%);box-shadow:0 24px 70px #000a,inset 0 0 45px #c31a3010}
+.stage{width:100vw;height:100vh;min-height:100vh;position:relative;overflow:hidden;border:0;border-radius:0;background:#05060a;box-shadow:none}
 #scene{display:block;width:100%;height:100%;touch-action:none;outline:none}
 .hint{position:absolute;left:17px;bottom:15px;color:#c0c8d5;background:#090b10c9;border:1px solid #45404c;border-radius:9px;padding:8px 11px;font-size:11px;pointer-events:none;backdrop-filter:blur(8px)}
 .state{position:absolute;right:16px;bottom:15px;display:flex;align-items:center;gap:7px;background:#090b10c9;border:1px solid #3e4652;border-radius:9px;padding:8px 11px;color:#cbd5e1;font-size:11px;pointer-events:none}
 .dot{width:7px;height:7px;border-radius:50%;background:#35d58a;box-shadow:0 0 10px #35d58a}
 .loading{position:absolute;inset:0;display:grid;place-items:center;color:#d9e1ec;background:#080a10e8;font-size:14px;z-index:2}
 footer{max-width:1500px;margin:auto;padding:0 22px 20px;color:#7e8999;font-size:11px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
-@media(max-width:700px){header{align-items:flex-start;padding:14px}.header-actions{width:100%;justify-content:flex-start}.brand{width:100%}header{flex-wrap:wrap}.stage{height:68vh;min-height:470px;border-radius:12px}main{padding:0 9px 15px}.toolbar{margin:6px 2px 9px}.tabs{width:100%}.tabs button{flex:1 1 40%;padding:8px}.tools{width:100%}.hint{left:8px;bottom:8px;font-size:10px}.state{right:8px;bottom:8px;font-size:10px}footer{padding:0 12px 18px}}
+@media(max-width:700px){.stage{width:100vw;height:100svh;min-height:100svh}}
 </style>
 </head>
 <body>
-<header>
-  <div class="brand">
-    <div class="mark">BOPE</div>
-    <div><h1>CLÃ BOPEbr · CENTRAL DE COMANDO 3D</h1><p>Protótipo interativo do painel administrativo</p></div>
-  </div>
-  <div class="header-actions">
-    <a class="back" href="/">← Dashboard original</a>
-    <select id="month" aria-label="Selecionar mês"><option>Carregando meses...</option></select>
-    <button id="reset">Recentrar visualização</button>
-  </div>
-</header>
 <main>
-  <div class="toolbar">
-    <nav class="tabs" aria-label="Visões do protótipo">
-      <button class="active" data-view="overview">Visão geral</button>
-      <button data-view="ranking">Ranking</button>
-      <button data-view="adherence">Aderência</button>
-      <button data-view="raids">Raides</button>
-    </nav>
-  </div>
   <section class="stage" aria-label="Painel 3D interativo">
     <div id="loading" class="loading">Carregando os dados do dashboard...</div>
     <canvas id="scene" aria-label="Painel BOPEbr em três dimensões"></canvas>
-    <div class="hint">Perspectiva 3D fixa · Use o scroll para aproximar ou afastar</div>
-    <div class="state"><span class="dot"></span><span id="connection">Inicializando cena 3D</span></div>
   </section>
 </main>
-<footer><span>Visualização 3D demonstrativa · Os indicadores vêm da planilha integrada ao dashboard.</span><span>Use o botão “Dashboard original” para voltar ao painel habitual.</span></footer>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js"}}</script>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js';
@@ -293,13 +271,9 @@ async function loadData(){
   const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
   DATA=JSON.parse(new TextDecoder().decode(await new Response(stream).arrayBuffer()));
   if(!DATA?.rows?.length||!DATA?.months?.length)throw new Error('A fonte de dados retornou registros vazios.');
-  const monthSelect=$('month');monthSelect.innerHTML='';
-  DATA.months.forEach(m=>{const option=document.createElement('option');option.value=m;option.textContent=m;monthSelect.append(option);});
   month=DATA.months.includes('Dezembro')?'Dezembro':DATA.months[DATA.months.length-1];
-  monthSelect.value=month;
   stats=getStats(month);
   renderSurface();
-  $('connection').textContent='Fonte conectada · '+DATA.rows.length+' registros';
   $('loading').style.display='none';
 }
 function init3D(){
@@ -338,18 +312,8 @@ function resize(){
   const w=canvas.clientWidth,h=canvas.clientHeight;
   camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false);
 }
-document.querySelectorAll('[data-view]').forEach(button=>button.addEventListener('click',()=>{
-  document.querySelectorAll('[data-view]').forEach(b=>b.classList.remove('active'));
-  button.classList.add('active');view=button.dataset.view;renderSurface();
-}));
-$('month').addEventListener('change',()=>{
-  month=$('month').value;stats=getStats(month);renderSurface();
-});
-$('reset').addEventListener('click',()=>{
-  camera.position.set(2.2,1.5,21.5);controls.target.set(0,0,0);controls.update();
-});
 try{init3D();window.addEventListener('resize',resize);await loadData();}
-catch(error){$('loading').textContent='Falha ao iniciar o protótipo: '+error.message;$('connection').textContent='Falha ao carregar';$('connection').style.color='#ff7183';}
+catch(error){$('loading').textContent='Falha ao iniciar o painel: '+error.message;}
 </script>
 </body>
 </html>

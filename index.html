@@ -1839,16 +1839,39 @@ function renderIntegrity(){
  kpi('Configuração de raides',raidProblems?'Revisar':'4/4',raidProblems?'Etapas ativas fora do padrão':'Quatro etapas previstas','✓','#43ce85')+
  '</div>'+panel('Detalhamento das inconsistências','Problemas encontrados na planilha original',rows?table(['Mês','Tipo','Jogador','Campo','Valor','Detalhe'],rows):'<div class="empty">Nenhuma inconsistência encontrada neste mês e filtro.</div>')+'<p class="note">Esta aba identifica inconsistências. Não altera nem corrige a planilha automaticamente.</p>';
 }
+function leagueAdherenceOf(row){
+ const raw=row['Aderência'];
+ if(raw!==null&&raw!==undefined&&String(raw).trim()!==''){
+  const source=typeof raw==='string'?raw.trim().replace(',','.'):raw;
+  const hasPercent=typeof source==='string'&&source.includes('%');
+  const value=Number(String(source).replace('%',''));
+  if(Number.isFinite(value)){
+   const percent=hasPercent?value:(value<=1?value*100:value);
+   return Math.max(0,Math.min(100,percent));
+  }
+ }
+ const max=monthMax(row.Mes);
+ const storedPoints=Number(row.Pontos);
+ const score=Number.isFinite(storedPoints)?storedPoints:scoreOf(row);
+ return Number.isFinite(max)&&max>0&&Number.isFinite(score)?Math.max(0,Math.min(100,score/max*100)):null;
+}
 function renderLeague(s){
  const cutoff=60;
- const rated=s.rows.map(r=>({row:r,rate:adherenceOf(r)}));
+ const month=$('month').value;
+ const selectedPlayer=$('player').value||'Todos';
+ // A elegibilidade é recalculada diretamente para o mês e jogador selecionados.
+ // O valor numérico 0 da coluna Aderência é válido e deve entrar como 0%.
+ const monthPlayers=DATA.rows.filter(r=>r.Mes===month&&(selectedPlayer==='Todos'||String(r.Nick||'')===selectedPlayer));
+ const rated=monthPlayers.map(row=>({row,rate:leagueAdherenceOf(row)}));
  const eligible=rated.filter(x=>x.rate!==null&&x.rate>=cutoff).sort((a,b)=>b.rate-a.rate||String(a.row.Nick||'').localeCompare(String(b.row.Nick||''),'pt-BR'));
  const outside=rated.filter(x=>x.rate!==null&&x.rate<cutoff).sort((a,b)=>a.rate-b.rate||String(a.row.Nick||'').localeCompare(String(b.row.Nick||''),'pt-BR'));
  const noCalc=rated.filter(x=>x.rate===null).sort((a,b)=>String(a.row.Nick||'').localeCompare(String(b.row.Nick||''),'pt-BR'));
+ const zeroCount=outside.filter(x=>x.rate===0).length;
  const pctOf=n=>rated.length?n/rated.length*100:0;
  const makeRows=list=>list.map((x,i)=>{
   const r=x.row;
-  return '<tr><td><b>'+(i+1)+'º</b></td><td><b>'+esc(r.Nick||'Sem Nick')+'</b></td><td>'+esc(r.Nome||'—')+'</td><td><span class="tag '+(x.rate>=cutoff?'green':'')+'">'+pct(x.rate)+'</span></td><td>'+fmt(scoreOf(r))+'</td></tr>';
+  const points=Number.isFinite(Number(r.Pontos))?Number(r.Pontos):scoreOf(r);
+  return '<tr><td><b>'+(i+1)+'º</b></td><td><b>'+esc(r.Nick||'Sem Nick')+'</b></td><td>'+esc(r.Nome||'—')+'</td><td><span class="tag '+(x.rate>=cutoff?'green':'')+'">'+pct(x.rate)+'</span></td><td>'+fmt(points)+'</td></tr>';
  }).join('');
  const eligibleRows=makeRows(eligible),outsideRows=makeRows(outside);
  const noCalcRows=noCalc.map((x,i)=>'<tr><td>'+(i+1)+'</td><td><b>'+esc(x.row.Nick||'Sem Nick')+'</b></td><td>'+esc(x.row.Nome||'—')+'</td><td>Sem aderência calculável</td></tr>').join('');
@@ -1861,10 +1884,10 @@ function renderLeague(s){
   '</div>'+
   '<div class="section-grid">'+
    panel('Elegíveis para a Liga de Clãs','Aderência igual ou superior a '+cutoff+'% no mês selecionado.',eligibleRows?table(['Posição','Jogador','Nome','Aderência','Pontos'],eligibleRows):'<div class="empty">Nenhum jogador atingiu '+cutoff+'% neste mês.</div>')+
-   panel('Fora da elegibilidade','Aderência calculada abaixo de '+cutoff+'%.',outsideRows?table(['Posição','Jogador','Nome','Aderência','Pontos'],outsideRows):'<div class="empty">Nenhum jogador ficou abaixo de '+cutoff+'% neste mês.</div>')+
+   panel('Fora da elegibilidade','Aderência abaixo de '+cutoff+'%, incluindo jogadores com 0%.',outsideRows?table(['Posição','Jogador','Nome','Aderência','Pontos'],outsideRows):'<div class="empty">Nenhum jogador ficou abaixo da meta neste mês.</div>')+
   '</div>'+
-  (noCalc.length?'<div style="margin-top:12px">'+panel('Sem aderência calculável','Estes registros não entram em nenhum dos dois grupos porque não possuem um cálculo válido.',table(['Nº','Jogador','Nome','Situação'],noCalcRows))+'</div>':'')+
-  '<p class="note">Critério da Liga: 60% ou mais de aderência no mês escolhido no filtro. Quando a Liga começar antes do fechamento do mês atual, selecione o mês anterior para avaliar o resultado fechado. Este critério é independente da meta geral de 70%, que continua sendo usada na tabela “Abaixo da meta de aderência” da Visão Geral.</p>';
+  (noCalc.length?'<div style="margin-top:12px">'+panel('Sem aderência calculável','Estes registros não entram em nenhum dos dois grupos porque não possuem um valor de aderência válido.',table(['Nº','Jogador','Nome','Situação'],noCalcRows))+'</div>':'')+
+  '<p class="note">Critério da Liga: 60% ou mais de aderência no mês escolhido no filtro. Valores de 0% são classificados como fora da elegibilidade. Registros sem aderência válida aparecem separadamente. Quando a Liga começar antes do fechamento do mês atual, selecione o mês anterior para avaliar o resultado fechado. Este critério é independente da meta geral de 70% da Visão Geral.</p>';
 }
 
 const META={

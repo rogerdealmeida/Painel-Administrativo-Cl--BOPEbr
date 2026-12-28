@@ -1039,7 +1039,7 @@ select{min-width:126px;padding:7px 9px;border-radius:4px;background:#111925;bord
  .overview-donut{width:92px;height:92px}
 }
 
-.supercell-icon{display:block;width:100%;height:100%;max-width:34px;max-height:34px;object-fit:contain;filter:drop-shadow(0 2px 4px #0008)}.kpi-symbol{overflow:visible;background:transparent!important;padding:0!important}.kpi-symbol .supercell-icon{width:31px;height:31px;max-width:31px;max-height:31px}.feed-icon{display:grid;place-items:center;overflow:visible;background:transparent!important}.feed-icon .supercell-icon{width:27px;height:27px;max-width:27px;max-height:27px}</style>
+.supercell-icon{display:block;width:100%;height:100%;max-width:34px;max-height:34px;object-fit:contain;filter:drop-shadow(0 2px 4px #0008)}.kpi-symbol{overflow:visible;background:transparent!important;padding:0!important}.kpi-symbol .supercell-icon{width:31px;height:31px;max-width:31px;max-height:31px}.feed-icon{display:grid;place-items:center;overflow:visible;background:transparent!important}.feed-icon .supercell-icon{width:27px;height:27px;max-width:27px;max-height:27px}.nav-icon .supercell-icon{width:24px;height:24px;max-width:24px;max-height:24px;object-fit:contain}.nav button{gap:10px}.fan-disclaimer{padding:12px 18px 16px;text-align:center;color:#7f8997;font-size:9px;letter-spacing:.2px;border-top:1px solid #303846;margin:14px 0 0}.fan-disclaimer a{color:#b9c6d7}</style>
 </head>
 <body>
 <div class="app"><aside class="sidebar" id="sidebar"><div class="brand"><div class="brand-top"><div class="logo logo-image"><img src="./Cl%C3%A3%20BOPEbr%20Lideran%C3%A7a%2020251108_002634.jpg" alt="Emblema BOPEbr"></div></div><div class="brand-name">BOPE<span>br</span></div><div class="brand-caption">Juntos somos<br>mais fortes</div></div><div class="nav-label">NAVEGAÇÃO</div><nav class="nav" aria-label="Navegação do dashboard">
@@ -1155,6 +1155,10 @@ async function loadSupercellAssets(){await Promise.all(Object.entries(SUPERCELL_
 function supercellImage(key,alt,extra=''){const src=SUPERCELL_ICON_DATA[key];return src?'<img class="supercell-icon '+extra+'" src="'+src+'" alt="'+esc(alt||'')+'" loading="eager">':'';}
 function supercellIconForKpi(title){const map={'Membros ativos':'Barbarian','Total de raides':'HogRider','Aderência média':'ArcherQueen','Participação em guerras':'BarbarianKing','Guerras':'BarbarianKing','Raides':'HogRider','Jogos de clã':'Pekka','Evento especial':'Wizard','Participações':'BarbarianKing','Presença geral':'BarbarianKing','Batalhas previstas':'Dragon','Jogadores analisados':'Archer','Participações em raides':'HogRider','Aderência de raides':'HogRider','Quatro raides':'Dragon'};return map[title]||null;}
 function supercellIconForActivity(name){return ({'Guerras':'BarbarianKing','Raides':'HogRider','Jogos de clã':'Pekka','Evento especial':'Wizard'})[name]||null;}
+function applySupercellNavIcons(){
+ const map={overview:'Barbarian',activities:'Wizard',evolution:'Dragon',ranking:'BarbarianKing',analysis:'ArcherQueen','adherence-analysis':'GrandWarden',wars:'BarbarianKing',raids:'HogRider',integrity:'Pekka'};
+ document.querySelectorAll('.nav [data-tab]').forEach(button=>{const key=map[button.dataset.tab];if(key&&SUPERCELL_ICON_DATA[key]){const icon=button.querySelector('.nav-icon');if(icon)icon.innerHTML=supercellImage(key,button.textContent.trim());}});
+}
 
 function kpi(title,value,detail,symbol,color){
  const themed=({"Jogadores":"♟","Jogadores ativos":"♟","Participações em guerras":"⚔","Presença nas guerras":"⚔","Presença geral":"⚔","Batalhas previstas":"🏰","Jogadores analisados":"♟","Participações em raides":"✦","Aderência de raides":"✦","Quatro raides":"✦","Jogos de clã":"♜","Aderência média":"◎","Excelente":"★","Bom":"★","Regular ou ruim":"!","Inconsistências":"≡","Duplicidades":"◇","Valores fora do padrão":"!"}[title]||symbol);
@@ -1423,6 +1427,7 @@ async function loadData(){
  const raw=await new Response(stream).arrayBuffer();
  DATA=JSON.parse(new TextDecoder().decode(raw));
  await loadSupercellAssets();
+ applySupercellNavIcons();
  if(!DATA?.rows?.length||!DATA?.months?.length)throw new Error('A planilha não retornou registros válidos.');
  const m=$('month');m.innerHTML='';
  DATA.months.forEach(month=>{const o=document.createElement('option');o.value=month;o.textContent=month;m.append(o)});
@@ -1449,5 +1454,6 @@ loadData().catch(error=>{
 
 </script>
 
+<footer class="fan-disclaimer">Projeto de fã, não oficial. Clash of Clans e suas artes pertencem à Supercell. Este painel não é afiliado, patrocinado nem endossado pela Supercell.</footer>
 </body>
 </html>

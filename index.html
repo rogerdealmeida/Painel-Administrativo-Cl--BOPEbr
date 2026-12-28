@@ -401,6 +401,32 @@ tbody tr:hover{background:#1b2734}
  .filter-summary-current{font-size:9px}
 }
 @media(prefers-reduced-motion:reduce){.view,.kpi,.panel,.fill,.chart .line,.chart .dot,.chart-column rect{animation:none!important;transition:none!important}}
+
+/* Ícones temáticos inspirados em Clash of Clans */
+.nav-icon.coc-icon{width:27px;flex:0 0 27px;text-align:center;font-size:19px;line-height:1;filter:drop-shadow(0 2px 4px #0008)}
+.kpi-symbol{font-size:21px}
+.war-month-heading{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 13px;padding:11px 14px;border:1px solid #34475c;border-radius:11px;background:linear-gradient(100deg,#172638,#151b24)}
+.war-month-heading span{font-size:9px;font-weight:900;letter-spacing:1.4px;color:#8eabc8}
+.war-month-heading strong{font-size:15px;color:#f3f7fc}
+.war-month-heading small{font-size:10px;color:#9ca8b7}
+.war-layout{grid-template-columns:minmax(0,1.5fr) minmax(250px,.8fr);align-items:stretch}
+.war-chart{display:grid;gap:17px;padding:10px 2px}
+.war-chart-row{display:grid;grid-template-columns:116px minmax(70px,1fr) 42px 48px;gap:10px;align-items:center}
+.war-chart-label{display:grid;gap:3px}
+.war-chart-label b{font-size:11px;color:#eef3fa}
+.war-chart-label span{font-size:9px;color:#8f9cac}
+.war-chart-track{height:13px;border-radius:99px;background:#293340;overflow:hidden}
+.war-chart-track i{display:block;width:var(--war-width);height:100%;border-radius:99px;background:linear-gradient(90deg,color-mix(in srgb,var(--war-color) 65%,#17202b),var(--war-color));box-shadow:0 0 12px color-mix(in srgb,var(--war-color) 30%,transparent)}
+.war-chart-row strong{text-align:right;font-size:11px;color:#f1f4f8;font-variant-numeric:tabular-nums}
+.war-chart-row small{text-align:right;color:#aeb9c7;font-size:10px}
+.war-explainer{display:grid;gap:13px;padding:5px 0}
+.war-explainer>div{display:grid;grid-template-columns:25px minmax(0,1fr);gap:9px;align-items:start}
+.war-explainer b{display:grid;place-items:center;width:24px;height:24px;border-radius:8px;background:#20354a;color:#8ecbff;font-size:11px}
+.war-explainer span{font-size:11px;line-height:1.5;color:#c0cad6}
+.war-table-panel{margin-top:13px}
+.war-table-panel table{min-width:700px}
+@media(max-width:720px){.war-layout{grid-template-columns:1fr}.war-chart-row{grid-template-columns:92px minmax(45px,1fr) 38px 42px;gap:7px}.war-chart-label b{font-size:10px}.war-chart-label span{font-size:8px}.war-chart-row strong,.war-chart-row small{font-size:9px}.war-month-heading{gap:7px}.war-month-heading small{flex-basis:100%}}
+
 </style>
 </head>
 <body>
@@ -412,15 +438,15 @@ tbody tr:hover{background:#1b2734}
   </div>
   <div class="nav-label">Painel administrativo</div>
   <nav class="nav" aria-label="Navegação do dashboard">
-    <button class="active" data-tab="overview" style="--tab-color:#45a8ff"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span>Visão geral</button>
-    <button data-tab="activities" style="--tab-color:#a879ff"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="8" height="7" rx="1"/><rect x="13" y="4" width="8" height="7" rx="1"/><rect x="3" y="13" width="8" height="7" rx="1"/><rect x="13" y="13" width="8" height="7" rx="1"/></svg></span>Atividades</button>
-    <button data-tab="evolution" style="--tab-color:#39c6a2"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17 9 11l4 4 8-9"/><path d="M15 6h6v6"/></svg></span>Evolução</button>
-    <button data-tab="ranking" style="--tab-color:#f2bd4e"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v4a4 4 0 0 1-8 0z"/><path d="M8 6H4v2a4 4 0 0 0 4 4M16 6h4v2a4 4 0 0 1-4 4M12 12v5m-5 3h10m-8-3h6"/></svg></span>Ranking</button>
-    <button data-tab="analysis" style="--tab-color:#55b8ff"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11h4v9M10 20V5h4v15M16 20v-7h4v7"/><path d="M2 21h20"/></svg></span>Análise de desempenho</button>
-    <button data-tab="adherence-analysis" style="--tab-color:#48d28c"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18a8 8 0 1 1 16 0"/><path d="m12 14 4-5"/><path d="M7 18h10"/></svg></span>Percentual de aderência</button>
-    <button data-tab="wars" style="--tab-color:#ff647b"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 4 16 16M20 4 4 20"/></svg></span>Guerras</button>
-     <button data-tab="raids" style="--tab-color:#b67cff"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4m0 1c5-4 9 4 14 0v10c-5 4-9-4-14 0"/></svg></span>Raides e jogos de clã</button>
-    <button data-tab="integrity" style="--tab-color:#f1a65b"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 6v5c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/><path d="m8 12 3 3 5-6"/></svg></span>Consistência dos dados</button>
+    <button class="active" data-tab="overview" style="--tab-color:#45a8ff"><span class="nav-icon coc-icon" aria-hidden="true">🏰</span>Visão geral</button>
+    <button data-tab="activities" style="--tab-color:#a879ff"><span class="nav-icon coc-icon" aria-hidden="true">⚒️</span>Atividades</button>
+    <button data-tab="evolution" style="--tab-color:#39c6a2"><span class="nav-icon coc-icon" aria-hidden="true">📈</span>Evolução</button>
+    <button data-tab="ranking" style="--tab-color:#f2bd4e"><span class="nav-icon coc-icon" aria-hidden="true">🏆</span>Ranking</button>
+    <button data-tab="analysis" style="--tab-color:#55b8ff"><span class="nav-icon coc-icon" aria-hidden="true">📊</span>Análise de desempenho</button>
+    <button data-tab="adherence-analysis" style="--tab-color:#48d28c"><span class="nav-icon coc-icon" aria-hidden="true">🛡️</span>Percentual de aderência</button>
+    <button data-tab="wars" style="--tab-color:#ff647b"><span class="nav-icon coc-icon" aria-hidden="true">⚔️</span>Guerras</button>
+     <button data-tab="raids" style="--tab-color:#b67cff"><span class="nav-icon coc-icon" aria-hidden="true">🐉</span>Raides e jogos de clã</button>
+    <button data-tab="integrity" style="--tab-color:#f1a65b"><span class="nav-icon coc-icon" aria-hidden="true">📜</span>Consistência dos dados</button>
   </nav>
   <div class="sidebar-foot"><strong>BOPEbr · CLÃ</strong></div>
 </aside>
@@ -526,7 +552,10 @@ function lineSvg(data,key,color,format,min=0,maxOverride=null){
  return '<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img"><defs><linearGradient id="lineArea" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="'+color+'" stop-opacity=".16"/><stop offset="100%" stop-color="'+color+'" stop-opacity="0"/></linearGradient></defs>'+grid+'<path d="'+path+' L'+pts[pts.length-1].x+','+(T+innerH)+' L'+pts[0].x+','+(T+innerH)+' Z" fill="url(#lineArea)"/><path class="line" d="'+path+'"/>'+dots+labels+'</svg>';
 }
 function barRows(items){return '<div class="bar-list">'+items.map(x=>'<div class="bar-row"><span class="bar-label">'+esc(x.name)+'</span><div class="track"><div class="fill" style="--w:'+Math.max(0,Math.min(100,x.rate||0))+'%;background:linear-gradient(90deg,'+(x.color||'#9d1028')+','+(x.color||'#ff5267')+')"></div></div><span class="bar-value">'+(x.active===false?'Não prevista':esc(x.value??(x.count+'/'+x.total+' · '+pct(x.rate))))+'</span></div>').join('')+'</div>';}
-function kpi(title,value,detail,symbol,color){return '<article class="kpi" style="--accent:'+color+';--glow:'+color+'"><div class="kpi-head"><span>'+title+'</span><span class="kpi-symbol">'+symbol+'</span></div><strong title="'+esc(value)+'">'+esc(value)+'</strong><small>'+detail+'</small></article>';}
+function kpi(title,value,detail,symbol,color){
+ const themed=({"Jogadores":"👑","Jogadores ativos":"👑","Participações em guerras":"⚔️","Presença nas guerras":"🛡️","Presença geral":"🛡️","Batalhas previstas":"🏰","Jogadores analisados":"👑","Participações em raides":"🐉","Aderência de raides":"🐉","Quatro raides":"🐲","Jogos de clã":"🎯","Aderência média":"🛡️","Excelente":"🏆","Bom":"⭐","Regular ou ruim":"⚠️","Inconsistências":"📜","Duplicidades":"🧩","Valores fora do padrão":"🚨"}[title]||symbol);
+ return '<article class="kpi" style="--accent:'+color+';--glow:'+color+'"><div class="kpi-head"><span>'+title+'</span><span class="kpi-symbol" aria-hidden="true">'+themed+'</span></div><strong title="'+esc(value)+'">'+esc(value)+'</strong><small>'+detail+'</small></article>';
+}
 function panel(title,sub,body,action=''){return '<article class="panel"><div class="panel-head"><div><h2>'+title+'</h2><div class="panel-sub">'+sub+'</div></div>'+action+'</div>'+body+'</article>';}
 function table(headers,rows){return '<div class="table-wrap"><table><thead><tr>'+headers.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows+'</tbody></table></div>';}
 function podium(s){
@@ -616,7 +645,7 @@ function renderEvolution(s){
  panel('Pontuação acumulada','Soma dos pontos registrados por mês','<div class="chart-wrap">'+lineSvg(trend,'points','#399cff',v=>fmt(v),0)+'</div>')+
  panel('Participações em raides','Total de participações nas quatro etapas','<div class="chart-wrap">'+lineSvg(trend,'raids','#9f67f4',v=>fmt(v),0)+'</div>')+
  panel('Número de jogadores','Registros mensais da planilha','<div class="chart-wrap">'+lineSvg(trend,'players','#43ce85',v=>fmt(v),0)+'</div>')+
- '</div><div style="margin-top:14px">'+panel('Histórico mensal','Resumo calculado com os dados de cada mês',table(['Mês','Jogadores','Pontos','Aderência média','Raides','Aderência de raides'],rows))+'</div>';
+ '</div><div style="margin-top:14px">'+panel('Histórico mensal','Cada mês é calculado separadamente, sem acumular resultados anteriores',table(['Mês','Jogadores','Pontos','Aderência média','Raides','Aderência de raides'],rows))+'</div>';
 }
 function renderRanking(s){
  const rows=s.rank.map((r,i)=>'<tr><td><b>'+(i+1)+'º</b></td><td><b>'+esc(r.Nick||'Sem Nick')+'</b></td><td>'+esc(r.Nome||'—')+'</td><td>'+fmt(scoreOf(r))+'</td><td><span class="tag '+((adherenceOf(r)||0)>=70?'green':'')+'">'+pct(adherenceOf(r))+'</span></td><td>'+raidCount(r)+'/4</td><td>'+fmt(Number(r['Punição']||0))+'</td></tr>').join('');
@@ -670,17 +699,30 @@ function renderRaids(s){
 }
 
 function renderWars(s){
- const groups=[1,2,3,4].map(n=>{
-  const keys=SCORE_KEYS.slice(0,8).filter(k=>k.startsWith('Guerra '+n+' - ')),active=keys.filter(k=>weightOf(s.month,k)>0);
-  const players=s.rows.map(r=>{const count=active.filter(k=>participate(r,k)).length;return {nick:r.Nick||'Sem Nick',count,total:active.length,rate:active.length?count/active.length*100:0};}).sort((a,b)=>b.count-a.count||a.nick.localeCompare(b.nick,'pt-BR'));
-  const rows=players.map(p=>'<div class="war-player-row"><span class="war-player-name" title="'+esc(p.nick)+'">'+esc(p.nick)+'</span><div class="track"><div class="fill" style="--w:'+p.rate+'%"></div></div><span class="war-player-value">'+p.count+'/'+p.total+' · '+pct(p.rate)+'</span></div>').join('');
-  return {number:n,keys:active,players,body:active.length&&players.length?'<div class="war-player-list">'+rows+'</div>':'<div class="empty">'+(active.length?'Sem jogadores neste filtro.':'Guerra não prevista neste mês.')+'</div>'};
- });
- const opportunities=groups.reduce((sum,g)=>sum+g.keys.length*s.players,0),count=groups.reduce((sum,g)=>sum+g.players.reduce((n,p)=>n+p.count,0),0);
- const complete=s.rows.filter(r=>{const max=groups.reduce((n,g)=>n+g.keys.length,0),done=groups.reduce((n,g)=>n+g.keys.filter(k=>participate(r,k)).length,0);return max>0&&done===max;}).length;
- const rate=opportunities?count/opportunities*100:null,cards=groups.map(g=>panel('Guerra '+g.number,g.keys.length+' batalha(s) prevista(s) · participação individual',g.body)).join('');
- const detail=s.rank.map(r=>{const vals=groups.map(g=>g.keys.length?g.keys.filter(k=>participate(r,k)).length+'/'+g.keys.length+' · '+pct(g.keys.filter(k=>participate(r,k)).length/g.keys.length*100):'—'),total=groups.reduce((n,g)=>n+g.keys.filter(k=>participate(r,k)).length,0),max=groups.reduce((n,g)=>n+g.keys.length,0);return '<tr><td><b>'+esc(r.Nick||'Sem Nick')+'</b></td>'+vals.map(v=>'<td>'+v+'</td>').join('')+'<td><b>'+total+'/'+max+'</b></td><td>'+pct(max?total/max*100:null)+'</td></tr>';}).join('');
- $('view-wars').innerHTML='<div class="kpis">'+kpi('Participações em guerras',count,opportunities+' oportunidades possíveis','⚔','#ff647b')+kpi('Presença nas guerras',pct(rate),'Participações ÷ oportunidades previstas','◎','#399cff')+kpi('Jogadores com presença total',complete,'Participaram de todas as batalhas previstas','♛','#43ce85')+kpi('Guerras previstas',groups.filter(g=>g.keys.length).length,'De quatro grupos de guerra','▣','#f1b83d')+'</div><div class="section-grid">'+cards+'</div><div style="margin-top:10px">'+panel('Resumo individual por jogador','Quantidade de batalhas e percentual de presença em cada guerra',detail?table(['Jogador','Guerra 1','Guerra 2','Guerra 3','Guerra 4','Total','Presença'],detail):'<div class="empty">Sem registros para este filtro.</div>')+'</div><p class="note">Cada batalha prevista no mês conta como uma oportunidade. Campos sem peso previsto não entram no cálculo. Os filtros de mês e jogador são aplicados aos gráficos e à tabela.</p>';
+ const battles=SCORE_KEYS.slice(0,8).map(key=>{
+  const active=weightOf(s.month,key)>0,players=s.rows.filter(r=>participate(r,key)).length;
+  return {key,war:key.match(/^Guerra (\\d+)/)?.[1]||'',day:key.split(' - ')[1]||'',active,players,total:s.players,rate:active&&s.players?players/s.players*100:0};
+ }).filter(x=>x.active);
+ const warCount=new Set(battles.map(x=>x.war)).size,opportunities=battles.length*s.players;
+ const participations=battles.reduce((n,x)=>n+x.players,0),rate=opportunities?participations/opportunities*100:null;
+ const chart=battles.length?'<div class="war-chart">'+battles.map(x=>{
+  const color=x.day==='Seg'?'#55a9ef':'#e85b70';
+  return '<div class="war-chart-row"><div class="war-chart-label"><b>Guerra '+x.war+'</b><span>'+({Seg:'Segunda-feira',Qua:'Quarta-feira'}[x.day]||x.day)+'</span></div><div class="war-chart-track"><i style="--war-width:'+x.rate+'%;--war-color:'+color+'"></i></div><strong>'+x.players+'/'+x.total+'</strong><small>'+pct(x.rate)+'</small></div>';
+ }).join('')+'</div><div class="legend"><span><i style="--c:#55a9ef"></i> Segunda-feira</span><span><i style="--c:#e85b70"></i> Quarta-feira</span></div>':'<div class="empty">Nenhuma batalha de guerra foi prevista neste mês.</div>';
+ const rows=s.rank.map((r,i)=>{
+  const vals=[1,2,3,4].map(n=>{const keys=battles.filter(x=>x.war===String(n)),done=keys.filter(x=>participate(r,x.key)).length;return keys.length?done+'/'+keys.length:'—';});
+  const done=battles.filter(x=>participate(r,x.key)).length;
+  return '<tr><td><b>'+(i+1)+'º</b></td><td><b>'+esc(r.Nick||'Sem Nick')+'</b></td>'+vals.map(v=>'<td>'+v+'</td>').join('')+'<td><b>'+done+'/'+battles.length+'</b></td><td>'+pct(battles.length?done/battles.length*100:null)+'</td></tr>';
+ }).join('');
+ $('view-wars').innerHTML='<div class="war-month-heading"><span>MÊS ANALISADO</span><strong>'+esc(s.month)+'</strong><small>Os números abaixo consideram somente este mês.</small></div><div class="kpis">'+
+ kpi('Participações',participations,'Presenças registradas nas batalhas','⚔️','#e85b70')+
+ kpi('Presença geral',pct(rate),'Participações ÷ oportunidades do mês','🛡️','#55a9ef')+
+ kpi('Batalhas previstas',battles.length,'Em '+warCount+' guerra(s) neste mês','🏰','#f1b83d')+
+ kpi('Jogadores analisados',s.players,'Conforme o filtro de jogador','👑','#50c58a')+
+ '</div><div class="section-grid war-layout">'+
+ panel('Presença por batalha','Quantidade de jogadores presentes em cada batalha prevista',chart)+
+ panel('Como ler este painel','A contagem é feita separadamente em cada batalha do mês selecionado.','<div class="war-explainer"><div><b>1</b><span>O total à direita mostra presentes / jogadores analisados.</span></div><div><b>2</b><span>A barra representa o percentual de presença naquela batalha.</span></div><div><b>3</b><span>Batalhas não previstas no mês não entram no cálculo.</span></div><div><b>4</b><span>O filtro de jogador altera os números e a tabela sem misturar meses.</span></div></div>')+
+ '</div><div class="war-table-panel">'+panel('Participação por jogador','Cada coluna mostra presenças nas batalhas daquela guerra, somente no mês selecionado.',rows?table(['Posição','Jogador','Guerra 1','Guerra 2','Guerra 3','Guerra 4','Total','Presença'],rows):'<div class="empty">Sem jogadores para este mês e filtro.</div>')+'</div><p class="note">Não há soma de meses anteriores. O total e os percentuais são recalculados a partir das batalhas previstas no mês escolhido.</p>';
 }
 function integrityIssues(){
  const issues=[];

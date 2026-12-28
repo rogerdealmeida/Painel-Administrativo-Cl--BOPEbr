@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09090d">
+<title>BOPEbr | Painel administrativo</title>
+<style>
+:root{color-scheme:dark;--bg:#09090d;--panel:#15151b;--panel2:#1b1b23;--line:#34343e;--text:#f5f5f7;--muted:#a7a7b2;--red:#e50927;--red2:#ff5267;--blue:#399cff;--green:#43ce85;--gold:#f1b83d;--purple:#9f67f4}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 80% -15%,#3b0915 0,#191016 27%,#09090d 65%);color:var(--text);font:14px Inter,system-ui,Segoe UI,Arial,sans-serif;min-height:100vh}
+button,select{font:inherit}
+button{cursor:pointer}
+.app{min-height:100vh;display:grid;grid-template-columns:250px minmax(0,1fr)}
+.sidebar{position:sticky;top:0;height:100vh;padding:18px 14px;background:linear-gradient(180deg,#101015,#0c0c10);border-right:1px solid #38232a;display:flex;flex-direction:column;z-index:5}
+.brand{padding:10px 12px 20px;border-bottom:1px solid #2c252d;margin-bottom:18px}
+.brand-top{display:flex;align-items:center;gap:12px}
+.logo{width:54px;height:54px;flex:0 0 54px;display:grid;place-items:center;border:1px solid #a52b3f;border-radius:14px;background:linear-gradient(145deg,#3e0e19,#101015);box-shadow:0 0 24px #e5092730;font-weight:950;font-size:16px;letter-spacing:-1px}
+.brand-name{font-size:19px;font-weight:900;letter-spacing:.5px}.brand-name span{color:var(--red2)}
+.brand small{display:block;color:#c3aab0;font-size:10px;letter-spacing:1.8px;margin-top:5px}
+.nav-label{padding:12px 12px 7px;color:#777783;font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
+.nav{display:grid;gap:5px}
+.nav button{width:100%;display:flex;align-items:center;gap:12px;text-align:left;border:1px solid transparent;background:transparent;color:#bfc0ca;padding:11px 12px;border-radius:10px;font-size:13px;font-weight:650;transition:.18s}
+.nav button:hover{background:#21151b;color:#fff;border-color:#4b202c}
+.nav button.active{background:linear-gradient(100deg,#5b101f,#321019);border-color:#e12a43;color:#fff;box-shadow:inset 3px 0 #ff5267,0 5px 20px #0004}
+.nav-icon{width:20px;text-align:center;font-size:15px;color:#aab0bf}
+.nav button.active .nav-icon{color:#ff8391}
+.sidebar-foot{margin-top:auto;padding:14px 12px;border:1px solid #34222a;border-radius:12px;background:linear-gradient(145deg,#201018,#111116)}
+.sidebar-foot strong{display:block;font-size:12px;letter-spacing:.7px}.sidebar-foot small{display:block;color:#ab969d;font-size:10px;margin-top:5px}
+.main{min-width:0;padding:24px clamp(16px,2.2vw,34px) 28px}
+.topbar{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:22px}
+.eyebrow{color:#ff687c;font-size:10px;font-weight:850;letter-spacing:2px;text-transform:uppercase}
+h1{font-size:26px;line-height:1.1;margin:6px 0 6px;letter-spacing:-.6px}
+.subtitle{margin:0;color:var(--muted);font-size:12px}
+.filters{display:flex;align-items:flex-end;gap:9px;flex-wrap:wrap;justify-content:flex-end}
+.filter{display:grid;gap:5px}.filter label{font-size:10px;color:#93939f;font-weight:750;letter-spacing:.7px;text-transform:uppercase}
+select{background:#121219;color:#f1f1f4;border:1px solid #41414c;border-radius:9px;padding:10px 12px;min-width:145px;outline:none}
+select:focus{border-color:#fa5168;box-shadow:0 0 0 3px #e5092720}
+.status{display:flex;align-items:center;gap:7px;border:1px solid #285b3e;background:#102319;color:#a7ebc2;border-radius:9px;padding:10px 11px;font-size:10px;font-weight:750;white-space:nowrap}
+.status i{width:7px;height:7px;border-radius:50%;background:#43ce85;box-shadow:0 0 9px #43ce85;display:block}
+.view{display:none;animation:fade .22s ease}.view.active{display:block}
+@keyframes fade{from{opacity:.25;transform:translateY(4px)}to{opacity:1;transform:none}}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:14px}
+.kpi{position:relative;overflow:hidden;min-width:0;background:linear-gradient(145deg,#20202a,#14141a 76%);border:1px solid #393943;border-radius:14px;padding:17px 17px 15px;box-shadow:0 12px 30px #0003}
+.kpi:after{content:"";position:absolute;width:105px;height:105px;border-radius:50%;right:-40px;top:-47px;background:var(--glow,#e50927);opacity:.10;filter:blur(1px)}
+.kpi-head{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#b8b8c3;font-size:10px;text-transform:uppercase;letter-spacing:1px;font-weight:800}
+.kpi-symbol{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:#ffffff0b;color:var(--accent,var(--red2));font-size:17px}
+.kpi strong{display:block;font-size:31px;line-height:1.1;margin:12px 0 5px;letter-spacing:-.7px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kpi small{display:block;color:#9999a5;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.panel{min-width:0;background:linear-gradient(145deg,#1b1b23,#121218);border:1px solid #383842;border-radius:14px;padding:17px;box-shadow:0 10px 26px #0003}
+.panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:15px}
+.panel h2{font-size:14px;margin:0;font-weight:850;letter-spacing:.1px}
+.panel-sub{font-size:10px;color:#92929e;margin-top:5px}
+.link-btn{background:transparent;border:1px solid #51404a;color:#ff8594;padding:7px 10px;border-radius:8px;font-size:10px;font-weight:800}
+.link-btn:hover{background:#3b111d;border-color:#f04b63}
+.grid-main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,.85fr);gap:14px;margin-bottom:14px}
+.grid-bottom{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);gap:14px}
+.chart-wrap{width:100%;min-width:0;overflow:hidden}
+svg.chart{display:block;width:100%;height:auto;overflow:visible}
+.chart text{font-family:inherit;fill:#9ea0ad;font-size:10px}
+.chart .gridline{stroke:#353540;stroke-width:1;stroke-dasharray:3 4}
+.chart .line{fill:none;stroke:#ff5267;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.chart .dot{fill:#ff667b;stroke:#fff;stroke-width:1.4}
+.legend{display:flex;align-items:center;gap:13px;flex-wrap:wrap;color:#b8b8c4;font-size:10px;margin-top:7px}
+.legend span{display:flex;align-items:center;gap:6px}.legend i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.rank-list{display:grid;gap:8px}
+.rank-item{display:grid;grid-template-columns:27px minmax(0,1fr) auto;align-items:center;gap:9px;padding:8px 9px;border-bottom:1px solid #30303a}
+.rank-item:last-child{border:0}
+.rank-pos{font-size:15px;font-weight:950;color:#f0b944;text-align:center}
+.rank-name{font-weight:750;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rank-detail{font-size:10px;color:#9b9ba7;margin-top:3px}
+.rank-score{text-align:right;font-size:12px;font-weight:850}.rank-score small{display:block;color:#a4a4af;font-size:9px;font-weight:500;margin-top:3px}
+.podium{display:grid;grid-template-columns:1fr 1.12fr 1fr;gap:8px;align-items:end;margin:7px 0 12px}
+.podium-person{text-align:center;min-width:0}
+.podium-avatar{width:48px;height:48px;margin:0 auto 8px;display:grid;place-items:center;border-radius:50%;font-weight:950;font-size:16px;border:2px solid #575765;background:linear-gradient(145deg,#343440,#13131a);color:#eee}
+.podium-person.first .podium-avatar{width:58px;height:58px;border-color:#e6b54d;color:#ffd778;box-shadow:0 0 20px #e6b54d25}
+.podium-name{font-size:10px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.podium-rate{font-size:10px;color:#ffbf59;font-weight:800;margin:4px 0}
+.podium-base{border-radius:8px 8px 0 0;background:linear-gradient(180deg,#35333f,#1c1b23);padding:8px 3px 6px;font-size:17px;font-weight:950;border:1px solid #494752;border-bottom:0}
+.first .podium-base{padding:15px 3px 7px;background:linear-gradient(180deg,#62451f,#292019);border-color:#99713a;color:#ffda82}
+.podium-person.third .podium-base{padding:5px 3px;background:linear-gradient(180deg,#49312b,#211918)}
+.insight-list{display:grid;gap:0}
+.insight{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #30303a}
+.insight:last-child{border:0}
+.insight-mark{width:25px;height:25px;flex:0 0 25px;border-radius:8px;display:grid;place-items:center;background:#32151e;color:#ff7183;font-size:12px;font-weight:900}
+.insight strong{display:block;font-size:11px}.insight small{display:block;color:#9c9ca8;font-size:10px;margin-top:3px;line-height:1.45}
+.dist-layout{display:grid;grid-template-columns:145px minmax(0,1fr);gap:17px;align-items:center}
+.donut{width:140px;height:140px;border-radius:50%;position:relative;display:grid;place-items:center;background:conic-gradient(#43ce85 0 25%,#e7cf50 25% 50%,#f0a34b 50% 75%,#ff5267 75% 100%)}
+.donut:before{content:"";position:absolute;inset:17px;border-radius:50%;background:#191920}
+.donut-center{position:relative;text-align:center}.donut-center strong{display:block;font-size:27px}.donut-center small{color:#9b9ba6;font-size:9px}
+.dist-legend{display:grid;gap:12px}
+.dist-row{display:grid;grid-template-columns:9px minmax(0,1fr) auto;gap:8px;align-items:center;font-size:10px}
+.dist-row i{width:8px;height:8px;border-radius:3px;background:var(--c)}
+.dist-row span{color:#d6d6dd}.dist-row b{font-size:10px}
+.bar-list{display:grid;gap:14px}
+.bar-row{display:grid;grid-template-columns:76px minmax(70px,1fr) 74px;gap:10px;align-items:center}
+.bar-label{font-size:10px;color:#c7c7d0;font-weight:750}
+.track{height:11px;border-radius:99px;background:#30303b;overflow:hidden}
+.fill{height:100%;width:var(--w);background:linear-gradient(90deg,#9d1028,#ff5267);border-radius:99px}
+.bar-value{text-align:right;color:#dfdfe5;font-size:10px;font-weight:800}
+.table-wrap{overflow:auto;border:1px solid #34343f;border-radius:10px}
+table{width:100%;border-collapse:collapse;min-width:610px}
+th,td{padding:11px 12px;border-bottom:1px solid #30303a;text-align:left;font-size:11px;white-space:nowrap}
+th{background:#181820;color:#9c9ca8;text-transform:uppercase;letter-spacing:.6px;font-size:9px;position:sticky;top:0}
+tbody tr:hover{background:#29202a}tbody tr:last-child td{border-bottom:0}
+.tag{display:inline-flex;padding:4px 7px;border-radius:20px;border:1px solid #57303b;background:#32151d;color:#ff9aa7;font-size:9px;font-weight:800}
+.tag.green{border-color:#28583c;background:#11271b;color:#88e6ad}.tag.gold{border-color:#645027;background:#2b2110;color:#f4d17b}
+.metric-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.metric-mini{padding:13px;border:1px solid #363641;border-radius:11px;background:#17171e}
+.metric-mini small{color:#9c9ca8;font-size:9px;text-transform:uppercase;letter-spacing:.8px;font-weight:800}
+.metric-mini strong{display:block;font-size:24px;margin-top:7px}
+.section-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.group-card{background:#17171e;border:1px solid #393943;border-radius:12px;padding:14px;min-width:0}
+.group-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.group-head strong{font-size:12px}.group-head span{font-size:10px;color:#b8b8c2}
+.player-bars{display:grid;gap:10px}
+.player-line{display:grid;grid-template-columns:minmax(80px,1fr) minmax(60px,1.5fr) 47px;gap:8px;align-items:center}
+.player-line .name{font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.player-line .track{height:8px}
+.player-line b{text-align:right;font-size:10px}
+.empty{padding:24px;text-align:center;color:#9696a2;font-size:11px}
+.note{color:#92929e;font-size:10px;line-height:1.5;margin-top:12px}
+.error{margin:20px auto;max-width:700px;padding:18px 20px;border:1px solid #77303f;background:#29131a;border-radius:12px;color:#ffc1c9;font-size:13px}
+@media(max-width:1120px){.app{grid-template-columns:215px minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-main,.grid-bottom{grid-template-columns:minmax(0,1fr)}.dist-layout{grid-template-columns:135px minmax(0,1fr)}}
+@media(max-width:720px){.app{display:block}.sidebar{position:relative;width:100%;height:auto;padding:10px 12px;border-right:0;border-bottom:1px solid #38232a}.brand{padding:4px 5px 11px;margin-bottom:8px}.logo{width:42px;height:42px;flex-basis:42px}.brand-name{font-size:16px}.brand small{font-size:8px}.nav-label,.sidebar-foot{display:none}.nav{display:flex;overflow-x:auto;gap:5px;padding-bottom:2px}.nav button{width:auto;min-width:max-content;padding:9px 10px;font-size:10px;gap:7px}.nav-icon{width:auto}.main{padding:16px 12px 22px}.topbar{display:block;margin-bottom:16px}h1{font-size:23px}.filters{justify-content:flex-start;margin-top:14px}.filter{flex:1;min-width:125px}.filter select{width:100%;min-width:0}.status{align-self:end}.kpis{gap:8px}.kpi{padding:13px}.kpi strong{font-size:25px}.kpi-head{font-size:9px}.panel{padding:13px}.section-grid{grid-template-columns:1fr}.dist-layout{grid-template-columns:116px minmax(0,1fr);gap:10px}.donut{width:112px;height:112px}.donut:before{inset:14px}.dist-legend{gap:8px}}
+@media(max-width:390px){.kpis{grid-template-columns:1fr 1fr}.kpi strong{font-size:22px}.dist-layout{grid-template-columns:1fr;justify-items:center}.dist-legend{width:100%}.metric-grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand">
+    <div class="brand-top"><div class="logo">BOPE</div><div><div class="brand-name">CLÃ BOPE<span>br</span></div><small>JUNTOS SOMOS MAIS FORTES</small></div></div>
+  </div>
+  <div class="nav-label">Painel administrativo</div>
+  <nav class="nav" aria-label="Navegação do dashboard">
+    <button class="active" data-tab="overview"><span class="nav-icon">⌂</span>Visão geral</button>
+    <button data-tab="activities"><span class="nav-icon">▥</span>Atividades</button>
+    <button data-tab="evolution"><span class="nav-icon">⌁</span>Evolução</button>
+    <button data-tab="ranking"><span class="nav-icon">♜</span>Ranking</button>
+    <button data-tab="analysis"><span class="nav-icon">◉</span>Análise de desempenho</button>
+    <button data-tab="adherence-analysis"><span class="nav-icon">◌</span>Percentual de aderência</button>
+    <button data-tab="raids"><span class="nav-icon">✣</span>Raides e jogos de clã</button>
+    <button data-tab="integrity"><span class="nav-icon">⬡</span>Consistência dos dados</button>
+  </nav>
+  <div class="sidebar-foot"><strong>BOPEbr · CLÃ</strong><small>UNIDADE · PARTICIPAÇÃO · EVOLUÇÃO</small></div>
+</aside>
+<main class="main">
+  <header class="topbar">
+    <div>
+      <div class="eyebrow">Central de comando · BOPEbr</div>
+      <h1 id="page-title">Visão geral</h1>
+      <p class="subtitle" id="page-subtitle">Acompanhamento de participação, desempenho e consistência do clã.</p>
+    </div>
+    <div class="filters">
+      <div class="filter"><label for="month">Mês</label><select id="month"><option>Carregando...</option></select></div>
+      <div class="filter"><label for="player">Jogador</label><select id="player"><option value="Todos">Todos os jogadores</option></select></div>
+      <div class="status"><i></i><span id="status-text">Carregando planilha</span></div>
+    </div>
+  </header>
+
+  <section class="view active" id="view-overview" data-view="overview"></section>
+  <section class="view" id="view-activities" data-view="activities"></section>
+  <section class="view" id="view-evolution" data-view="evolution"></section>
+  <section class="view" id="view-ranking" data-view="ranking"></section>
+  <section class="view" id="view-analysis" data-view="analysis"></section>
+  <section class="view" id="view-adherence-analysis" data-view="adherence-analysis"></section>
+  <section class="view" id="view-raids" data-view="raids"></section>
+  <section class="view" id="view-integrity" data-view="integrity"></section>
+</main>
+</div>
+<div id="error-area"></div>
+<script>
+const SCORE_KEYS=['Guerra 1 - Seg','Guerra 1 - Qua','Guerra 2 - Seg','Guerra 2 - Qua','Guerra 3 - Seg','Guerra 3 - Qua','Guerra 4 - Seg','Guerra 4 - Qua','Punição','Raid 1','Raid 2','Raid 3','Raid 4','Jogos de clã','Evento especial'];
+const RAID_KEYS=['Raid 1','Raid 2','Raid 3','Raid 4'];
+const GROUPS=[
+ {id:'bad',name:'Ruim',range:'0 a 30%',min:0,max:30,color:'#ff5267'},
+ {id:'regular',name:'Regular',range:'30 a 50%',min:30,max:50,color:'#f0a34b'},
+ {id:'good',name:'Bom',range:'50 a 70%',min:50,max:70,color:'#e7cf50'},
+ {id:'excellent',name:'Excelente',range:'70 a 100%',min:70,max:100,color:'#43ce85'}
+];
+const $=id=>document.getElementById(id);
+const fmt=n=>Number(n||0).toLocaleString('pt-BR',{maximumFractionDigits:1});
+const pct=n=>n===null||n===undefined||!Number.isFinite(Number(n))?'—':Number(n).toLocaleString('pt-BR',{maximumFractionDigits:1})+'%';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const monthOrder=[];
+let DATA=null,activeTab='overview';
+function weightOf(month,key){const idx=SCORE_KEYS.indexOf(key);return idx<0?0:Number((DATA.weights?.[month]?.values||[])[idx]||0);}
+function scoreOf(row){const weights=DATA.weights?.[row.Mes]?.values||[];return SCORE_KEYS.reduce((sum,key,i)=>sum+Number(row[key]||0)*Number(weights[i]||0),0);}
+function monthMax(month){return Number(DATA.weights?.[month]?.max||0);}
+function adherenceOf(row){const max=monthMax(row.Mes),score=scoreOf(row);return max>0?Math.max(0,Math.min(1,score/max))*100:null;}
+function raidCount(row){return RAID_KEYS.filter(k=>Number(row[k])===1).length;}
+function participate(row,key){return Number(row[key])===1;}
+function selectedRows(){const m=$('month').value,p=$('player').value;return DATA.rows.filter(r=>r.Mes===m&&(p==='Todos'||String(r.Nick||'')===p));}
+function monthRows(m){return DATA.rows.filter(r=>r.Mes===m);}
+function sortedRows(rows){return [...rows].sort((a,b)=>scoreOf(b)-scoreOf(a)||(adherenceOf(b)||0)-(adherenceOf(a)||0)||String(a.Nick||'').localeCompare(String(b.Nick||''),'pt-BR'));}
+function average(values){const v=values.filter(x=>x!==null&&Number.isFinite(x));return v.length?v.reduce((a,b)=>a+b,0)/v.length:null;}
+function groupOf(value){return GROUPS.find(g=>value>=g.min&&(g.max===100?value<=100:value<g.max));}
+function activityStats(rows,keyList,month){
+ const active=keyList.filter(k=>weightOf(month,k)>0),opportunities=rows.length*active.length;
+ const count=rows.reduce((sum,r)=>sum+active.filter(k=>participate(r,k)).length,0);
+ return {active:active.length>0,activeKeys:active,opportunities,count,rate:opportunities?count/opportunities*100:null};
+}
+function monthlyStats(m){
+ const rows=monthRows(m),valid=rows.map(adherenceOf).filter(v=>v!==null);
+ const raids=rows.reduce((n,r)=>n+raidCount(r),0),slots=rows.length*4;
+ return {month:m,rows,players:rows.length,points:rows.reduce((n,r)=>n+scoreOf(r),0),avg:average(valid),raids,slots,raidRate:slots?raids/slots*100:null,top:sortedRows(rows)[0]||null};
+}
+function currentStats(){
+ const month=$('month').value,rows=selectedRows(),rank=sortedRows(rows),valid=rows.map(adherenceOf).filter(v=>v!==null);
+ const raids=rows.reduce((n,r)=>n+raidCount(r),0),slots=rows.length*4;
+ const groups=GROUPS.map(g=>({ ...g,players:sortedRows(rows.filter(r=>{const v=adherenceOf(r);return v!==null&&v>=g.min&&(g.max===100?v<=100:v<g.max)})),count:rows.filter(r=>{const v=adherenceOf(r);return v!==null&&v>=g.min&&(g.max===100?v<=100:v<g.max)}).length}));
+ return {month,rows,rank,players:rows.length,points:rows.reduce((n,r)=>n+scoreOf(r),0),avg:average(valid),perfect:valid.filter(v=>v>=99.9).length,raids,slots,raidRate:slots?raids/slots*100:null,top:rank[0]||null,groups,war:activityStats(rows,SCORE_KEYS.slice(0,8),month),raidActivity:activityStats(rows,RAID_KEYS,month),games:activityStats(rows,['Jogos de clã'],month),event:activityStats(rows,['Evento especial'],month)};
+}
+function playerFilterOptions(){
+ const p=$('player'),previous=p.value||'Todos';
+ p.innerHTML='<option value="Todos">Todos os jogadores</option>';
+ [...new Set(DATA.rows.map(r=>String(r.Nick||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt-BR')).forEach(n=>{const o=document.createElement('option');o.value=n;o.textContent=n;p.append(o)});
+ if([...p.options].some(o=>o.value===previous))p.value=previous;
+}
+function monthlyTrend(){
+ return DATA.months.map(m=>{
+ const rows=monthRows(m),values=rows.map(adherenceOf).filter(v=>v!==null);
+ const raids=rows.reduce((n,r)=>n+raidCount(r),0);
+ const players=rows.length;
+ return {month:m,adherence:average(values),raids,raidRate:players?raids/(players*4)*100:null,players,points:rows.reduce((n,r)=>n+scoreOf(r),0)};
+ });
+}
+function lineSvg(data,key,color,format,min=0,maxOverride=null){
+ const valid=data.filter(x=>x[key]!==null&&x[key]!==undefined);
+ if(!valid.length)return '<div class="empty">Sem dados para este gráfico.</div>';
+ const W=720,H=250,L=42,R=18,T=22,B=42,innerW=W-L-R,innerH=H-T-B;
+ const max=maxOverride??Math.max(1,...valid.map(x=>Number(x[key])||0));
+ const minVal=min;
+ const span=Math.max(1,max-minVal);
+ const pts=valid.map((d,i)=>({x:L+(valid.length===1?innerW/2:i*innerW/(valid.length-1)),y:T+innerH-(Number(d[key])-minVal)/span*innerH,d}));
+ const grid=[0,.25,.5,.75,1].map(k=>{const y=T+innerH-k*innerH;const v=minVal+span*k;return '<line class="gridline" x1="'+L+'" y1="'+y+'" x2="'+(W-R)+'" y2="'+y+'"/><text x="'+(L-9)+'" y="'+(y+4)+'" text-anchor="end">'+format(v)+'</text>'}).join('');
+ const path=pts.map((p,i)=>(i?'L':'M')+p.x.toFixed(1)+','+p.y.toFixed(1)).join(' ');
+ const dots=pts.map(p=>'<circle class="dot" cx="'+p.x+'" cy="'+p.y+'" r="5"><title>'+esc(p.d.month)+': '+format(p.d[key])+'</title></circle><text x="'+p.x+'" y="'+(p.y-13)+'" text-anchor="middle" style="fill:#f5f5f7;font-weight:800">'+format(p.d[key])+'</text><text x="'+p.x+'" y="'+(H-12)+'" text-anchor="middle">'+esc(p.d.month.slice(0,3))+'</text>').join('');
+ return '<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img"><defs><linearGradient id="lineArea" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="'+color+'" stop-opacity=".24"/><stop offset="100%" stop-color="'+color+'" stop-opacity="0"/></linearGradient></defs>'+grid+'<path d="'+path+' L'+pts[pts.length-1].x+','+(T+innerH)+' L'+pts[0].x+','+(T+innerH)+' Z" fill="url(#lineArea)"/><path class="line" d="'+path+'" style="stroke:'+color+'"/>'+dots+'</svg>';
+}
+function barRows(items){return '<div class="bar-list">'+items.map(x=>'<div class="bar-row"><span class="bar-label">'+esc(x.name)+'</span><div class="track"><div class="fill" style="--w:'+Math.max(0,Math.min(100,x.rate||0))+'%;background:linear-gradient(90deg,'+(x.color||'#9d1028')+','+(x.color||'#ff5267')+')"></div></div><span class="bar-value">'+(x.active===false?'Não prevista':esc(x.value??(x.count+'/'+x.total+' · '+pct(x.rate))))+'</span></div>').join('')+'</div>';}
+function kpi(title,value,detail,symbol,color){return '<article class="kpi" style="--accent:'+color+';--glow:'+color+'"><div class="kpi-head"><span>'+title+'</span><span class="kpi-symbol">'+symbol+'</span></div><strong title="'+esc(value)+'">'+esc(value)+'</strong><small>'+detail+'</small></article>';}
+function panel(title,sub,body,action=''){return '<article class="panel"><div class="panel-head"><div><h2>'+title+'</h2><div class="panel-sub">'+sub+'</div></div>'+action+'</div>'+body+'</article>';}
+function table(headers,rows){return '<div class="table-wrap"><table><thead><tr>'+headers.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows+'</tbody></table></div>';}
+function podium(s){
+ const top=s.rank.slice(0,3);
+ if(!top.length)return '<div class="empty">Sem jogadores para este filtro.</div>';
+ const layout=[top[1],top[0],top[2]];
+ return '<div class="podium">'+layout.map((r,i)=>r?'<div class="podium-person '+(i===1?'first':i===2?'third':'')+'"><div class="podium-avatar">'+esc(String(r.Nick||'?').slice(0,2).toUpperCase())+'</div><div class="podium-name" title="'+esc(r.Nick)+'">'+esc(r.Nick||'Sem Nick')+'</div><div class="podium-rate">'+pct(adherenceOf(r))+'</div><div class="podium-base">'+(i===1?'1':i===0?'2':'3')+'º</div></div>':'<div></div>').join('')+'</div>';
+}
+function renderOverview(s){
+ const trend=monthlyTrend();
+ const activities=[
+  {name:'Guerras',count:s.war.count,total:s.war.opportunities,rate:s.war.rate,active:s.war.active,color:'#e64b61'},
+  {name:'Raides',count:s.raidActivity.count,total:s.raidActivity.opportunities,rate:s.raidActivity.rate,active:s.raidActivity.active,color:'#399cff'},
+  {name:'Jogos de clã',count:s.games.count,total:s.games.opportunities,rate:s.games.rate,active:s.games.active,color:'#9f67f4'},
+  {name:'Evento especial',count:s.event.count,total:s.event.opportunities,rate:s.event.rate,active:s.event.active,color:'#e7cf50'}
+ ];
+ const groups=s.groups.map(g=>({name:g.name,count:g.count,share:s.players?g.count/s.players*100:0,color:g.color}));
+ const total=groups.reduce((n,g)=>n+g.share,0);
+ const stops=[];let acc=0;groups.forEach(g=>{const next=acc+(total?g.share/total*100:0);stops.push(g.color+' '+acc+'% '+next+'%');acc=next;});
+ const donutStyle='background:conic-gradient('+(total?stops.join(','):'#383842 0 100%')+')';
+ const best=s.top;
+ const insights=[];
+ if(best)insights.push({symbol:'1',title:'Líder de pontuação',desc:best.Nick+' · '+fmt(scoreOf(best))+' pontos e '+pct(adherenceOf(best))+' de aderência.'});
+ const perfect=s.rows.filter(r=>adherenceOf(r)!==null&&adherenceOf(r)>=99.9);
+ insights.push({symbol:'✓',title:'Aderência máxima',desc:perfect.length+' jogador(es) atingiram 100% neste mês.'});
+ insights.push({symbol:'4',title:'Raides completas',desc:s.rows.filter(r=>raidCount(r)===4).length+' jogador(es) participaram das quatro etapas.'});
+ insights.push({symbol:'↗',title:'Participação em raides',desc:s.raidRate===null?'Sem oportunidades registradas.':pct(s.raidRate)+' das quatro oportunidades por jogador.'});
+ $('view-overview').innerHTML=
+ '<div class="kpis">'+
+ kpi('Jogadores no mês',fmt(s.players),'Registros do mês selecionado','♟','#ff5267')+
+ kpi('Pontuação total',fmt(s.points),'Soma dos pontos recalculados','▥','#399cff')+
+ kpi('Aderência média',pct(s.avg),'Pontuação sobre o máximo mensal','◎','#43ce85')+
+ kpi('Participações em raides',fmt(s.raids),s.slots+' oportunidades · '+pct(s.raidRate),'✣','#f1b83d')+
+ '</div>'+
+ '<div class="grid-main">'+
+ panel('Evolução do desempenho','Aderência média mensal de todos os registros', '<div class="chart-wrap">'+lineSvg(trend,'adherence','#ff5267',v=>fmt(v)+'%',0,100)+'</div><div class="legend"><span><i style="--c:#ff5267"></i>Aderência média</span></div>')+
+ panel('Ranking do clã','Destaques por pontuação e aderência',podium(s),'<button class="link-btn" data-go="ranking">Ver ranking →</button>')+
+ '</div>'+
+ '<div class="grid-bottom">'+
+ panel('Atividades do mês','Participações registradas ÷ oportunidades previstas',barRows(activities.map(a=>({...a,value:a.active?a.count+'/'+a.total+' · '+pct(a.rate):'Não prevista'}))))+
+ panel('Distribuição de aderência','Faixas de desempenho no mês selecionado','<div class="dist-layout"><div class="donut" style="'+donutStyle+'"><div class="donut-center"><strong>'+s.players+'</strong><small>jogadores</small></div></div><div class="dist-legend">'+groups.map(g=>'<div class="dist-row" style="--c:'+g.color+'"><i></i><span>'+g.name+' ('+GROUPS.find(x=>x.name===g.name).range+')</span><b>'+g.count+' · '+pct(g.share)+'</b></div>').join('')+'</div></div>')+
+ '</div><div style="margin-top:14px">'+panel('Destaques do mês','Indicadores extraídos dos registros disponíveis','<div class="insight-list">'+insights.map(i=>'<div class="insight"><div class="insight-mark">'+i.symbol+'</div><div><strong>'+i.title+'</strong><small>'+i.desc+'</small></div></div>').join('')+'</div>')+'</div>';
+}
+function renderActivities(s){
+ const groups=[
+  {title:'Guerras',keys:SCORE_KEYS.slice(0,8),color:'#e64b61'},
+  {title:'Raides',keys:RAID_KEYS,color:'#399cff'},
+  {title:'Jogos de clã',keys:['Jogos de clã'],color:'#9f67f4'},
+  {title:'Evento especial',keys:['Evento especial'],color:'#e7cf50'}
+ ];
+ const cards=groups.map(g=>{
+ const stats=activityStats(s.rows,g.keys,s.month);
+ const items=g.keys.filter(k=>weightOf(s.month,k)>0).map(k=>({name:k,count:s.rows.filter(r=>participate(r,k)).length,total:s.players}));
+ return '<article class="group-card"><div class="group-head"><strong>'+g.title+'</strong><span>'+(stats.active?stats.count+'/'+stats.opportunities+' · '+pct(stats.rate):'Não prevista')+'</span></div>'+ (stats.active?barRows(items.map(x=>({...x,rate:x.total?x.count/x.total*100:0,value:x.count+'/'+x.total+' · '+pct(x.total?x.count/x.total*100:0),color:g.color}))).replace('class="bar-list"','class="bar-list"'):'<div class="empty">Atividade sem peso previsto neste mês.</div>')+'</article>';
+ }).join('');
+ $('view-activities').innerHTML='<div class="kpis">'+
+ kpi('Guerras',s.war.count+'/'+s.war.opportunities,s.war.active?pct(s.war.rate)+' de presença':'Não prevista','▥','#ff5267')+
+ kpi('Raides',s.raidActivity.count+'/'+s.raidActivity.opportunities,s.raidActivity.active?pct(s.raidActivity.rate)+' de presença':'Não prevista','✣','#399cff')+
+ kpi('Jogos de clã',s.games.active?s.games.count+'/'+s.games.opportunities:'—',s.games.active?pct(s.games.rate)+' de presença':'Não prevista','♜','#9f67f4')+
+ kpi('Evento especial',s.event.active?s.event.count+'/'+s.event.opportunities:'—',s.event.active?pct(s.event.rate)+' de presença':'Não prevista','◆','#e7cf50')+
+ '</div><div class="section-grid">'+cards+'</div><p class="note">Os percentuais consideram somente as atividades com peso maior que zero no mês selecionado.</p>';
+}
+function renderEvolution(s){
+ const trend=monthlyTrend();
+ const rows=trend.map(t=>'<tr><td><b>'+esc(t.month)+'</b></td><td>'+t.players+'</td><td>'+fmt(t.points)+'</td><td>'+pct(t.adherence)+'</td><td>'+t.raids+'/'+(t.players*4)+'</td><td>'+pct(t.raidRate)+'</td></tr>').join('');
+ $('view-evolution').innerHTML='<div class="section-grid">'+
+ panel('Aderência média','Evolução percentual por mês','<div class="chart-wrap">'+lineSvg(trend,'adherence','#ff5267',v=>fmt(v)+'%',0,100)+'</div>')+
+ panel('Pontuação acumulada','Soma dos pontos registrados por mês','<div class="chart-wrap">'+lineSvg(trend,'points','#399cff',v=>fmt(v),0)+'</div>')+
+ panel('Participações em raides','Total de participações nas quatro etapas','<div class="chart-wrap">'+lineSvg(trend,'raids','#9f67f4',v=>fmt(v),0)+'</div>')+
+ panel('Número de jogadores','Registros mensais da planilha','<div class="chart-wrap">'+lineSvg(trend,'players','#43ce85',v=>fmt(v),0)+'</div>')+
+ '</div><div style="margin-top:14px">'+panel('Histórico mensal','Resumo calculado com os dados de cada mês',table(['Mês','Jogadores','Pontos','Aderência média','Raides','Aderência de raides'],rows))+'</div>';
+}
+function renderRanking(s){
+ const rows=s.rank.map((r,i)=>'<tr><td><b>'+(i+1)+'º</b></td><td><b>'+esc(r.Nick||'Sem Nick')+'</b></td><td>'+esc(r.Nome||'—')+'</td><td>'+fmt(scoreOf(r))+'</td><td><span class="tag '+((adherenceOf(r)||0)>=70?'green':'')+'">'+pct(adherenceOf(r))+'</span></td><td>'+raidCount(r)+'/4</td><td>'+fmt(Number(r['Punição']||0))+'</td></tr>').join('');
+ $('view-ranking').innerHTML=panel('Classificação geral','Ordenação por pontos; desempate pela aderência',table(['Posição','Jogador','Nome','Pontos','Aderência','Raides','Penalidade'],rows)||'<div class="empty">Sem registros para este filtro.</div>')+'<p class="note">A ordem considera a pontuação calculada pelos pesos de cada mês e, em caso de empate, a aderência.</p>';
+}
+function renderAnalysis(s){
+ const top=s.rank.slice(0,10),max=Math.max(1,...top.map(scoreOf));
+ const topRows=top.map((r,i)=>'<div class="player-line"><span class="name">'+(i+1)+'. '+esc(r.Nick)+'</span><div class="track"><div class="fill" style="--w:'+Math.max(1,scoreOf(r)/max*100)+'%"></div></div><b>'+fmt(scoreOf(r))+'</b></div>').join('');
+ const penalty=s.rows.filter(r=>Number(r['Punição']||0)>0).sort((a,b)=>Number(b['Punição']||0)-Number(a['Punição']||0));
+ const hist=DATA.months.map(m=>{const rows=monthRows(m);return {m,players:rows.length,penalties:rows.filter(r=>Number(r['Punição']||0)>0).length};});
+ $('view-analysis').innerHTML='<div class="section-grid">'+
+ panel('Maiores pontuações','Top 10 do mês selecionado','<div class="player-bars">'+(topRows||'<div class="empty">Sem registros.</div>')+'</div>')+
+ panel('Indicadores do mês','Resumo do filtro atual','<div class="metric-grid">'+
+ '<div class="metric-mini"><small>Aderência média</small><strong>'+pct(s.avg)+'</strong></div>'+
+ '<div class="metric-mini"><small>100% de aderência</small><strong>'+s.perfect+'</strong></div>'+
+ '<div class="metric-mini"><small>Raides realizadas</small><strong>'+s.raids+'/'+s.slots+'</strong></div>'+
+ '<div class="metric-mini"><small>Jogadores com penalidade</small><strong>'+penalty.length+'</strong></div>'+
+ '</div>')+
+ panel('Jogadores com penalidade','Registros de penalidade na planilha',penalty.length?table(['Jogador','Penalidade'],penalty.map(r=>'<tr><td><b>'+esc(r.Nick)+'</b></td><td>'+fmt(r['Punição'])+'</td></tr>').join('')):'<div class="empty">Nenhuma penalidade registrada neste mês e filtro.</div>')+
+ panel('Evolução de participação','Quantidade de jogadores com penalidade por mês','<div class="chart-wrap">'+lineSvg(hist.map(x=>({month:x.m,penalties:x.penalties})),'penalties','#e7cf50',v=>fmt(v),0)+'</div>')+
+ '</div>';
+}
+function renderAdherence(s){
+ const total=Math.max(1,s.players);
+ const cards=s.groups.map(g=>{
+ const share=g.count/total*100;
+ const people=g.players.slice(0,15).map(r=>'<div class="player-line"><span class="name">'+esc(r.Nick||'Sem Nick')+'</span><div class="track"><div class="fill" style="--w:'+Math.min(100,adherenceOf(r))+'%;background:'+g.color+'"></div></div><b>'+pct(adherenceOf(r))+'</b></div>').join('');
+ return '<article class="group-card"><div class="group-head"><strong>'+g.name+' · '+g.range+'</strong><span>'+g.count+' jogador(es) · '+pct(share)+'</span></div><div class="player-bars">'+(people||'<div class="empty">Nenhum jogador nesta faixa.</div>')+'</div></article>';
+ }).join('');
+ $('view-adherence-analysis').innerHTML='<div class="kpis">'+
+ kpi('Aderência média',pct(s.avg),'Média dos registros válidos','◎','#43ce85')+
+ kpi('Excelente',s.groups[3].count,'Aderência de 70% a 100%','◆','#43ce85')+
+ kpi('Bom',s.groups[2].count,'Aderência de 50% a 70%','◈','#e7cf50')+
+ kpi('Regular ou ruim',s.groups[0].count+s.groups[1].count,'Aderência abaixo de 50%','◇','#f0a34b')+
+ '</div><div class="section-grid">'+cards+'</div><p class="note">Os limites são aplicados sem sobreposição: 30% entra em Regular, 50% em Bom e 70% em Excelente.</p>';
+}
+function renderRaids(s){
+ const stages=RAID_KEYS.map((key,i)=>{const count=s.rows.filter(r=>participate(r,key)).length;return {name:'Raide '+(i+1),count,total:s.players,rate:s.players?count/s.players*100:0,color:'#e50927'};});
+ const gamePlayers=s.rows.filter(r=>participate(r,'Jogos de clã')).length;
+ const gamesActive=s.games.active;
+ const rows=s.rank.map((r,i)=>'<tr><td>'+(i+1)+'º</td><td><b>'+esc(r.Nick||'Sem Nick')+'</b></td><td>'+raidCount(r)+'/4</td><td>'+pct(raidCount(r)/4*100)+'</td><td><span class="tag '+(participate(r,'Jogos de clã')?'green':'')+'">'+(gamesActive?(participate(r,'Jogos de clã')?'Participou':'Não participou'):'Não previsto')+'</span></td></tr>').join('');
+ $('view-raids').innerHTML='<div class="kpis">'+
+ kpi('Participações em raides',s.raids,s.slots+' oportunidades possíveis','✣','#399cff')+
+ kpi('Aderência de raides',pct(s.raidRate),'Divisão pelas quatro oportunidades','◎','#43ce85')+
+ kpi('Quatro raides',s.rows.filter(r=>raidCount(r)===4).length,'Jogadores com participação completa','♜','#f1b83d')+
+ kpi('Jogos de clã',gamesActive?gamePlayers+'/'+s.players:'—',gamesActive?pct(s.games.rate)+' dos jogadores':'Atividade não prevista','◆','#9f67f4')+
+ '</div><div class="section-grid">'+
+ panel('Participação por etapa','Cada raide conta como uma oportunidade para cada jogador',barRows(stages.map(x=>({...x,value:x.count+'/'+x.total+' · '+pct(x.rate)}))))+
+ panel('Jogos de clã','Participação registrada no mês',gamesActive?'<div class="metric-grid"><div class="metric-mini"><small>Participantes</small><strong>'+gamePlayers+'</strong></div><div class="metric-mini"><small>Total de jogadores</small><strong>'+s.players+'</strong></div></div><div style="margin-top:18px">'+barRows([{name:'Jogos de clã',count:gamePlayers,total:s.players,rate:s.games.rate,value:pct(s.games.rate),color:'#9f67f4'}])+'</div>':'<div class="empty">Jogos de clã não previstos neste mês.</div>')+
+ '</div><div style="margin-top:14px">'+panel('Detalhamento por jogador','Aderência de raides calculada sobre quatro oportunidades',table(['Posição','Jogador','Raides','Aderência','Jogos de clã'],rows))+'</div>';
+}
+function integrityIssues(){
+ const issues=[];
+ for(const m of DATA.months){
+  const rows=monthRows(m),nickCounts=new Map(),idCounts=new Map();
+  rows.forEach(r=>{const nick=String(r.Nick||'').trim();if(nick)nickCounts.set(nick,(nickCounts.get(nick)||0)+1);if(r.ID!==null&&r.ID!==undefined&&r.ID!=='')idCounts.set(String(r.ID),(idCounts.get(String(r.ID))||0)+1)});
+  nickCounts.forEach((n,nick)=>{if(n>1)issues.push({month:m,type:'Nick duplicado',nick,field:'Nick',value:n,detail:'O mesmo Nick aparece mais de uma vez no mês.'})});
+  idCounts.forEach((n,id)=>{if(n>1)issues.push({month:m,type:'ID duplicado',nick:'—',field:'ID',value:id,detail:'O mesmo ID aparece mais de uma vez no mês.'})});
+  const active=RAID_KEYS.filter(k=>weightOf(m,k)>0).length;
+  if(active!==4)issues.push({month:m,type:'Configuração das raides',nick:'—',field:'Pesos',value:active,detail:'O mês precisa prever quatro etapas ativas de raid.'});
+  rows.forEach(r=>{
+   SCORE_KEYS.forEach(k=>{const v=r[k];if(v!==null&&v!==undefined&&v!==''&&![0,1].includes(Number(v)))issues.push({month:m,type:'Valor fora do padrão',nick:r.Nick||'—',field:k,value:v,detail:'O campo aceita somente 0 ou 1.'})});
+   const expected=SCORE_KEYS.reduce((sum,k,i)=>sum+Number(r[k]||0)*Number((DATA.weights?.[m]?.values||[])[i]||0),0);
+   if(Math.abs(expected-scoreOf(r))>.01)issues.push({month:m,type:'Pontuação divergente',nick:r.Nick||'—',field:'Pontos',value:r.Pontos,detail:'A pontuação não corresponde aos pesos e presenças da linha.'});
+  });
+ }
+ return issues;
+}
+function renderIntegrity(){
+ const all=integrityIssues(),m=$('month').value,p=$('player').value;
+ const filtered=all.filter(x=>x.month===m&&(p==='Todos'||x.nick==='—'||x.nick===p));
+ const invalid=filtered.filter(x=>x.type==='Valor fora do padrão').length;
+ const duplicates=filtered.filter(x=>x.type.includes('duplicado')).length;
+ const raidProblems=filtered.filter(x=>x.type==='Configuração das raides').length;
+ const rows=filtered.map(x=>'<tr><td>'+esc(x.month)+'</td><td>'+esc(x.type)+'</td><td>'+esc(x.nick)+'</td><td>'+esc(x.field)+'</td><td>'+esc(x.value)+'</td><td>'+esc(x.detail)+'</td></tr>').join('');
+ $('view-integrity').innerHTML='<div class="kpis">'+
+ kpi('Inconsistências',filtered.length,'Ocorrências no filtro atual','⬡','#ff5267')+
+ kpi('Valores fora do padrão',invalid,'Campos diferentes de 0 ou 1','!', '#f0a34b')+
+ kpi('Duplicidades',duplicates,'Nick ou ID repetido','≡','#399cff')+
+ kpi('Configuração de raides',raidProblems?'Revisar':'4/4',raidProblems?'Etapas ativas fora do padrão':'Quatro etapas previstas','✓','#43ce85')+
+ '</div>'+panel('Detalhamento das inconsistências','Problemas encontrados na planilha original',rows?table(['Mês','Tipo','Jogador','Campo','Valor','Detalhe'],rows):'<div class="empty">Nenhuma inconsistência encontrada neste mês e filtro.</div>')+'<p class="note">Esta aba identifica inconsistências. Não altera nem corrige a planilha automaticamente.</p>';
+}
+const META={
+ overview:['Visão geral','Acompanhamento de participação, desempenho e consistência do clã.'],
+ activities:['Atividades','Participação por categoria e por etapa de atividade.'],
+ evolution:['Evolução','Histórico mensal dos indicadores calculados com a planilha.'],
+ ranking:['Ranking','Classificação de jogadores por pontuação e aderência.'],
+ analysis:['Análise de desempenho','Comparação de pontuação, participação e penalidades.'],
+ 'adherence-analysis':['Percentual de aderência','Distribuição dos jogadores nas quatro faixas de aderência.'],
+ raids:['Raides e jogos de clã','Participação nas quatro etapas de raid e nos jogos de clã.'],
+ integrity:['Consistência dos dados','Validação de duplicidades, campos e cálculos da planilha.']
+};
+function goTab(tab,update=true){
+ if(!META[tab])tab='overview';
+ activeTab=tab;
+ document.querySelectorAll('.nav [data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
+ document.querySelectorAll('[data-view]').forEach(v=>v.classList.toggle('active',v.dataset.view===tab));
+ $('page-title').textContent=META[tab][0];$('page-subtitle').textContent=META[tab][1];
+ if(update&&location.hash!=='#'+tab)history.pushState(null,'','#'+tab);
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function render(){
+ if(!DATA)return;
+ const s=currentStats();
+ renderOverview(s);renderActivities(s);renderEvolution(s);renderRanking(s);renderAnalysis(s);renderAdherence(s);renderRaids(s);renderIntegrity();
+}
+async function loadData(){
+ const response=await fetch('/index.html',{cache:'no-store'});
+ if(!response.ok)throw new Error('Não foi possível acessar a página original do dashboard.');
+ const html=await response.text();
+ const match=html.match(/atob\("([A-Za-z0-9+/=]+)"\)/);
+ if(!match)throw new Error('Não foi possível encontrar os dados incorporados no dashboard.');
+ if(!('DecompressionStream'in window))throw new Error('O navegador não oferece suporte à leitura dos dados compactados.');
+ const bytes=Uint8Array.from(atob(match[1]),c=>c.charCodeAt(0));
+ const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+ DATA=JSON.parse(new TextDecoder().decode(await new Response(stream).arrayBuffer()));
+ if(!DATA?.rows?.length||!DATA?.months?.length)throw new Error('A planilha não retornou registros válidos.');
+ const m=$('month');m.innerHTML='';
+ DATA.months.forEach(month=>{const o=document.createElement('option');o.value=month;o.textContent=month;m.append(o)});
+ m.value=DATA.months.includes('Dezembro')?'Dezembro':DATA.months[DATA.months.length-1];
+ playerFilterOptions();$('status-text').textContent=DATA.rows.length+' registros carregados';
+ render();goTab(location.hash.slice(1)||'overview',false);
+}
+document.querySelectorAll('.nav [data-tab]').forEach(b=>b.addEventListener('click',()=>goTab(b.dataset.tab)));
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)goTab(b.dataset.go)});
+$('month').addEventListener('change',render);
+$('player').addEventListener('change',render);
+window.addEventListener('popstate',()=>goTab(location.hash.slice(1)||'overview',false));
+window.addEventListener('hashchange',()=>goTab(location.hash.slice(1)||'overview',false));
+loadData().catch(error=>{$('error-area').innerHTML='<div class="error">Falha ao carregar o dashboard: '+esc(error.message)+'</div>';$('status-text').textContent='Falha ao carregar';});
+</script>
+</body>
+</html>

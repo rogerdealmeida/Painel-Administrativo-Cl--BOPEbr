@@ -750,12 +750,157 @@ tbody tr:hover{background:#17283e}
 @media(prefers-reduced-motion:reduce){
  .performance-chart .trend-line,.performance-chart .trend-dot,.chart-column rect,.feed-track i,.overview-donut{animation:none!important}
 }
+
+/* Referência visual aprovada: painel 2D compacto, tecnológico e de alto contraste */
+:root{
+ --bg:#08090e;--panel:#12151e;--panel2:#191d28;--line:#343b49;
+ --text:#f5f6fa;--muted:#9da6b5;--red:#e21e3a;--red2:#ff405d;
+ --blue:#249cff;--green:#25cf86;--gold:#efb83f
+}
+body{
+ background:radial-gradient(ellipse at 78% -15%,#4a101c 0,#211019 25%,#0a0b11 67%);
+ background-attachment:fixed
+}
+.app{grid-template-columns:236px minmax(0,1fr)}
+.sidebar{
+ background:linear-gradient(180deg,#101118 0%,#090a10 100%);
+ border-right:1px solid #55202c;box-shadow:10px 0 34px #0008
+}
+.brand{padding:9px 7px 17px;border-bottom:1px solid #47202a}
+.logo.logo-image{
+ width:96px;height:96px;flex-basis:96px;border:2px solid #ed304b;
+ background:radial-gradient(circle,#39131d,#100d13 72%);
+ box-shadow:0 0 0 5px #e21e3a1b,0 0 30px #e21e3a55
+}
+.brand-name{font-size:25px;letter-spacing:-.7px}
+.brand-name span{color:#ff405d}
+.brand-caption{color:#e5aab4;font-size:10px;letter-spacing:1.1px}
+.nav-label,.nav-group-title{color:#8f98a8}
+.nav-group-title{border-top-color:#33232c;color:#e6b64e}
+.nav button{color:#cbd1dc;border-radius:9px;padding:11px 10px}
+.nav button:hover{background:#24151d;border-color:#552333}
+.nav button.active{
+ background:linear-gradient(100deg,#8e1429,#3c111c);
+ border-color:#e63851;box-shadow:inset 3px 0 #ff6075,0 5px 18px #e21e3a26
+}
+.main{padding:18px clamp(15px,1.8vw,28px) 25px}
+.topbar{align-items:center;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #302832}
+.eyebrow{color:#ff536b;letter-spacing:2px}
+h1{font-size:clamp(22px,2vw,29px);font-weight:900;letter-spacing:-.8px}
+.subtitle{color:#a9aebb;font-size:10px}
+.header-filters select{background:#141722;border-color:#3b4352}
+.header-filters select:focus{border-color:#ef4058;box-shadow:0 0 0 3px #e21e3a22}
+.header-filters .status{background:#10251d;border-color:#236044}
+.kpis.overview-kpis{gap:12px;margin-bottom:13px}
+.overview-kpis .kpi{
+ min-height:116px;padding:14px 15px;
+ background:linear-gradient(145deg,#1b1e28 0%,#10121a 78%);
+ border:1px solid #3a414f;border-radius:12px;
+ box-shadow:0 10px 25px #0006,inset 0 1px #ffffff0b
+}
+.overview-kpis .kpi:nth-child(1){border-top:2px solid #ed304b;--accent:#ff536b;--glow:#ed304b}
+.overview-kpis .kpi:nth-child(2){border-top:2px solid #27a0ff;--accent:#45b2ff;--glow:#168fff}
+.overview-kpis .kpi:nth-child(3){border-top:2px solid #e9b441;--accent:#f4c65f;--glow:#e9b441}
+.overview-kpis .kpi:nth-child(4){border-top:2px solid #25cf86;--accent:#45e2a0;--glow:#25cf86}
+.overview-kpis .kpi-head{font-size:9px;color:#c2c7d1}
+.overview-kpis .kpi-symbol{background:#ffffff0c;border:1px solid #ffffff10}
+.overview-kpis .kpi strong{font-size:clamp(23px,2vw,30px);color:#fff}
+.overview-kpis .kpi small{color:#9ba3b2;font-size:9px}
+.panel{
+ background:linear-gradient(145deg,#191c26 0%,#10121a 100%);
+ border:1px solid #3b414e;border-radius:12px;
+ box-shadow:0 10px 25px #0006,inset 0 1px #ffffff09;
+ padding:15px
+}
+.panel h2{font-size:13px;font-weight:850;color:#f4f5f8}
+.panel-sub{font-size:9px;color:#9ca5b4}
+.grid-main.overview-mid{
+ grid-template-columns:minmax(0,1.16fr) minmax(310px,.84fr);
+ gap:12px;margin-bottom:12px
+}
+.overview-mid>.panel{min-height:315px}
+.performance-chart{min-height:235px;max-height:270px}
+.performance-chart .trend-line{stroke:#249cff;stroke-width:3.7}
+.performance-chart .trend-dot{fill:#249cff;filter:drop-shadow(0 0 6px #249cff)}
+.performance-chart .chart-column rect{filter:drop-shadow(0 0 5px #e21e3a44)}
+.legend{font-size:9px;color:#c0c5ce}
+.podium{
+ min-height:245px;padding:12px 5px 0;
+ background:radial-gradient(ellipse at 50% 55%,#431724 0,#21151e 47%,transparent 80%)
+}
+.podium-avatar{border-color:#707887;background:linear-gradient(145deg,#343a48,#12151e)}
+.podium-person.first .podium-avatar{
+ border-color:#f0bd50;background:linear-gradient(145deg,#63451e,#17151a);
+ box-shadow:0 0 23px #efb83f55
+}
+.podium-base{background:linear-gradient(180deg,#39465a,#171c27);border-color:#536078}
+.podium-person.first .podium-base{background:linear-gradient(180deg,#76531e,#292016);color:#ffdf8a}
+.podium-person.third .podium-base{background:linear-gradient(180deg,#69372f,#241817)}
+.overview-lower{
+ display:grid;grid-template-columns:repeat(12,minmax(0,1fr));
+ gap:12px;margin-bottom:12px
+}
+.overview-lower>.panel{grid-column:span 4;min-height:215px}
+.overview-distribution{grid-template-columns:108px minmax(0,1fr);gap:10px}
+.overview-donut{width:104px;height:104px}
+.overview-donut:before{background:#151923}
+.overview-dist-row>span b{color:#f1f3f7}
+.overview-lower .bar-list{gap:13px;padding-top:9px}
+.overview-lower .bar-row{grid-template-columns:53px minmax(45px,1fr) 75px;gap:7px}
+.overview-lower .track{height:8px;background:#303643}
+.overview-lower .fill{background:linear-gradient(90deg,#b81430,#ff536b)!important}
+.overview-alerts{margin-top:0}
+.overview-alerts>.panel{padding:14px 15px}
+.overview-alerts th{background:#1b202b}
+.overview-alerts tbody tr:hover{background:#251a22}
+.alert-pill{background:#3a1721;border-color:#8e2a3e;color:#ff9aaa}
+.alert-meter{background:#34303a}
+.alert-meter i{background:linear-gradient(90deg,#c81532,#ff536b)}
+.note{color:#939baa}
+@media(max-width:1100px){
+ .app{grid-template-columns:205px minmax(0,1fr)}
+ .overview-lower>.panel{grid-column:span 6}
+}
+@media(max-width:850px){
+ .grid-main.overview-mid{grid-template-columns:1fr}
+ .overview-mid>.panel{min-height:0}
+}
+@media(max-width:720px){
+ .app{display:block}
+ .sidebar{position:relative;width:100%;height:auto;padding:12px 11px;border-right:0;border-bottom:1px solid #55202c}
+ .brand{padding:4px 5px 12px;margin-bottom:8px}
+ .logo.logo-image{width:70px;height:70px;flex-basis:70px}
+ .brand-name{font-size:20px}
+ .brand-caption{font-size:9px;margin-top:5px}
+ .nav-label,.sidebar-foot{display:none}
+ .nav{display:flex;overflow-x:auto;gap:5px;padding-bottom:3px}
+ .nav button{width:auto;min-width:max-content;padding:9px 10px;font-size:10px}
+ .main{padding:11px 10px 18px}
+ .topbar{display:grid;gap:9px;align-items:start}
+ h1{font-size:22px}
+ .header-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .header-filters .status{grid-column:1/-1;justify-self:start}
+ .overview-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .overview-kpis .kpi{min-height:91px;padding:10px}
+ .overview-kpis .kpi strong{font-size:21px}
+ .grid-main.overview-mid,.overview-lower{grid-template-columns:1fr;gap:9px}
+ .overview-lower>.panel{grid-column:1/-1;min-height:0}
+ .performance-chart{min-height:190px;max-height:225px}
+ .podium{min-height:215px}
+ .overview-distribution{grid-template-columns:96px minmax(0,1fr)}
+ .overview-donut{width:92px;height:92px}
+}
+@media(prefers-reduced-motion:reduce){
+ .performance-chart .trend-line,.performance-chart .trend-dot,.chart-column rect,
+ .feed-track i,.overview-donut{animation:none!important}
+}
+
 </style>
 </head>
 <body>
 <div class="app"><aside class="sidebar" id="sidebar"><div class="brand"><div class="brand-top"><div class="logo logo-image"><img src="./Cl%C3%A3%20BOPEbr%20Lideran%C3%A7a%2020251108_002634.jpg" alt="Emblema BOPEbr"></div></div><div class="brand-name">BOPE<span>br</span></div><div class="brand-caption">Juntos somos<br>mais fortes</div></div><div class="nav-label">NAVEGAÇÃO</div><nav class="nav" aria-label="Navegação do dashboard">
 <button class="active" data-tab="overview"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="9" width="16" height="12" rx="2"/><path d="M8 9V4h3v5m2 0V4h3v5M9 21v-5h6v5M4 13H2m20 0h-2"/></svg></span>Visão geral</button><button data-tab="activities"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 7 3-3 4 4-3 3M4 20l9-9m-5-3 4-4 5 5-4 4M3 21l4-4"/></svg></span>Atividades</button><button data-tab="evolution"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17 9 11l4 4 8-9"/><path d="M15 6h6v6M3 21h18"/></svg></span>Evolução</button><button data-tab="ranking"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0V4Zm0 2H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4M12 13v5m-4 3h8m-7-3h6"/></svg></span>Ranking</button><button data-tab="analysis"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h17M8 15v-4m5 4V7m5 8V3"/></svg></span>Análise de desempenho</button><button data-tab="adherence-analysis"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg></span>Percentual de aderência</button><div class="nav-group-title">BATALHAS</div><button data-tab="wars"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 4 7 7m-4-9 4 4-5 5-4-4 4-5Zm9 9 7 7m-2-18 4 4-5 5-4-4 5-5ZM3 21l6-6m12 6-6-6"/></svg></span>Guerras</button><button data-tab="raids"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20c2-3 4-4 7-4 4 0 5-3 4-6l3-3 2 2-1 3 2 2-4 2c-1 4-4 6-8 6H4Z"/><path d="m14 7 2-4 3 2m-8 8-3-2-3 2 1 3"/></svg></span>Raides e jogos de clã</button><div class="nav-group-title">SISTEMA</div><button data-tab="integrity"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z"/><path d="M9 8h6m-6 4h6m-6 4h4"/></svg></span>Consistência dos dados</button></nav><div class="sidebar-foot"><strong>BOPEbr · CLÃ</strong><small>Central de acompanhamento</small></div></aside><button class="nav-backdrop" id="nav-backdrop" aria-label="Fechar menu"></button><main class="main">
-  <header class="topbar"><div class="page-heading"><button class="menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span><span></span></button><div><div class="eyebrow">CENTRAL DE COMANDO</div><h1 id="page-title">Clã BOPEbr</h1><p class="subtitle" id="page-subtitle">Dashboard Administrativo · Acompanhamento do clã</p></div></div><div class="filters header-filters"><div class="filter"><label for="month">Mês</label><select id="month"><option>Preparando dados...</option></select></div><div class="filter"><label for="player">Jogador</label><select id="player"><option value="Todos">Todos os jogadores</option></select></div><div class="status"><i></i><span id="status-text">Preparando painel</span></div></div></header>
+  <header class="topbar"><div class="page-heading"><button class="menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span><span></span></button><div><div class="eyebrow">CENTRAL DE COMANDO</div><h1 id="page-title">Indicadores de performance</h1><p class="subtitle" id="page-subtitle">Acompanhamento operacional do clã BOPEbr</p></div></div><div class="filters header-filters"><div class="filter"><label for="month">Mês</label><select id="month"><option>Preparando dados...</option></select></div><div class="filter"><label for="player">Jogador</label><select id="player"><option value="Todos">Todos os jogadores</option></select></div><div class="status"><i></i><span id="status-text">Preparando painel</span></div></div></header>
 
   <section class="view active" id="view-overview" data-view="overview" aria-busy="true">
  <div class="kpis overview-kpis">

@@ -1,239 +1,584 @@
-<!doctype html><html lang="pt-br"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BOPEbr | Indicadores de performance</title><style>:root{--bg:#09090b;--panel:#151518;--panel2:#1d1d22;--line:#393941;--text:#f5f5f5;--muted:#b8b8c0;--gold:#ef233c;--green:#f5f5f5;--red:#ff5267;--blue:#a8a8b2;--accent:#e50927}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:18px}
-body{margin:0;background:radial-gradient(ellipse at 88% 0%,#4b0712 0,#1a080d 22%,#09090b 58%);color:var(--text);font:15px system-ui,Segoe UI,Arial}
-.wrap{max-width:1450px;margin:auto;padding:26px}
-.hero{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:20px;padding:18px 20px;background:linear-gradient(110deg,#17171b,#0b0b0e);border:1px solid #4a2229;border-left:4px solid #e50927;border-radius:16px;box-shadow:0 12px 34px #0008}
-.eyebrow{color:#ff5267;font-weight:800;letter-spacing:2px;font-size:12px}.hero h1{font-size:30px;margin:5px 0;color:#fff}.hero p{color:var(--muted);margin:0}
-.brand-mark{width:100px;height:100px;flex:0 0 100px;border-radius:16px;overflow:hidden;border:1px solid #8c2635;box-shadow:0 0 24px #e5092733;background:#050505}.brand-mark img{width:100%;height:100%;object-fit:cover;display:block}
-.clan-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 18px}
-.clan-nav a{display:flex;align-items:center;justify-content:center;min-height:46px;padding:10px 14px;border-radius:11px;text-decoration:none;font-weight:850;font-size:13px;letter-spacing:.2px;border:1px solid transparent;transition:transform .18s,filter .18s}
-.clan-nav a:hover{transform:translateY(-2px);filter:brightness(1.12)}.clan-nav a[aria-current="page"]{border-color:#e50927;background:#351018;color:#fff;box-shadow:0 0 0 1px #e5092733 inset}[hidden]{display:none!important}.clan-nav a:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.nav-overview{background:#e50927;color:#fff;border-color:#ff5267!important}.nav-activities{background:#f0f0f2;color:#111;border-color:#fff!important}.nav-evolution{background:#751323;color:#fff;border-color:#c52b43!important}.nav-ranking{background:#242429;color:#fff;border-color:#e50927!important}.nav-analysis{background:#3a1018;color:#fff;border-color:#ff5267!important}.nav-adherence{background:#242429;color:#fff;border-color:#ff5267!important}.nav-integrity{background:#3a1018;color:#fff;border-color:#ff5267!important}.adherence-section{margin-top:16px;scroll-margin-top:18px}.adherence-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.adherence-visual{display:grid;gap:10px}.adh-item{display:flex;align-items:center;gap:10px;min-width:0;padding:8px 0;border-bottom:1px solid #393941}.adh-item:last-child{border:0}.adh-name{min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}.adh-number{font-size:12px;font-weight:800;font-variant-numeric:tabular-nums}.adh-donut,.adh-radial{width:46px;height:46px;flex:0 0 46px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--adh-color) var(--adh-value),#35353d 0);position:relative}.adh-donut:before,.adh-radial:before{content:'';position:absolute;inset:6px;background:#17171b;border-radius:50%}.adh-donut b,.adh-radial b{position:relative;font-size:9px}.adh-lollipop{height:8px;flex:1;min-width:35px;background:#35353d;border-radius:10px;position:relative}.adh-lollipop i{position:absolute;left:0;top:3px;height:2px;width:var(--adh-value);background:var(--adh-color)}.adh-lollipop i:after{content:'';position:absolute;right:-4px;top:-3px;width:8px;height:8px;border-radius:50%;background:var(--adh-color)}.adh-column-chart{height:132px;display:flex;align-items:flex-end;gap:7px;padding:8px 2px 22px;border-bottom:1px solid #45454d;overflow-x:auto}.adh-column{flex:1 0 28px;min-width:28px;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px}.adh-column i{display:block;width:18px;height:var(--adh-value);min-height:3px;background:var(--adh-color);border-radius:5px 5px 1px 1px}.adh-column b{font-size:9px}.adh-column small{font-size:9px;color:var(--muted);max-width:48px;overflow:hidden;text-overflow:ellipsis}.adherence-panel{min-width:0}.adherence-bars{display:grid;gap:9px}.adherence-grid{align-items:stretch}.adherence-panel{min-width:0;overflow:hidden}.adherence-panel h2{margin-bottom:12px}.adherence-bars{display:block!important;min-width:0;width:100%;box-sizing:border-box}.adherence-count{line-height:1.5;overflow-wrap:anywhere}.adh-visual{display:flex;flex-direction:column;gap:2px;width:100%;min-width:0;box-sizing:border-box}.adh-item{width:100%;min-width:0;max-width:100%;box-sizing:border-box;gap:8px}.adh-name{flex:1 1 auto;width:0}.adh-number{flex:0 0 auto;min-width:42px;text-align:right}.adh-donut,.adh-radial{width:42px;height:42px;flex:0 0 42px}.adh-lollipop{flex:1 1 80px;width:auto;min-width:30px;max-width:100%}.adh-column-chart{display:grid;grid-template-columns:repeat(auto-fit,minmax(54px,1fr));align-items:end;gap:10px;width:100%;height:auto;min-height:0;box-sizing:border-box;overflow:visible;padding:12px 2px 4px}.adh-column{display:grid;grid-template-rows:18px 1fr 30px;align-items:end;justify-items:center;gap:4px;width:100%;height:142px;min-width:0;max-width:100%;box-sizing:border-box}.adh-column i{display:block;align-self:end;width:min(24px,65%);height:var(--adh-value);max-height:100%;min-height:3px;box-sizing:border-box}.adh-column b{align-self:center;font-size:9px;line-height:12px;white-space:nowrap}.adh-column small{align-self:start;width:100%;max-width:100%;font-size:9px;line-height:12px;white-space:normal;overflow-wrap:anywhere;text-align:center;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}@media(max-width:700px){.adherence-grid{grid-template-columns:minmax(0,1fr)}.adherence-panel{width:100%;min-width:0}.adh-column-chart{grid-template-columns:repeat(auto-fit,minmax(48px,1fr));gap:7px}.adh-column{height:132px}.adh-item{gap:7px}}.adherence-row{display:grid;grid-template-columns:minmax(90px,1fr) minmax(70px,2fr) 55px;gap:8px;align-items:center;font-size:12px}.adherence-label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.adherence-track{height:12px;background:#0c0c10;border:1px solid #303038;border-radius:10px;overflow:hidden}.adherence-fill{height:100%;border-radius:10px}.adherence-value{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}.adherence-bad{background:#d83b4d}.adherence-regular{background:#d58a35}.adherence-good{background:#b6a83b}.adherence-excellent{background:#399c70}.adherence-count{font-size:12px;color:var(--muted);margin-bottom:10px}.adherence-section .analysis-intro{margin-top:-7px}.adherence-legend{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 14px;font-size:12px;color:var(--muted)}.adherence-legend span{display:flex;align-items:center;gap:6px}.adherence-dot{width:9px;height:9px;border-radius:50%}.adherence-dot.adherence-bad{background:#d83b4d}.adherence-dot.adherence-regular{background:#d58a35}.adherence-dot.adherence-good{background:#b6a83b}.adherence-dot.adherence-excellent{background:#399c70}.analysis-section{margin-top:16px;scroll-margin-top:18px}.analysis-intro{color:var(--muted);font-size:12px;margin:-7px 0 14px}.analysis-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.analysis-panel{min-width:0}.analysis-bars{display:grid;gap:10px}.analysis-row{display:grid;grid-template-columns:minmax(82px,1fr) minmax(80px,2fr) 58px;gap:9px;align-items:center;font-size:12px}.analysis-label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text)}.analysis-track{height:12px;background:#0c0c10;border:1px solid #303038;border-radius:10px;overflow:hidden}.analysis-fill{height:100%;background:linear-gradient(90deg,#9d0d24,#ff5267);border-radius:10px}.analysis-value{text-align:right;color:#fff;font-weight:800;font-variant-numeric:tabular-nums}.analysis-columns{height:220px;min-height:220px;display:flex;align-items:flex-end;gap:8px;padding:10px 2px 24px;border-bottom:1px solid var(--line);overflow:hidden}.analysis-column{flex:1 1 0;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px}.analysis-column i{display:block;flex:0 0 auto;width:min(34px,78%);min-height:3px;background:linear-gradient(180deg,#ff5267,#9d0d24);border-radius:6px 6px 2px 2px}.analysis-column b{flex:0 0 auto;font-size:10px;line-height:13px;color:#fff}.analysis-column small{flex:0 0 auto;font-size:10px;line-height:12px;color:var(--muted);white-space:nowrap}.analysis-bars{display:grid;gap:10px;min-height:160px}.analysis-svg{display:block;width:100%;height:auto;min-height:190px;overflow:visible}.analysis-svg text{font-family:inherit;fill:var(--muted);font-size:11px}.analysis-svg .gridline{stroke:#34343b;stroke-width:1;stroke-dasharray:3 4}.analysis-svg .trend-line{fill:none;stroke:#ff5267;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.analysis-svg .trend-area{fill:url(#analysisArea);opacity:.32}.analysis-svg .trend-dot{fill:#ff5267;stroke:#fff;stroke-width:1.5}.analysis-row{display:grid;grid-template-columns:minmax(70px,1fr) minmax(65px,2fr) 52px;gap:8px;align-items:center;min-height:18px;font-size:12px}.analysis-track{height:12px;min-width:0;background:#0c0c10;border:1px solid #303038;border-radius:10px;overflow:hidden}.analysis-fill{display:block;height:100%;min-height:8px;background:linear-gradient(90deg,#9d0d24,#ff5267);border-radius:10px}.analysis-note{font-size:11px;color:var(--muted);margin-top:10px}@media(max-width:700px){.analysis-grid,.adherence-grid{grid-template-columns:1fr}.clan-nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.nav-raids{background:#4a111d;color:#fff;border-color:#e50927!important}
-.raids-section{margin-top:16px;scroll-margin-top:18px}
-.raids-intro{color:var(--muted);font-size:12px;margin:-7px 0 14px}
-.raids-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:14px}
-.raids-kpi{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:12px;padding:15px;min-width:0}
-.raids-kpi small{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.7px}
-.raids-kpi strong{display:block;color:#ff5267;font-size:26px;margin:6px 0 2px;font-variant-numeric:tabular-nums}
-.raids-kpi span{color:var(--muted);font-size:11px}
-.raids-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.raids-panel{min-width:0}
-.raids-bars{display:grid;gap:16px}
-.raids-bar-row{display:grid;grid-template-columns:112px minmax(0,1fr) 76px;gap:10px;align-items:center;font-size:12px}
-.raids-bar-label{font-weight:700;white-space:nowrap}
-.raids-track{height:13px;background:#0c0c10;border:1px solid #303038;border-radius:10px;overflow:hidden;min-width:0}
-.raids-fill{height:100%;background:linear-gradient(90deg,#9d0d24,#ff5267);border-radius:10px}
-.raids-bar-value{text-align:right;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
-.raids-note{color:var(--muted);font-size:11px;margin-top:12px}
-.raids-tablewrap{overflow:auto;margin-top:14px}
-.raids-table{width:100%;border-collapse:collapse;min-width:520px}
-.raids-table th,.raids-table td{padding:11px;text-align:left;border-bottom:1px solid var(--line)}
-.raids-table th{color:var(--muted);font-size:11px;text-transform:uppercase}
-.raids-status{display:inline-block;border-radius:20px;padding:4px 8px;background:#25252b;border:1px solid #45454d;color:#eee;font-size:11px;font-weight:700;white-space:nowrap}
-.raids-status.yes{background:#173323;border-color:#2e7048;color:#a7e5bd}
-@media(max-width:700px){.raids-grid{grid-template-columns:minmax(0,1fr)}.raids-bar-row{grid-template-columns:94px minmax(0,1fr) 68px;gap:7px}}
-@media(max-width:420px){.raids-kpis{grid-template-columns:1fr 1fr}.raids-kpi:last-child{grid-column:1/-1}.raids-kpi strong{font-size:22px}}
-.filters{display:flex;gap:12px;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);padding:14px;border-radius:14px;margin-bottom:16px}
-label{color:var(--muted);font-size:12px;display:grid;gap:6px}select{background:#101014;color:var(--text);border:1px solid var(--line);padding:10px 14px;border-radius:8px;min-width:170px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:14px}.card,.panel{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:18px}
-.metric small{color:var(--muted);text-transform:uppercase;letter-spacing:1px;font-size:11px}.metric strong{display:block;font-size:30px;margin-top:8px;color:#ff4058}.metric span{color:var(--muted);font-size:12px}
-.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:14px;margin-top:14px}.panel h2{font-size:15px;margin:0 0 15px}
-.chart{height:240px;display:flex;align-items:end;gap:10px;padding:10px 4px 28px;border-bottom:1px solid var(--line)}
-.barbox{flex:1;display:flex;align-items:center;justify-content:end;flex-direction:column;height:100%;gap:7px;min-width:0}.bar{width:min(44px,75%);background:linear-gradient(180deg,#ff5267,#9d0d24);border-radius:7px 7px 2px 2px;min-height:2px;position:relative}.barbox b{font-size:11px;color:var(--text)}.barbox small{font-size:10px;color:var(--muted);white-space:nowrap}
-.list{display:grid;gap:9px}.rank{display:grid;grid-template-columns:30px 1fr auto;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #393941}.rank:last-child{border:0}.pos{color:#ff5267;font-weight:900}.nick{font-weight:700}.sub{font-size:11px;color:var(--muted)}.score{text-align:right;font-weight:800}
-.tablewrap{overflow:auto;margin-top:14px}.table{width:100%;border-collapse:collapse;min-width:600px}.table th,.table td{text-align:left;padding:11px;border-bottom:1px solid var(--line)}.table th{color:var(--muted);font-size:11px;text-transform:uppercase}.pill{color:#fff;background:#751323;border-radius:20px;padding:4px 8px;font-size:12px}
-.activity{display:grid;gap:13px}.activityrow{display:grid;grid-template-columns:155px 1fr 70px;gap:10px;align-items:center;font-size:13px}.track{height:10px;background:#101014;border-radius:9px;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,#e50927,#ff8a99);border-radius:9px}
-.foot{color:var(--muted);font-size:11px;margin:18px 2px}.empty{color:var(--muted);padding:20px;text-align:center}
-.penalty-panel{margin-top:14px;border-color:#8c2635}.penalty-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.penalty-count{background:#751323;color:#fff;border:1px solid #c52b43;border-radius:20px;padding:5px 10px;font-size:12px;font-weight:800}.penalty-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.penalty-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px;background:#101014;border:1px solid #4a2229;border-radius:10px}.penalty-item b{display:block}.penalty-tag{color:#ff8a99;font-size:11px;font-weight:800;white-space:nowrap}
-@media(max-width:850px){.cards{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.hero{align-items:flex-start}.brand-mark{width:82px;height:82px;flex-basis:82px}}
-@media(max-width:560px){.clan-nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.clan-nav a{min-height:42px;font-size:12px}.hero{padding:14px}.hero h1{font-size:24px}.brand-mark{width:72px;height:72px;flex-basis:72px}}
-@media(max-width:480px){.wrap{padding:14px}.cards{grid-template-columns:1fr 1fr}.metric strong{font-size:24px}}.integrity-section{margin-top:16px}.integrity-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}.integrity-kpi{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:12px;padding:15px;min-width:0}.integrity-kpi small{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.7px}.integrity-kpi strong{display:block;color:#ff5267;font-size:26px;margin:6px 0 2px;font-variant-numeric:tabular-nums}.integrity-kpi span{color:var(--muted);font-size:11px}.integrity-tablewrap{overflow:auto}.integrity-table{width:100%;border-collapse:collapse;min-width:760px}.integrity-table th,.integrity-table td{padding:11px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}.integrity-table th{color:var(--muted);font-size:11px;text-transform:uppercase}.integrity-table td{font-size:12px}</style></head><body><div class="wrap"><header class="hero"><div><div class="eyebrow">CLASH OF CLANS • CLÃ BOPEbr</div><h1>Indicadores de performance</h1><p>Participação, pontuação e evolução dos membros</p></div><div class="brand-mark"><img src="./Cl%C3%A3%20BOPEbr%20Lideran%C3%A7a%2020251108_002634.jpg" alt="Emblema oficial do clã BOPEbr"></div></header><nav class="clan-nav" aria-label="Navegação do painel"><a class="nav-overview" data-tab="overview" href="#overview" aria-current="page">Visão geral</a><a class="nav-activities" data-tab="activities" href="#activities">Atividades</a><a class="nav-evolution" data-tab="evolution" href="#evolution">Evolução</a><a class="nav-ranking" data-tab="ranking" href="#ranking">Ranking</a><a class="nav-analysis" data-tab="analysis" href="#analysis">Análise de desempenho</a><a class="nav-adherence" data-tab="adherence" href="#adherence-analysis">Percentual de Aderência</a><a class="nav-raids" data-tab="raids" href="#raids">Raides e Jogos de Clã</a><a class="nav-integrity" data-tab="integrity" href="#integrity">Consistência dos dados</a></nav><section class="filters"><label>Mês<select id="month"></select></label><label>Jogador<select id="player"><option value="Todos">Todos os jogadores</option></select></label></section><section class="cards" id="overview" data-view="overview"><div class="card metric"><small>Contas com registro</small><strong id="members">0</strong><span>Contas identificadas no mês selecionado</span></div><div class="card metric"><small>Pontos registrados</small><strong id="points">0</strong><span>Pontuação do mês selecionado</span></div><div class="card metric"><small>Aderência média</small><strong id="adherence">0%</strong><span>Calculado sobre os pesos ativos do mês</span></div><div class="card metric"><small>100% de aderência</small><strong id="perfect">0</strong><span>Contas com aderência integral</span></div><div class="card metric"><small>Participação nas raids</small><strong id="raid-overview">0%</strong><span>Presenças ÷ quatro etapas por jogador</span></div></section><section class="panel penalty-panel" data-view="overview" aria-live="polite"><div class="penalty-head"><h2>Membros com penalidade</h2><span id="penalty-count" class="penalty-count">0 membros</span></div><div id="penalty-list" class="penalty-list"></div></section><section class="grid"><div class="panel" id="evolution" data-view="evolution"><h2>Evolução mensal da aderência média</h2><div id="trend" class="chart"></div><p class="raids-note">Percentual médio por mês. Essa comparação reduz o efeito dos pesos e das pontuações máximas diferentes entre as abas.</p></div><div class="panel" id="ranking" data-view="ranking"><h2>Ranking do mês</h2><div id="ranking-list" class="list"></div></div></section><section class="grid" id="activities" data-view="activities"><div class="panel"><h2>Participação por atividade</h2><div id="activity-list" class="activity"></div><p class="raids-note">Percentual calculado sobre todas as oportunidades previstas no mês. Campos vazios contam como ausência de participação.</p></div><div class="panel"><h2>Resumo do jogador</h2><div id="profile"></div></div></section><div class="panel tablewrap" data-view="ranking"><h2>Classificação completa</h2><table class="table"><thead><tr><th>Posição</th><th>Nick</th><th>Nome</th><th>Pontos</th><th>Aderência</th><th>Raides</th></tr></thead><tbody id="table"></tbody></table></div><section class="analysis-section" id="analysis" data-view="analysis" hidden><div class="panel"><h2>Análise de desempenho</h2><p class="analysis-intro">Gráficos calculados a partir dos registros da planilha. Os filtros de mês e jogador acima também se aplicam a esta área.</p><div class="analysis-grid"><div class="panel analysis-panel"><h2>Evolução mensal da aderência média</h2><div id="analysis-points" class="analysis-columns"></div><div class="analysis-note">Aderência calculada sobre a soma dos pesos positivos ativos em cada mês.</div></div><div class="panel analysis-panel"><h2>Top 10 do mês</h2><div id="analysis-top" class="analysis-bars"></div><div class="analysis-note">Classificação por pontos, com desempate pela aderência.</div></div><div class="panel analysis-panel"><h2>Participação mensal</h2><div id="analysis-members" class="analysis-columns"></div><div class="analysis-note">Quantidade de membros com registro em cada mês.</div></div><div class="panel analysis-panel"><h2>Histórico de penalidades</h2><div id="analysis-penalties" class="analysis-columns"></div><div class="analysis-note">Quantidade de registros com penalidade maior que zero por mês.</div></div></div></div></section><section class="adherence-section" id="adherence-analysis" data-view="adherence" hidden><div class="panel"><h2>Percentual de Aderência</h2><p class="analysis-intro">Classificação individual dos jogadores conforme o percentual de aderência no mês selecionado. Os filtros de mês e jogador acima também se aplicam.</p><div class="adherence-legend"><span><i class="adherence-dot adherence-bad"></i>Ruim: 0% a 29,9%</span><span><i class="adherence-dot adherence-regular"></i>Regular: 30% a 49,9%</span><span><i class="adherence-dot adherence-good"></i>Bom: 50% a 69,9%</span><span><i class="adherence-dot adherence-excellent"></i>Excelente: 70% a 100%</span></div><div class="adherence-grid"><div class="panel adherence-panel"><h2>Ruim</h2><div id="adherence-bad" class="adherence-bars"></div></div><div class="panel adherence-panel"><h2>Regular</h2><div id="adherence-regular" class="adherence-bars"></div></div><div class="panel adherence-panel"><h2>Bom</h2><div id="adherence-good" class="adherence-bars"></div></div><div class="panel adherence-panel"><h2>Excelente</h2><div id="adherence-excellent" class="adherence-bars"></div></div></div></div></section><section class="raids-section" id="raids" data-view="raids" hidden>
-<div class="panel">
-<h2>Raides e Jogos de Clã</h2>
-<p class="raids-intro">Acompanhamento das quatro etapas mensais. Cada jogador tem quatro oportunidades, independentemente de quantos campos foram preenchidos. Valor 1 indica participação; 0 ou campo vazio indicam ausência.</p>
-<div class="raids-kpis">
-<div class="raids-kpi"><small>Participações em raides</small><strong id="raids-total">0</strong><span id="raids-total-note">0 oportunidades no filtro</span></div>
-<div class="raids-kpi"><small>Aderência às raides</small><strong id="raids-rate">0%</strong><span>Presenças ÷ total de oportunidades (4 por jogador)</span></div>
-<div class="raids-kpi"><small>Jogos de Clã</small><strong id="games-total">0</strong><span id="games-total-note">0 participantes no filtro</span></div>
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09090d">
+<title>BOPEbr | Painel administrativo</title>
+<style>
+:root{color-scheme:dark;--bg:#09090d;--panel:#15151b;--panel2:#1b1b23;--line:#34343e;--text:#f5f5f7;--muted:#a7a7b2;--red:#e50927;--red2:#ff5267;--blue:#399cff;--green:#43ce85;--gold:#f1b83d;--purple:#9f67f4}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 80% -15%,#3b0915 0,#191016 27%,#09090d 65%);color:var(--text);font:14px Inter,system-ui,Segoe UI,Arial,sans-serif;min-height:100vh}
+button,select{font:inherit}
+button{cursor:pointer}
+.app{min-height:100vh;display:grid;grid-template-columns:250px minmax(0,1fr)}
+.sidebar{position:sticky;top:0;height:100vh;padding:18px 14px;background:linear-gradient(180deg,#101015,#0c0c10);border-right:1px solid #38232a;display:flex;flex-direction:column;z-index:5}
+.brand{padding:10px 12px 20px;border-bottom:1px solid #2c252d;margin-bottom:18px}
+.brand-top{display:flex;align-items:center;gap:12px}
+.logo{width:54px;height:54px;flex:0 0 54px;display:grid;place-items:center;border:1px solid #a52b3f;border-radius:14px;background:linear-gradient(145deg,#3e0e19,#101015);box-shadow:0 0 24px #e5092730;font-weight:950;font-size:16px;letter-spacing:-1px}
+.brand-name{font-size:19px;font-weight:900;letter-spacing:.5px}.brand-name span{color:var(--red2)}
+.brand small{display:block;color:#c3aab0;font-size:10px;letter-spacing:1.8px;margin-top:5px}
+.nav-label{padding:12px 12px 7px;color:#777783;font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
+.nav{display:grid;gap:5px}
+.nav button{width:100%;display:flex;align-items:center;gap:12px;text-align:left;border:1px solid transparent;background:transparent;color:#bfc0ca;padding:11px 12px;border-radius:10px;font-size:13px;font-weight:650;transition:.18s}
+.nav button:hover{background:#21151b;color:#fff;border-color:#4b202c}
+.nav button.active{background:linear-gradient(100deg,#5b101f,#321019);border-color:#e12a43;color:#fff;box-shadow:inset 3px 0 #ff5267,0 5px 20px #0004}
+.nav-icon{width:20px;text-align:center;font-size:15px;color:#aab0bf}
+.nav button.active .nav-icon{color:#ff8391}
+.sidebar-foot{margin-top:auto;padding:14px 12px;border:1px solid #34222a;border-radius:12px;background:linear-gradient(145deg,#201018,#111116)}
+.sidebar-foot strong{display:block;font-size:12px;letter-spacing:.7px}.sidebar-foot small{display:block;color:#ab969d;font-size:10px;margin-top:5px}
+.main{min-width:0;padding:24px clamp(16px,2.2vw,34px) 28px}
+.topbar{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:22px}
+.eyebrow{color:#ff687c;font-size:10px;font-weight:850;letter-spacing:2px;text-transform:uppercase}
+h1{font-size:26px;line-height:1.1;margin:6px 0 6px;letter-spacing:-.6px}
+.subtitle{margin:0;color:var(--muted);font-size:12px}
+.filters{display:flex;align-items:flex-end;gap:9px;flex-wrap:wrap;justify-content:flex-end}
+.filter{display:grid;gap:5px}.filter label{font-size:10px;color:#93939f;font-weight:750;letter-spacing:.7px;text-transform:uppercase}
+select{background:#121219;color:#f1f1f4;border:1px solid #41414c;border-radius:9px;padding:10px 12px;min-width:145px;outline:none}
+select:focus{border-color:#fa5168;box-shadow:0 0 0 3px #e5092720}
+.status{display:flex;align-items:center;gap:7px;border:1px solid #285b3e;background:#102319;color:#a7ebc2;border-radius:9px;padding:10px 11px;font-size:10px;font-weight:750;white-space:nowrap}
+.status i{width:7px;height:7px;border-radius:50%;background:#43ce85;box-shadow:0 0 9px #43ce85;display:block}
+.view{display:none;animation:fade .22s ease}.view.active{display:block}
+@keyframes fade{from{opacity:.25;transform:translateY(4px)}to{opacity:1;transform:none}}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:14px}
+.kpi{position:relative;overflow:hidden;min-width:0;background:linear-gradient(145deg,#20202a,#14141a 76%);border:1px solid #393943;border-radius:14px;padding:17px 17px 15px;box-shadow:0 12px 30px #0003}
+.kpi:after{content:"";position:absolute;width:105px;height:105px;border-radius:50%;right:-40px;top:-47px;background:var(--glow,#e50927);opacity:.10;filter:blur(1px)}
+.kpi-head{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#b8b8c3;font-size:10px;text-transform:uppercase;letter-spacing:1px;font-weight:800}
+.kpi-symbol{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:#ffffff0b;color:var(--accent,var(--red2));font-size:17px}
+.kpi strong{display:block;font-size:31px;line-height:1.1;margin:12px 0 5px;letter-spacing:-.7px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kpi small{display:block;color:#9999a5;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.panel{min-width:0;background:linear-gradient(145deg,#1b1b23,#121218);border:1px solid #383842;border-radius:14px;padding:17px;box-shadow:0 10px 26px #0003}
+.panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:15px}
+.panel h2{font-size:14px;margin:0;font-weight:850;letter-spacing:.1px}
+.panel-sub{font-size:10px;color:#92929e;margin-top:5px}
+.link-btn{background:transparent;border:1px solid #51404a;color:#ff8594;padding:7px 10px;border-radius:8px;font-size:10px;font-weight:800}
+.link-btn:hover{background:#3b111d;border-color:#f04b63}
+.grid-main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,.85fr);gap:14px;margin-bottom:14px}
+.grid-bottom{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);gap:14px}
+.chart-wrap{width:100%;min-width:0;overflow:hidden}
+svg.chart{display:block;width:100%;height:auto;overflow:visible}
+.chart text{font-family:inherit;fill:#9ea0ad;font-size:10px}
+.chart .gridline{stroke:#353540;stroke-width:1;stroke-dasharray:3 4}
+.chart .line{fill:none;stroke:#ff5267;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.chart .dot{fill:#ff667b;stroke:#fff;stroke-width:1.4}
+.legend{display:flex;align-items:center;gap:13px;flex-wrap:wrap;color:#b8b8c4;font-size:10px;margin-top:7px}
+.legend span{display:flex;align-items:center;gap:6px}.legend i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.rank-list{display:grid;gap:8px}
+.rank-item{display:grid;grid-template-columns:27px minmax(0,1fr) auto;align-items:center;gap:9px;padding:8px 9px;border-bottom:1px solid #30303a}
+.rank-item:last-child{border:0}
+.rank-pos{font-size:15px;font-weight:950;color:#f0b944;text-align:center}
+.rank-name{font-weight:750;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rank-detail{font-size:10px;color:#9b9ba7;margin-top:3px}
+.rank-score{text-align:right;font-size:12px;font-weight:850}.rank-score small{display:block;color:#a4a4af;font-size:9px;font-weight:500;margin-top:3px}
+.podium{display:grid;grid-template-columns:1fr 1.12fr 1fr;gap:8px;align-items:end;margin:7px 0 12px}
+.podium-person{text-align:center;min-width:0}
+.podium-avatar{width:48px;height:48px;margin:0 auto 8px;display:grid;place-items:center;border-radius:50%;font-weight:950;font-size:16px;border:2px solid #575765;background:linear-gradient(145deg,#343440,#13131a);color:#eee}
+.podium-person.first .podium-avatar{width:58px;height:58px;border-color:#e6b54d;color:#ffd778;box-shadow:0 0 20px #e6b54d25}
+.podium-name{font-size:10px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.podium-rate{font-size:10px;color:#ffbf59;font-weight:800;margin:4px 0}
+.podium-base{border-radius:8px 8px 0 0;background:linear-gradient(180deg,#35333f,#1c1b23);padding:8px 3px 6px;font-size:17px;font-weight:950;border:1px solid #494752;border-bottom:0}
+.first .podium-base{padding:15px 3px 7px;background:linear-gradient(180deg,#62451f,#292019);border-color:#99713a;color:#ffda82}
+.podium-person.third .podium-base{padding:5px 3px;background:linear-gradient(180deg,#49312b,#211918)}
+.insight-list{display:grid;gap:0}
+.insight{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #30303a}
+.insight:last-child{border:0}
+.insight-mark{width:25px;height:25px;flex:0 0 25px;border-radius:8px;display:grid;place-items:center;background:#32151e;color:#ff7183;font-size:12px;font-weight:900}
+.insight strong{display:block;font-size:11px}.insight small{display:block;color:#9c9ca8;font-size:10px;margin-top:3px;line-height:1.45}
+.dist-layout{display:grid;grid-template-columns:145px minmax(0,1fr);gap:17px;align-items:center}
+.donut{width:140px;height:140px;border-radius:50%;position:relative;display:grid;place-items:center;background:conic-gradient(#43ce85 0 25%,#e7cf50 25% 50%,#f0a34b 50% 75%,#ff5267 75% 100%)}
+.donut:before{content:"";position:absolute;inset:17px;border-radius:50%;background:#191920}
+.donut-center{position:relative;text-align:center}.donut-center strong{display:block;font-size:27px}.donut-center small{color:#9b9ba6;font-size:9px}
+.dist-legend{display:grid;gap:12px}
+.dist-row{display:grid;grid-template-columns:9px minmax(0,1fr) auto;gap:8px;align-items:center;font-size:10px}
+.dist-row i{width:8px;height:8px;border-radius:3px;background:var(--c)}
+.dist-row span{color:#d6d6dd}.dist-row b{font-size:10px}
+.bar-list{display:grid;gap:14px}
+.bar-row{display:grid;grid-template-columns:76px minmax(70px,1fr) 74px;gap:10px;align-items:center}
+.bar-label{font-size:10px;color:#c7c7d0;font-weight:750}
+.track{height:11px;border-radius:99px;background:#30303b;overflow:hidden}
+.fill{height:100%;width:var(--w);background:linear-gradient(90deg,#9d1028,#ff5267);border-radius:99px}
+.bar-value{text-align:right;color:#dfdfe5;font-size:10px;font-weight:800}
+.table-wrap{overflow:auto;border:1px solid #34343f;border-radius:10px}
+table{width:100%;border-collapse:collapse;min-width:610px}
+th,td{padding:11px 12px;border-bottom:1px solid #30303a;text-align:left;font-size:11px;white-space:nowrap}
+th{background:#181820;color:#9c9ca8;text-transform:uppercase;letter-spacing:.6px;font-size:9px;position:sticky;top:0}
+tbody tr:hover{background:#29202a}tbody tr:last-child td{border-bottom:0}
+.tag{display:inline-flex;padding:4px 7px;border-radius:20px;border:1px solid #57303b;background:#32151d;color:#ff9aa7;font-size:9px;font-weight:800}
+.tag.green{border-color:#28583c;background:#11271b;color:#88e6ad}.tag.gold{border-color:#645027;background:#2b2110;color:#f4d17b}
+.metric-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.metric-mini{padding:13px;border:1px solid #363641;border-radius:11px;background:#17171e}
+.metric-mini small{color:#9c9ca8;font-size:9px;text-transform:uppercase;letter-spacing:.8px;font-weight:800}
+.metric-mini strong{display:block;font-size:24px;margin-top:7px}
+.section-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.group-card{background:#17171e;border:1px solid #393943;border-radius:12px;padding:14px;min-width:0}
+.group-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.group-head strong{font-size:12px}.group-head span{font-size:10px;color:#b8b8c2}
+.player-bars{display:grid;gap:10px}
+.player-line{display:grid;grid-template-columns:minmax(80px,1fr) minmax(60px,1.5fr) 47px;gap:8px;align-items:center}
+.player-line .name{font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.player-line .track{height:8px}
+.player-line b{text-align:right;font-size:10px}
+.empty{padding:24px;text-align:center;color:#9696a2;font-size:11px}
+.note{color:#92929e;font-size:10px;line-height:1.5;margin-top:12px}
+.error{margin:20px auto;max-width:700px;padding:18px 20px;border:1px solid #77303f;background:#29131a;border-radius:12px;color:#ffc1c9;font-size:13px}
+@media(max-width:1120px){.app{grid-template-columns:215px minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-main,.grid-bottom{grid-template-columns:minmax(0,1fr)}.dist-layout{grid-template-columns:135px minmax(0,1fr)}}
+@media(max-width:720px){.app{display:block}.sidebar{position:relative;width:100%;height:auto;padding:10px 12px;border-right:0;border-bottom:1px solid #38232a}.brand{padding:4px 5px 11px;margin-bottom:8px}.logo{width:42px;height:42px;flex-basis:42px}.brand-name{font-size:16px}.brand small{font-size:8px}.nav-label,.sidebar-foot{display:none}.nav{display:flex;overflow-x:auto;gap:5px;padding-bottom:2px}.nav button{width:auto;min-width:max-content;padding:9px 10px;font-size:10px;gap:7px}.nav-icon{width:auto}.main{padding:16px 12px 22px}.topbar{display:block;margin-bottom:16px}h1{font-size:23px}.filters{justify-content:flex-start;margin-top:14px}.filter{flex:1;min-width:125px}.filter select{width:100%;min-width:0}.status{align-self:end}.kpis{gap:8px}.kpi{padding:13px}.kpi strong{font-size:25px}.kpi-head{font-size:9px}.panel{padding:13px}.section-grid{grid-template-columns:1fr}.dist-layout{grid-template-columns:116px minmax(0,1fr);gap:10px}.donut{width:112px;height:112px}.donut:before{inset:14px}.dist-legend{gap:8px}}
+@media(max-width:390px){.kpis{grid-template-columns:1fr 1fr}.kpi strong{font-size:22px}.dist-layout{grid-template-columns:1fr;justify-items:center}.dist-legend{width:100%}.metric-grid{grid-template-columns:1fr 1fr}}
+
+/* Identidade visual inspirada na referência BOPEbr */
+.app{grid-template-columns:278px minmax(0,1fr)}
+body{background:radial-gradient(ellipse at 76% -12%,#4a0a18 0,#1c0c13 24%,#08090d 68%);background-attachment:fixed}
+.sidebar{padding:16px 14px;background:linear-gradient(180deg,#111116 0%,#09090d 100%);border-right:1px solid #4b1b28;box-shadow:9px 0 34px #0005}
+.brand{padding:7px 9px 18px;margin-bottom:12px;border-bottom:1px solid #49212b}
+.brand-top{align-items:center;gap:14px}
+.logo{width:74px;height:74px;flex:0 0 74px;border-radius:50%;border:2px solid #e52d49;background:radial-gradient(circle at 50% 42%,#36101a 0,#130d13 66%,#08090d 100%);box-shadow:0 0 0 5px #5d142633,0 0 27px #ec163d55;color:#fff;font-size:42px;letter-spacing:0}
+.logo span{filter:drop-shadow(0 0 6px #ff5267);line-height:1}
+.brand-name{font-size:21px;letter-spacing:-.6px}
+.brand small{font-size:9px;letter-spacing:1px;color:#ded2d7}
+.brand-caption{margin:13px 0 0;text-align:center;color:#ff778a;font-size:9px;font-weight:850;letter-spacing:2px}
+.nav-label{padding:13px 12px 8px;color:#85818d}
+.nav{gap:3px}
+.nav button{padding:12px 12px;border-radius:9px;font-size:12px}
+.nav button.active{background:linear-gradient(100deg,#650f22,#310d16);box-shadow:inset 3px 0 #ff405e,0 0 19px #e5092720}
+.sidebar-foot{background:linear-gradient(145deg,#2a1019,#111116);border-color:#672437}
+.main{padding:21px clamp(17px,2vw,31px) 24px}
+.topbar{align-items:center;margin-bottom:18px}
+.eyebrow{font-size:10px;letter-spacing:2.3px}
+h1{font-size:29px;font-weight:900;letter-spacing:-.8px}
+.subtitle{font-size:11px}
+.filters{gap:8px}
+.status{border-radius:8px;background:#102319;box-shadow:0 0 15px #35d58a12}
+.kpis{gap:12px;margin-bottom:13px}
+.kpi{min-height:128px;padding:16px 17px;background:linear-gradient(145deg,#1d2029 0%,#10131a 100%);border:1px solid #3d4859;border-radius:13px;box-shadow:0 10px 28px #0005,inset 0 1px #ffffff09}
+.kpi:nth-child(1),.kpi:nth-child(2){border-color:#244f7d}
+.kpi:nth-child(3){border-color:#3c5848}
+.kpi:nth-child(4){border-color:#6b5030}
+.kpi strong{font-size:29px;margin:10px 0 5px}
+.kpi:nth-child(4) strong{font-size:23px}
+.kpi-symbol{width:34px;height:34px;border-radius:10px;font-size:19px;background:#ffffff0c}
+.panel{background:linear-gradient(145deg,#1c1e27 0%,#101117 100%);border:1px solid #414452;border-radius:13px;box-shadow:0 10px 26px #0005,inset 0 1px #ffffff0a;padding:16px}
+.panel-head{margin-bottom:13px}
+.panel h2{font-size:14px;letter-spacing:.15px}
+.panel-sub{font-size:10px}
+.grid-main{grid-template-columns:minmax(0,1.18fr) minmax(340px,.82fr);gap:13px;margin-bottom:13px}
+.grid-main>.panel{min-height:340px}
+.performance-chart{height:auto;min-height:260px}
+.performance-chart .gridline{stroke:#303a48;stroke-dasharray:3 5}
+.performance-chart .trend-line{fill:none;stroke:#27aeff;stroke-width:3.8;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1200;stroke-dashoffset:1200;animation:drawTrend 1.45s cubic-bezier(.2,.7,.2,1) forwards}
+.performance-chart .trend-dot{fill:#1bb1ff;stroke:#e3f5ff;stroke-width:1.8;filter:drop-shadow(0 0 5px #168fff);transform-box:fill-box;transform-origin:center;animation:dotPop .55s cubic-bezier(.2,.8,.2,1) both}
+.performance-chart .line-label{fill:#f2f6ff;font-size:11px;font-weight:850}
+.performance-chart .bar-label{fill:#fff;font-size:11px;font-weight:850}
+.chart-column rect{transform-box:fill-box;transform-origin:center bottom;animation:columnRise .9s cubic-bezier(.2,.75,.2,1) both}
+.chart-column:nth-of-type(2) rect{animation-delay:.08s}.chart-column:nth-of-type(3) rect{animation-delay:.16s}.chart-column:nth-of-type(4) rect{animation-delay:.24s}.chart-column:nth-of-type(5) rect{animation-delay:.32s}.chart-column:nth-of-type(6) rect{animation-delay:.4s}.chart-column:nth-of-type(7) rect{animation-delay:.48s}.chart-column:nth-of-type(8) rect{animation-delay:.56s}.chart-column:nth-of-type(9) rect{animation-delay:.64s}
+.legend{gap:16px;margin-top:2px;font-size:10px}
+.legend i{width:9px;height:9px;box-shadow:0 0 8px currentColor}
+.legend span:first-child i{background:#23a9ff!important}.legend span:last-child i{background:#ff9e21!important}
+.podium{min-height:248px;padding:13px 4px 0;align-items:end;gap:10px;background:radial-gradient(ellipse at 50% 55%,#4b1421 0,#20121a 42%,transparent 76%);border-radius:12px}
+.podium-avatar{width:56px;height:56px;background:linear-gradient(145deg,#343846,#10121a);border-color:#788092;color:#fff;box-shadow:0 4px 15px #0008}
+.podium-person.first .podium-avatar{width:68px;height:68px;border-color:#f2c15c;color:#ffe08c;background:linear-gradient(145deg,#60431d,#17151a);box-shadow:0 0 22px #f0b83d44}
+.podium-person.first .podium-avatar:before{content:"♛";position:absolute;transform:translateY(-38px);font-size:21px;color:#ffda78;text-shadow:0 0 10px #ffb933}
+.podium-person{position:relative;z-index:1}
+.podium-name{font-size:11px}
+.podium-rate{font-size:11px}
+.podium-base{border-color:#6e5d3c;background:linear-gradient(180deg,#6a4b20,#221b16);color:#ffdc8a;font-size:25px}
+.podium-person.third .podium-base{background:linear-gradient(180deg,#653c31,#211717);color:#f1b6a3}
+.podium-person:not(.first):not(.third) .podium-base{background:linear-gradient(180deg,#384b67,#151b27);color:#bfd9ff}
+.overview-bottom{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr) minmax(0,.92fr);gap:13px}
+.overview-bottom>.panel{min-height:228px}
+.activity-feed{display:grid;gap:2px}
+.activity-feed-row{display:grid;grid-template-columns:27px minmax(0,1fr) auto;gap:9px;align-items:center;padding:8px 0;border-bottom:1px solid #2d333e;animation:fadeSlide .55s ease both;animation-delay:var(--feed-delay)}
+.activity-feed-row:last-child{border-bottom:0}
+.feed-icon{width:25px;height:25px;border-radius:50%;display:grid;place-items:center;color:var(--feed-color);background:color-mix(in srgb,var(--feed-color) 16%,transparent);border:1px solid color-mix(in srgb,var(--feed-color) 42%,transparent);font-weight:900}
+.feed-copy{min-width:0}.feed-copy strong{display:block;font-size:11px}.feed-copy small{display:block;margin-top:2px;color:#969eaa;font-size:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.activity-feed-row>b{font-size:10px;color:var(--feed-color)}
+.feed-track{height:4px;margin-top:6px;background:#30333d;border-radius:9px;overflow:hidden}
+.feed-track i{display:block;width:var(--feed-width);height:100%;background:var(--feed-color);border-radius:9px;transform-origin:left;animation:fillGrow .9s cubic-bezier(.2,.7,.2,1) both}
+.dist-layout{grid-template-columns:126px minmax(0,1fr);gap:13px}
+.donut{width:122px;height:122px;box-shadow:0 0 22px #0008,inset 0 0 10px #ffffff12;border:1px solid #ffffff16}
+.donut:before{inset:15px;background:#141820}
+.donut.animated-donut{animation:donutEnter .95s cubic-bezier(.2,.75,.2,1) both}
+.donut-center strong{font-size:27px}
+.dist-legend{gap:13px}
+.dist-row{grid-template-columns:9px minmax(0,1fr) auto;gap:7px;font-size:9px}
+.dist-row span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.raid-month-chart{height:156px;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));align-items:end;gap:8px;padding:10px 1px 0;border-bottom:1px solid #424450}
+.raid-month-column{height:100%;min-width:0;display:grid;grid-template-rows:18px 1fr 20px;justify-items:center;align-items:end;gap:4px;animation:fadeSlide .4s ease both;animation-delay:var(--column-delay)}
+.raid-month-column b{font-size:9px;color:#e8e5f2}
+.raid-month-column i{width:min(26px,72%);height:var(--column-height);min-height:3px;display:block;align-self:end;border-radius:6px 6px 1px 1px;background:linear-gradient(180deg,#b76aff,#6d2acb);box-shadow:0 0 13px #8b40e833;transform-origin:bottom;animation:columnRise .95s cubic-bezier(.2,.75,.2,1) both;animation-delay:var(--column-delay)}
+.raid-month-column small{font-size:9px;color:#a9aab8}
+.overview-footer{margin-top:13px;display:flex;align-items:center;gap:24px;flex-wrap:wrap;padding:12px 16px;border:1px solid #4b2833;border-radius:11px;background:linear-gradient(90deg,#271018,#11151d 48%,#190e15);color:#b7bfcc;font-size:10px}
+.overview-footer span{display:flex;align-items:center;gap:6px}.overview-footer b{color:#fff;font-size:11px}
+.footer-dot{width:7px;height:7px;border-radius:50%;background:#43ce85;box-shadow:0 0 9px #43ce85}
+.kpi{animation:fadeSlide .55s cubic-bezier(.2,.7,.2,1) both}
+.kpi:nth-child(2){animation-delay:.07s}.kpi:nth-child(3){animation-delay:.14s}.kpi:nth-child(4){animation-delay:.21s}
+.view.active .panel{animation:fadeSlide .5s cubic-bezier(.2,.7,.2,1) both}
+.view.active .panel:nth-child(2){animation-delay:.06s}.view.active .panel:nth-child(3){animation-delay:.12s}
+.fill{transform-origin:left;animation:fillGrow 1.05s cubic-bezier(.2,.7,.2,1) both}
+.chart .line{stroke-dasharray:1200;stroke-dashoffset:1200;animation:drawTrend 1.4s ease forwards}
+.chart .dot{transform-box:fill-box;transform-origin:center;animation:dotPop .55s ease both}
+@keyframes fillGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes columnRise{from{transform:scaleY(0);opacity:.3}to{transform:scaleY(1);opacity:1}}
+@keyframes drawTrend{to{stroke-dashoffset:0}}
+@keyframes dotPop{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes donutEnter{from{transform:rotate(-32deg) scale(.72);opacity:0}to{transform:rotate(0) scale(1);opacity:1}}
+@keyframes fadeSlide{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:1120px){.app{grid-template-columns:228px minmax(0,1fr)}.overview-bottom{grid-template-columns:repeat(2,minmax(0,1fr))}.overview-bottom>.panel:last-child{grid-column:1/-1}}
+@media(max-width:720px){.app{display:block}.sidebar{position:relative;width:100%;height:auto;padding:10px 12px;border-right:0;border-bottom:1px solid #38232a}.brand{padding:4px 5px 11px;margin-bottom:8px}.logo{width:43px;height:43px;flex-basis:43px;font-size:27px}.brand-caption{display:none}.brand-name{font-size:16px}.brand small{font-size:8px}.nav-label,.sidebar-foot{display:none}.nav{display:flex;overflow-x:auto;gap:5px;padding-bottom:2px}.nav button{width:auto;min-width:max-content;padding:9px 10px;font-size:10px;gap:7px}.nav-icon{width:auto}.main{padding:16px 12px 22px}.topbar{display:block;margin-bottom:16px}h1{font-size:23px}.filters{justify-content:flex-start;margin-top:14px}.filter{flex:1;min-width:125px}.filter select{width:100%;min-width:0}.status{align-self:end}.grid-main{grid-template-columns:minmax(0,1fr)}.grid-main>.panel{min-height:0}.overview-bottom{grid-template-columns:1fr}.overview-bottom>.panel:last-child{grid-column:auto}.dist-layout{grid-template-columns:116px minmax(0,1fr);gap:10px}.donut{width:112px;height:112px}.donut:before{inset:14px}.dist-legend{gap:8px}.podium{min-height:210px}.overview-footer{gap:12px;padding:10px}.raid-month-chart{grid-template-columns:repeat(9,minmax(24px,1fr));gap:5px;overflow-x:auto}}
+@media(max-width:390px){.kpis{grid-template-columns:1fr 1fr}.kpi strong{font-size:22px}.dist-layout{grid-template-columns:1fr;justify-items:center}.dist-legend{width:100%}.metric-grid{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+.logo.logo-image{overflow:hidden;padding:0;background:#08090d}.logo.logo-image img{display:block;width:100%;height:100%;object-fit:contain;padding:4px}</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand">
+    <div class="brand-top"><div class="logo logo-image"><img src="./Cl%C3%A3%20BOPEbr%20Lideran%C3%A7a%2020251108_002634.jpg" alt="Emblema oficial do clã BOPEbr"></div><div><div class="brand-name">CLÃ BOPE<span>br</span></div><small>JUNTOS SOMOS MAIS FORTES</small></div></div>
+    <div class="brand-caption">FORÇA · UNIÃO · EVOLUÇÃO</div>
+  </div>
+  <div class="nav-label">Painel administrativo</div>
+  <nav class="nav" aria-label="Navegação do dashboard">
+    <button class="active" data-tab="overview"><span class="nav-icon">⌂</span>Visão geral</button>
+    <button data-tab="activities"><span class="nav-icon">▥</span>Atividades</button>
+    <button data-tab="evolution"><span class="nav-icon">⌁</span>Evolução</button>
+    <button data-tab="ranking"><span class="nav-icon">♜</span>Ranking</button>
+    <button data-tab="analysis"><span class="nav-icon">◉</span>Análise de desempenho</button>
+    <button data-tab="adherence-analysis"><span class="nav-icon">◌</span>Percentual de aderência</button>
+    <button data-tab="raids"><span class="nav-icon">✣</span>Raides e jogos de clã</button>
+    <button data-tab="integrity"><span class="nav-icon">⬡</span>Consistência dos dados</button>
+  </nav>
+  <div class="sidebar-foot"><strong>BOPEbr · CLÃ</strong></div>
+</aside>
+<main class="main">
+  <header class="topbar">
+    <div>
+      <div class="eyebrow">Central de comando · BOPEbr</div>
+      <h1 id="page-title">Visão geral</h1>
+      <p class="subtitle" id="page-subtitle">Acompanhamento de participação, desempenho e consistência do clã.</p>
+    </div>
+    <div class="filters">
+      <div class="filter"><label for="month">Mês</label><select id="month"><option>Carregando...</option></select></div>
+      <div class="filter"><label for="player">Jogador</label><select id="player"><option value="Todos">Todos os jogadores</option></select></div>
+      <div class="status"><i></i><span id="status-text">Carregando planilha</span></div>
+    </div>
+  </header>
+
+  <section class="view active" id="view-overview" data-view="overview"></section>
+  <section class="view" id="view-activities" data-view="activities"></section>
+  <section class="view" id="view-evolution" data-view="evolution"></section>
+  <section class="view" id="view-ranking" data-view="ranking"></section>
+  <section class="view" id="view-analysis" data-view="analysis"></section>
+  <section class="view" id="view-adherence-analysis" data-view="adherence-analysis"></section>
+  <section class="view" id="view-raids" data-view="raids"></section>
+  <section class="view" id="view-integrity" data-view="integrity"></section>
+</main>
 </div>
-<div class="raids-grid">
-<div class="panel raids-panel"><h2>Participação por etapa de raide</h2><div id="raids-stage-bars" class="raids-bars"></div><p class="raids-note">Cada etapa é calculada sobre todos os jogadores do filtro. Campo vazio conta como ausência, conforme a regra da planilha.</p></div>
-<div class="panel raids-panel"><h2>Participação nos Jogos de Clã</h2><div id="games-bar" class="raids-bars"></div><p class="raids-note">A participação é calculada sobre todos os jogadores do filtro quando a atividade está prevista no mês.</p></div>
-</div>
-<div class="panel raids-tablewrap"><h2>Participação individual</h2><table class="raids-table"><thead><tr><th>Posição</th><th>Nick</th><th>Raides</th><th>Aderência</th><th>Jogos de Clã</th></tr></thead><tbody id="raids-members"></tbody></table></div>
-</div>
-</section>
-<section class="integrity-section" id="integrity" data-view="integrity" hidden>
-<div class="panel">
-<h2>Consistência dos dados</h2>
-<p class="raids-intro">Verificação de valores fora do padrão, duplicidades, divergências de pontuação e configuração das quatro raids. Os filtros de mês e jogador se aplicam a esta área.</p>
-<div class="integrity-kpis">
-<div class="integrity-kpi"><small>Inconsistências</small><strong id="integrity-total">0</strong><span>Ocorrências encontradas</span></div>
-<div class="integrity-kpi"><small>Valores inválidos</small><strong id="integrity-invalid">0</strong><span>Atividades fora de 0 ou 1</span></div>
-<div class="integrity-kpi"><small>Duplicidades</small><strong id="integrity-duplicates">0</strong><span>Nick ou ID repetido no mês</span></div>
-<div class="integrity-kpi"><small>Raids previstas</small><strong id="integrity-raid-config">4/4</strong><span>Quatro etapas ativas no mês</span></div>
-</div>
-<div class="integrity-tablewrap"><table class="integrity-table"><thead><tr><th>Mês</th><th>Tipo</th><th>Jogador</th><th>Campo</th><th>Valor</th><th>Detalhe</th></tr></thead><tbody id="integrity-issues"></tbody></table></div>
-<p class="raids-note">A planilha aceita 1 para participação e 0 ou célula vazia para ausência. Valores diferentes são sinalizados, não corrigidos automaticamente.</p>
-</div></section>
-<p class="foot">Fonte: Clash Tunado.xlsx. Os indicadores refletem somente os campos existentes no arquivo. Aderência e pontuação seguem os pesos definidos em cada mês.</p></div><script type="module">
-const DATA=JSON.parse(new TextDecoder().decode(await new Response(new Blob([Uint8Array.from(atob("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"),c=>c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer()));const SCORE_KEYS=['Guerra 1 - Seg','Guerra 1 - Qua','Guerra 2 - Seg','Guerra 2 - Qua','Guerra 3 - Seg','Guerra 3 - Qua','Guerra 4 - Seg','Guerra 4 - Qua','Punição','Raid 1','Raid 2','Raid 3','Raid 4','Jogos de clã','Evento especial'];
+<div id="error-area"></div>
+<script>
+const SCORE_KEYS=['Guerra 1 - Seg','Guerra 1 - Qua','Guerra 2 - Seg','Guerra 2 - Qua','Guerra 3 - Seg','Guerra 3 - Qua','Guerra 4 - Seg','Guerra 4 - Qua','Punição','Raid 1','Raid 2','Raid 3','Raid 4','Jogos de clã','Evento especial'];
 const RAID_KEYS=['Raid 1','Raid 2','Raid 3','Raid 4'];
-const MONTH_WEIGHTS=DATA.weights||{};
-DATA.rows.forEach(row=>{const weights=MONTH_WEIGHTS[row.Mes]?.values||[];row.Pontos=SCORE_KEYS.reduce((sum,key,index)=>sum+Number(row[key]||0)*Number(weights[index]||0),0);});
-const monthMax=m=>Number(MONTH_WEIGHTS[m]?.max||0);
-const adherenceOf=row=>{const max=monthMax(row.Mes),points=Number(row.Pontos);return max>0&&Number.isFinite(points)?Math.max(0,Math.min(1,points/max)):null};
-const raidCountOf=row=>RAID_KEYS.filter(key=>Number(row[key])===1).length;
-const weightOf=(month,key)=>{const i=SCORE_KEYS.indexOf(key);return i<0?0:Number((MONTH_WEIGHTS[month]?.values||[])[i]||0)};
-const participationOf=(row,key)=>Number(row[key])===1;
-const $=id=>document.getElementById(id);const fmt=n=>Number(n||0).toLocaleString('pt-BR',{maximumFractionDigits:1});const pct=n=>n===null||n===undefined||n===''?'—':(Number(n)*100).toLocaleString('pt-BR',{maximumFractionDigits:1})+'%';
-function activateTab(name,updateUrl=false,scroll=true){const links=[...document.querySelectorAll('.clan-nav [data-tab]')];const target=links.find(link=>link.dataset.tab===name);if(!target)name='overview';document.querySelectorAll('[data-view]').forEach(el=>{el.hidden=el.dataset.view!==name});links.forEach(link=>{if(link.dataset.tab===name)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current')});const active=links.find(link=>link.dataset.tab===name);if(updateUrl&&active){const hash=active.getAttribute('href');if(location.hash!==hash)history.pushState(null,'',hash);}if(scroll)window.scrollTo({top:0,behavior:'smooth'});}function tabFromHash(){const hash=location.hash;const link=[...document.querySelectorAll('.clan-nav [data-tab]')].find(item=>item.getAttribute('href')===hash);return link?link.dataset.tab:'overview';}document.querySelectorAll('.clan-nav [data-tab]').forEach(link=>link.addEventListener('click',event=>{event.preventDefault();activateTab(link.dataset.tab,true,true)}));window.addEventListener('popstate',()=>activateTab(tabFromHash(),false,false));window.addEventListener('hashchange',()=>activateTab(tabFromHash(),false,false));activateTab(tabFromHash(),false,false);DATA.months.forEach(m=>{let o=document.createElement('option');o.value=m;o.textContent=m;$('month').append(o)});const players=[...new Set(DATA.rows.map(x=>x.Nick).filter(x=>x!==null&&x!==undefined&&String(x).trim()!=='').map(x=>String(x)))].sort((a,b)=>a.localeCompare(b,'pt-BR'));players.forEach(p=>{let o=document.createElement('option');o.value=p;o.textContent=p;$('player').append(o)});$('month').value='Dezembro';
-function renderBase(){
-const m=$('month').value,p=$('player').value;
-const all=DATA.rows.filter(x=>x.Mes===m);
-const selected=p==='Todos'?all:all.filter(x=>x.Nick===p);
-const sum=selected.reduce((a,x)=>a+Number(x.Pontos||0),0);
-const validAdherence=selected.map(adherenceOf).filter(v=>v!==null);
-const avg=validAdherence.length?validAdherence.reduce((a,v)=>a+v,0)/validAdherence.length:null;
-const perfect=validAdherence.filter(v=>v>=.999).length;
-const raidParticipations=selected.reduce((n,row)=>n+raidCountOf(row),0);
-const raidOpportunities=selected.length*4;
-$('members').textContent=selected.length;
-$('points').textContent=fmt(sum);
-$('adherence').textContent=avg===null?'—':pct(avg);
-$('perfect').textContent=validAdherence.length?perfect:'—';
-$('raid-overview').textContent=raidOpportunities?pct(raidParticipations/raidOpportunities):'—';
-const penalized=selected.filter(x=>Number(x['Punição']||0)>0);
-$('penalty-count').textContent=penalized.length+' membro'+(penalized.length===1?'':'s');
-$('penalty-list').innerHTML=penalized.map(x=>'<div class="penalty-item"><div><b>'+esc(x.Nick)+'</b><div class="sub">'+esc(x.Nome)+'</div></div><span class="penalty-tag">PENALIDADE REGISTRADA</span></div>').join('')||'<div class="empty">Nenhum membro com penalidade registrada neste mês e filtro.</div>';
-let rank=[...all].sort((a,b)=>Number(b.Pontos||0)-Number(a.Pontos||0)||(adherenceOf(b)||0)-(adherenceOf(a)||0));
-$('ranking-list').innerHTML=rank.slice(0,7).map((x,i)=>'<div class="rank"><div class="pos">'+(i+1)+'º</div><div><div class="nick">'+esc(x.Nick)+'</div><div class="sub">'+pct(adherenceOf(x))+' · '+raidCountOf(x)+'/4 raids</div></div><div class="score">'+fmt(x.Pontos)+'<div class="sub">pontos</div></div></div>').join('')||'<div class="empty">Sem registros para este filtro.</div>';
-$('table').innerHTML=rank.map((x,i)=>'<tr><td>'+(i+1)+'º</td><td><b>'+esc(x.Nick)+'</b></td><td>'+esc(x.Nome)+'</td><td>'+fmt(x.Pontos)+'</td><td><span class="pill">'+pct(adherenceOf(x))+'</span></td><td>'+raidCountOf(x)+'/4</td></tr>').join('');
-let sums=DATA.months.map(month=>{const rows=DATA.rows.filter(r=>r.Mes===month&&(p==='Todos'||r.Nick===p));const values=rows.map(adherenceOf).filter(v=>v!==null);return {m:month,v:values.length?values.reduce((a,v)=>a+v,0)/values.length*100:null}}).filter(x=>x.v!==null);
-let max=Math.max(1,...sums.map(x=>x.v));
-$('trend').innerHTML=sums.map(x=>'<div class="barbox"><b>'+fmt(x.v)+'%</b><div class="bar" style="height:'+Math.max(2,x.v/max*78)+'%"></div><small>'+x.m.slice(0,3)+'</small></div>').join('')||'<div class="empty">Sem dados de aderência para este filtro.</div>';
-const activityGroups=[{n:'Guerras',keys:SCORE_KEYS.slice(0,8)},{n:'Raides',keys:RAID_KEYS},{n:'Jogos do Clã',keys:['Jogos de clã']},{n:'Evento especial',keys:['Evento especial']}];
-const activityStats=activityGroups.map(group=>{
-const activeKeys=group.keys.filter(key=>weightOf(m,key)>0);
-const opportunities=selected.length*activeKeys.length;
-const count=selected.reduce((total,row)=>total+activeKeys.filter(key=>participationOf(row,key)).length,0);
-return {...group,opportunities,count,rate:opportunities?count/opportunities*100:null,active:activeKeys.length>0};
-});
-$('activity-list').innerHTML=activityStats.map(x=>'<div class="activityrow"><b>'+x.n+'</b><div class="track"><div class="fill" style="width:'+(x.rate===null?0:x.rate)+'%"></div></div><span>'+(x.active?(x.count+'/'+x.opportunities+' · '+fmt(x.rate)+'%'):'Não prevista')+'</span></div>').join('');
-if(p==='Todos'){$('profile').innerHTML='<div class="empty">Selecione um jogador para ver o histórico individual.</div>'}
-else{
-const current=selected[0];
-let hist=DATA.rows.filter(x=>x.Nick===p).sort((a,b)=>DATA.months.indexOf(a.Mes)-DATA.months.indexOf(b.Mes));
-const historical=hist.map(adherenceOf).filter(v=>v!==null);
-$('profile').innerHTML=current?'<h3>'+esc(p)+'</h3><p>Pontos no mês: <b>'+fmt(current.Pontos)+'</b></p><p>Aderência no mês: <b>'+pct(adherenceOf(current))+'</b></p><p>Raides realizadas: <b>'+raidCountOf(current)+'/4</b></p><p>Meses com registro: <b>'+hist.length+'</b></p><p>Aderência média acumulada: <b>'+pct(historical.length?historical.reduce((a,v)=>a+v,0)/historical.length:null)+'</b></p><div class="sub">'+hist.map(x=>esc(x.Mes)+': '+fmt(x.Pontos)+' pts · '+pct(adherenceOf(x))).join(' · ')+'</div>':'<div class="empty">Sem registro do jogador neste mês.</div>';
-}
-}
-
-function render(){renderBase();const m=$('month').value,p=$('player').value;const selected=DATA.rows.filter(x=>x.Mes===m&&(p==='Todos'||x.Nick===p));renderAnalysis(m,p,selected);renderAdherence(selected);renderRaidsAndGames(selected);renderIntegrity()}
-function drawAnalysisLine(values,area,percent=false){
-if(!Array.isArray(values)||values.length===0)return '<div class="empty">Sem dados para exibir neste gráfico.</div>';
-const W=680,H=220,L=38,R=16,T=16,B=38,innerW=W-L-R,innerH=H-T-B;
-const max=Math.max(1,...values.map(x=>Number(x.v)||0));
-const pts=values.map((x,i)=>({x:L+(values.length<=1?innerW/2:i*innerW/(values.length-1)),y:T+innerH-(Number(x.v)||0)/max*innerH,v:Number(x.v)||0,m:x.m}));
-const path=pts.map((p,i)=>(i?'L':'M')+p.x.toFixed(1)+','+p.y.toFixed(1)).join(' ');
-const areaPath=path+' L'+pts[pts.length-1].x+','+(T+innerH)+' L'+pts[0].x+','+(T+innerH)+' Z';
-const grid=[0,.5,1].map(k=>{const y=T+innerH-k*innerH;return '<line class="gridline" x1="'+L+'" y1="'+y+'" x2="'+(W-R)+'" y2="'+y+'"/><text x="'+(L-8)+'" y="'+(y+4)+'" text-anchor="end">'+Math.round(max*k)+(percent?'%':'')+'</text>'}).join('');
-const labels=pts.map(p=>'<text x="'+p.x+'" y="'+(H-10)+'" text-anchor="middle">'+p.m.slice(0,3)+'</text>').join('');
-const dots=pts.map(p=>'<circle class="trend-dot" cx="'+p.x+'" cy="'+p.y+'" r="4"><title>'+p.m+': '+fmt(p.v)+(percent?'%':'')+'</title></circle>').join('');
-return '<svg class="analysis-svg" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+(area?'Gráfico de área':'Gráfico de linha')+' por mês"><defs><linearGradient id="analysisArea" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#ff5267"/><stop offset="100%" stop-color="#9d0d24" stop-opacity="0"/></linearGradient></defs>'+grid+(area?'<path class="trend-area" d="'+areaPath+'"/>':'')+'<path class="trend-line" d="'+path+'"/>'+dots+labels+'</svg>';
-}
-function renderAnalysis(month,player,selected){
-const monthValues=DATA.months.map(m=>{const rows=DATA.rows.filter(r=>r.Mes===m&&(player==='Todos'||r.Nick===player));const values=rows.map(adherenceOf).filter(v=>v!==null);return {m,v:values.length?values.reduce((a,v)=>a+v,0)/values.length*100:null}}).filter(x=>x.v!==null);
-$('analysis-points').innerHTML=drawAnalysisLine(monthValues,false,true);
-const top=[...selected].sort((a,b)=>Number(b.Pontos||0)-Number(a.Pontos||0)||(adherenceOf(b)||0)-(adherenceOf(a)||0)).slice(0,10),topMax=Math.max(1,...top.map(x=>Number(x.Pontos||0)));
-$('analysis-top').innerHTML=top.map((x,i)=>'<div class="analysis-row"><span class="analysis-label">'+(i+1)+'. '+esc(x.Nick)+'</span><div class="analysis-track"><div class="analysis-fill" style="width:'+Math.max(2,Number(x.Pontos||0)/topMax*100)+'%"></div></div><span class="analysis-value">'+fmt(x.Pontos)+' pts · '+pct(adherenceOf(x))+'</span></div>').join('')||'<div class="empty">Sem registros para este filtro.</div>';
-const memberValues=DATA.summary.map(s=>({m:s.Mes,v:player==='Todos'?Number(s.Membros||0):(DATA.rows.some(r=>r.Mes===s.Mes&&r.Nick===player)?1:0)}));
-$('analysis-members').innerHTML=drawAnalysisLine(memberValues,true);
-const penaltyValues=DATA.months.map(m=>({m,v:DATA.rows.filter(r=>r.Mes===m&&(player==='Todos'||r.Nick===player)&&Number(r['Punição']||0)>0).length})),penaltyMax=Math.max(1,...penaltyValues.map(x=>x.v));
-$('analysis-penalties').innerHTML=penaltyValues.map(x=>{const height=Math.max(3,Math.round(x.v/penaltyMax*132));return '<div class="analysis-column"><b>'+x.v+'</b><i style="height:'+height+'px"></i><small>'+x.m.slice(0,3)+'</small></div>'}).join('');
-}
-
-function renderAdherence(selected){
-const groups=[
-{id:'bad',color:'#d83b4d',test:v=>v>=0&&v<.30,type:'donut'},
-{id:'regular',color:'#d58a35',test:v=>v>=.30&&v<.50,type:'lollipop'},
-{id:'good',color:'#b6a83b',test:v=>v>=.50&&v<.70,type:'columns'},
-{id:'excellent',color:'#399c70',test:v=>v>=.70&&v<=1,type:'radial'}
+const GROUPS=[
+ {id:'bad',name:'Ruim',range:'0 a 30%',min:0,max:30,color:'#ff5267'},
+ {id:'regular',name:'Regular',range:'30 a 50%',min:30,max:50,color:'#f0a34b'},
+ {id:'good',name:'Bom',range:'50 a 70%',min:50,max:70,color:'#e7cf50'},
+ {id:'excellent',name:'Excelente',range:'70 a 100%',min:70,max:100,color:'#43ce85'}
 ];
-const total=Math.max(1,selected.length);
-groups.forEach(g=>{
-const items=selected.filter(x=>{const value=adherenceOf(x);return value!==null&&g.test(value)}).sort((a,b)=>(adherenceOf(b)||0)-(adherenceOf(a)||0));
-const target=$('adherence-'+g.id);
-let content='';
-if(g.type==='columns'){
-content='<div class="adh-column-chart">'+items.map(x=>'<div class="adh-column" title="'+esc(x.Nick)+': '+pct(adherenceOf(x))+'"><b>'+pct(adherenceOf(x))+'</b><i style="--adh-value:'+Math.max(3,adherenceOf(x)*100)+'%;--adh-color:'+g.color+'"></i><small>'+esc(x.Nick)+'</small></div>').join('')+'</div>';
-}else{
-content=items.map(x=>{
-const value=Math.max(0,Math.min(100,adherenceOf(x)*100));
-if(g.type==='donut')return '<div class="adh-item"><span class="adh-donut" style="--adh-value:'+value+'%;--adh-color:'+g.color+'"><b>'+Math.round(value)+'%</b></span><span class="adh-name" title="'+esc(x.Nick)+'">'+esc(x.Nick)+'</span><span class="adh-number">'+pct(adherenceOf(x))+'</span></div>';
-if(g.type==='radial')return '<div class="adh-item"><span class="adh-radial" style="--adh-value:'+value+'%;--adh-color:'+g.color+'"><b>'+Math.round(value)+'%</b></span><span class="adh-name" title="'+esc(x.Nick)+'">'+esc(x.Nick)+'</span><span class="adh-number">'+pct(adherenceOf(x))+'</span></div>';
-return '<div class="adh-item"><span class="adh-name" title="'+esc(x.Nick)+'">'+esc(x.Nick)+'</span><span class="adh-lollipop" style="--adh-value:'+value+'%;--adh-color:'+g.color+'"><i></i></span><span class="adh-number">'+pct(adherenceOf(x))+'</span></div>';
-}).join('');
+const $=id=>document.getElementById(id);
+const fmt=n=>Number(n||0).toLocaleString('pt-BR',{maximumFractionDigits:1});
+const pct=n=>n===null||n===undefined||!Number.isFinite(Number(n))?'—':Number(n).toLocaleString('pt-BR',{maximumFractionDigits:1})+'%';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const monthOrder=[];
+let DATA=null,activeTab='overview';
+function weightOf(month,key){const idx=SCORE_KEYS.indexOf(key);return idx<0?0:Number((DATA.weights?.[month]?.values||[])[idx]||0);}
+function scoreOf(row){const weights=DATA.weights?.[row.Mes]?.values||[];return SCORE_KEYS.reduce((sum,key,i)=>sum+Number(row[key]||0)*Number(weights[i]||0),0);}
+function monthMax(month){return Number(DATA.weights?.[month]?.max||0);}
+function adherenceOf(row){const max=monthMax(row.Mes),score=scoreOf(row);return max>0?Math.max(0,Math.min(1,score/max))*100:null;}
+function raidCount(row){return RAID_KEYS.filter(k=>Number(row[k])===1).length;}
+function participate(row,key){return Number(row[key])===1;}
+function selectedRows(){const m=$('month').value,p=$('player').value;return DATA.rows.filter(r=>r.Mes===m&&(p==='Todos'||String(r.Nick||'')===p));}
+function monthRows(m){return DATA.rows.filter(r=>r.Mes===m);}
+function sortedRows(rows){return [...rows].sort((a,b)=>scoreOf(b)-scoreOf(a)||(adherenceOf(b)||0)-(adherenceOf(a)||0)||String(a.Nick||'').localeCompare(String(b.Nick||''),'pt-BR'));}
+function average(values){const v=values.filter(x=>x!==null&&Number.isFinite(x));return v.length?v.reduce((a,b)=>a+b,0)/v.length:null;}
+function groupOf(value){return GROUPS.find(g=>value>=g.min&&(g.max===100?value<=100:value<g.max));}
+function activityStats(rows,keyList,month){
+ const active=keyList.filter(k=>weightOf(month,k)>0),opportunities=rows.length*active.length;
+ const count=rows.reduce((sum,r)=>sum+active.filter(k=>participate(r,k)).length,0);
+ return {active:active.length>0,activeKeys:active,opportunities,count,rate:opportunities?count/opportunities*100:null};
 }
-target.innerHTML='<div class="adherence-count">'+items.length+' jogador(es) · '+(items.length/total*100).toLocaleString('pt-BR',{maximumFractionDigits:1})+'% do total</div><div class="adh-visual">'+(content||'<div class="empty">Nenhum jogador nesta faixa.</div>')+'</div>';
-});
+function monthlyStats(m){
+ const rows=monthRows(m),valid=rows.map(adherenceOf).filter(v=>v!==null);
+ const raids=rows.reduce((n,r)=>n+raidCount(r),0),slots=rows.length*4;
+ return {month:m,rows,players:rows.length,points:rows.reduce((n,r)=>n+scoreOf(r),0),avg:average(valid),raids,slots,raidRate:slots?raids/slots*100:null,top:sortedRows(rows)[0]||null};
 }
-
-function renderRaidsAndGames(selected){
-const totalMembers=selected.length;
-const totalOpportunities=totalMembers*4;
-const raidParticipations=selected.reduce((sum,row)=>sum+raidCountOf(row),0);
-const raidRate=totalOpportunities?raidParticipations/totalOpportunities*100:null;
-const gamesActive=weightOf($('month').value,'Jogos de clã')>0;
-const gameParticipants=selected.filter(row=>participationOf(row,'Jogos de clã')).length;
-const gameRate=gamesActive&&totalMembers?gameParticipants/totalMembers*100:null;
-$('raids-total').textContent=raidParticipations;
-$('raids-total-note').textContent=totalOpportunities+' oportunidades (4 por jogador)';
-$('raids-rate').textContent=raidRate===null?'—':raidRate.toLocaleString('pt-BR',{maximumFractionDigits:1})+'%';
-$('games-total').textContent=gamesActive?gameParticipants+'/'+totalMembers:'—';
-$('games-total-note').textContent=gamesActive?(totalMembers?gameRate.toLocaleString('pt-BR',{maximumFractionDigits:1})+'% dos jogadores':'Sem jogadores no filtro'):'Atividade não prevista neste mês';
-const stages=RAID_KEYS.map((key,index)=>{const count=selected.filter(row=>participationOf(row,key)).length;return {label:'Raide '+(index+1),count,known:totalMembers,rate:totalMembers?count/totalMembers*100:0}});
-$('raids-stage-bars').innerHTML=stages.map(stage=>'<div class="raids-bar-row"><span class="raids-bar-label">'+stage.label+'</span><div class="raids-track"><div class="raids-fill" style="width:'+stage.rate+'%"></div></div><span class="raids-bar-value">'+stage.count+'/'+stage.known+' · '+fmt(stage.rate)+'%</span></div>').join('')||'<div class="empty">Sem jogadores para este filtro.</div>';
-$('games-bar').innerHTML=gamesActive?'<div class="raids-bar-row"><span class="raids-bar-label">Jogos de Clã</span><div class="raids-track"><div class="raids-fill" style="width:'+(gameRate||0)+'%"></div></div><span class="raids-bar-value">'+gameParticipants+'/'+totalMembers+'</span></div><div class="raids-note">'+(totalMembers?gameRate.toLocaleString('pt-BR',{maximumFractionDigits:1})+'% dos jogadores participaram.':'Sem jogadores no filtro.')+'</div>':'<div class="empty">Jogos de Clã não previstos neste mês.</div>';
-const ranking=selected.map(row=>({row,raids:raidCountOf(row),games:participationOf(row,'Jogos de clã')})).sort((a,b)=>b.raids-a.raids||(adherenceOf(b.row)||0)-(adherenceOf(a.row)||0)||String(a.row.Nick).localeCompare(String(b.row.Nick),'pt-BR'));
-$('raids-members').innerHTML=ranking.map((item,index)=>{
-const rate=item.raids/4*100;
-const gameStatus=!gamesActive?'Não previsto':(item.games?'Participou':'Não participou');
-return '<tr><td>'+(index+1)+'º</td><td><b>'+esc(item.row.Nick)+'</b></td><td>'+item.raids+'/4</td><td>'+rate.toLocaleString('pt-BR',{maximumFractionDigits:0})+'%</td><td><span class="raids-status '+(item.games?'yes':'')+'">'+gameStatus+'</span></td></tr>';
-}).join('')||'<tr><td colspan="5" class="empty">Sem registros para este filtro.</td></tr>';
+function currentStats(){
+ const month=$('month').value,rows=selectedRows(),rank=sortedRows(rows),valid=rows.map(adherenceOf).filter(v=>v!==null);
+ const raids=rows.reduce((n,r)=>n+raidCount(r),0),slots=rows.length*4;
+ const groups=GROUPS.map(g=>({ ...g,players:sortedRows(rows.filter(r=>{const v=adherenceOf(r);return v!==null&&v>=g.min&&(g.max===100?v<=100:v<g.max)})),count:rows.filter(r=>{const v=adherenceOf(r);return v!==null&&v>=g.min&&(g.max===100?v<=100:v<g.max)}).length}));
+ return {month,rows,rank,players:rows.length,points:rows.reduce((n,r)=>n+scoreOf(r),0),avg:average(valid),perfect:valid.filter(v=>v>=99.9).length,raids,slots,raidRate:slots?raids/slots*100:null,top:rank[0]||null,groups,war:activityStats(rows,SCORE_KEYS.slice(0,8),month),raidActivity:activityStats(rows,RAID_KEYS,month),games:activityStats(rows,['Jogos de clã'],month),event:activityStats(rows,['Evento especial'],month)};
 }
-function collectIntegrityIssues(){
-const issues=[];
-for(const month of DATA.months){
-const rows=DATA.rows.filter(row=>row.Mes===month);
-const nickCounts=new Map(),idCounts=new Map();
-rows.forEach(row=>{const nick=String(row.Nick||'').trim();if(nick)nickCounts.set(nick,(nickCounts.get(nick)||0)+1);if(row.ID!==null&&row.ID!==undefined)idCounts.set(String(row.ID),(idCounts.get(String(row.ID))||0)+1)});
-nickCounts.forEach((count,nick)=>{if(count>1)issues.push({Mes:month,tipo:'Nick duplicado',Nick:nick,campo:'Nick',valor:count,detalhe:'O mesmo Nick aparece '+count+' vezes no mês.'})});
-idCounts.forEach((count,id)=>{if(count>1)issues.push({Mes:month,tipo:'ID duplicado',Nick:'',campo:'ID',valor:id,detalhe:'O mesmo ID aparece '+count+' vezes no mês.'})});
-const weights=MONTH_WEIGHTS[month]?.values||[];
-const activeRaids=weights.slice(9,13).filter(value=>Number(value)>0).length;
-if(activeRaids!==4)issues.push({Mes:month,tipo:'Configuração das raids',Nick:'',campo:'Pesos',valor:activeRaids,detalhe:'O mês precisa prever quatro etapas de raid ativas.'});
-rows.forEach(row=>{
-SCORE_KEYS.forEach((key,index)=>{const value=row[key];if(value!==null&&value!==undefined&&value!==''&&![0,1].includes(Number(value)))issues.push({Mes:month,tipo:'Valor fora do padrão',Nick:row.Nick,campo:key,valor:value,detalhe:'O campo aceita somente 0 (ausência) ou 1 (participação).'})});
-const recomputed=SCORE_KEYS.reduce((sum,key,index)=>sum+(Number(row[key]||0)*Number(weights[index]||0)),0);
-if(Math.abs(recomputed-Number(row.Pontos||0))>.01)issues.push({Mes:month,tipo:'Pontuação divergente',Nick:row.Nick,campo:'Pontos',valor:row.Pontos,detalhe:'A pontuação registrada não corresponde aos pesos e presenças da linha.'});
-});
+function playerFilterOptions(){
+ const p=$('player'),previous=p.value||'Todos';
+ p.innerHTML='<option value="Todos">Todos os jogadores</option>';
+ [...new Set(DATA.rows.map(r=>String(r.Nick||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt-BR')).forEach(n=>{const o=document.createElement('option');o.value=n;o.textContent=n;p.append(o)});
+ if([...p.options].some(o=>o.value===previous))p.value=previous;
 }
-return issues;
+function monthlyTrend(){
+ const selectedPlayer=$('player').value;
+ return DATA.months.map(m=>{
+ const rows=monthRows(m).filter(r=>selectedPlayer==='Todos'||String(r.Nick||'')===selectedPlayer);
+ const values=rows.map(adherenceOf).filter(v=>v!==null);
+ const raids=rows.reduce((n,r)=>n+raidCount(r),0);
+ const players=rows.length;
+ return {month:m,adherence:average(values),raids,raidRate:players?raids/(players*4)*100:null,players,points:rows.reduce((n,r)=>n+scoreOf(r),0)};
+ });
 }
-const INTEGRITY_ISSUES=collectIntegrityIssues();
+function lineSvg(data,key,color,format,min=0,maxOverride=null){
+ const valid=data.filter(x=>x[key]!==null&&x[key]!==undefined);
+ if(!valid.length)return '<div class="empty">Sem dados para este gráfico.</div>';
+ const W=720,H=250,L=42,R=18,T=22,B=42,innerW=W-L-R,innerH=H-T-B;
+ const max=maxOverride??Math.max(1,...valid.map(x=>Number(x[key])||0));
+ const minVal=min;
+ const span=Math.max(1,max-minVal);
+ const pts=valid.map((d,i)=>({x:L+(valid.length===1?innerW/2:i*innerW/(valid.length-1)),y:T+innerH-(Number(d[key])-minVal)/span*innerH,d}));
+ const grid=[0,.25,.5,.75,1].map(k=>{const y=T+innerH-k*innerH;const v=minVal+span*k;return '<line class="gridline" x1="'+L+'" y1="'+y+'" x2="'+(W-R)+'" y2="'+y+'"/><text x="'+(L-9)+'" y="'+(y+4)+'" text-anchor="end">'+format(v)+'</text>'}).join('');
+ const path=pts.map((p,i)=>(i?'L':'M')+p.x.toFixed(1)+','+p.y.toFixed(1)).join(' ');
+ const dots=pts.map(p=>'<circle class="dot" cx="'+p.x+'" cy="'+p.y+'" r="5"><title>'+esc(p.d.month)+': '+format(p.d[key])+'</title></circle><text x="'+p.x+'" y="'+(p.y-13)+'" text-anchor="middle" style="fill:#f5f5f7;font-weight:800">'+format(p.d[key])+'</text><text x="'+p.x+'" y="'+(H-12)+'" text-anchor="middle">'+esc(p.d.month.slice(0,3))+'</text>').join('');
+ return '<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img"><defs><linearGradient id="lineArea" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="'+color+'" stop-opacity=".24"/><stop offset="100%" stop-color="'+color+'" stop-opacity="0"/></linearGradient></defs>'+grid+'<path d="'+path+' L'+pts[pts.length-1].x+','+(T+innerH)+' L'+pts[0].x+','+(T+innerH)+' Z" fill="url(#lineArea)"/><path class="line" d="'+path+'" style="stroke:'+color+'"/>'+dots+'</svg>';
+}
+function barRows(items){return '<div class="bar-list">'+items.map(x=>'<div class="bar-row"><span class="bar-label">'+esc(x.name)+'</span><div class="track"><div class="fill" style="--w:'+Math.max(0,Math.min(100,x.rate||0))+'%;background:linear-gradient(90deg,'+(x.color||'#9d1028')+','+(x.color||'#ff5267')+')"></div></div><span class="bar-value">'+(x.active===false?'Não prevista':esc(x.value??(x.count+'/'+x.total+' · '+pct(x.rate))))+'</span></div>').join('')+'</div>';}
+function kpi(title,value,detail,symbol,color){return '<article class="kpi" style="--accent:'+color+';--glow:'+color+'"><div class="kpi-head"><span>'+title+'</span><span class="kpi-symbol">'+symbol+'</span></div><strong title="'+esc(value)+'">'+esc(value)+'</strong><small>'+detail+'</small></article>';}
+function panel(title,sub,body,action=''){return '<article class="panel"><div class="panel-head"><div><h2>'+title+'</h2><div class="panel-sub">'+sub+'</div></div>'+action+'</div>'+body+'</article>';}
+function table(headers,rows){return '<div class="table-wrap"><table><thead><tr>'+headers.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows+'</tbody></table></div>';}
+function podium(s){
+ const top=s.rank.slice(0,3);
+ if(!top.length)return '<div class="empty">Sem jogadores para este filtro.</div>';
+ const layout=[top[1],top[0],top[2]];
+ return '<div class="podium">'+layout.map((r,i)=>r?'<div class="podium-person '+(i===1?'first':i===2?'third':'')+'"><div class="podium-avatar">'+esc(String(r.Nick||'?').slice(0,2).toUpperCase())+'</div><div class="podium-name" title="'+esc(r.Nick)+'">'+esc(r.Nick||'Sem Nick')+'</div><div class="podium-rate">'+pct(adherenceOf(r))+'</div><div class="podium-base">'+(i===1?'1':i===0?'2':'3')+'º</div></div>':'<div></div>').join('')+'</div>';
+}
+function comboChart(data){
+ const valid=data.filter(x=>x.adherence!==null);
+ if(!data.length)return '<div class="empty">Sem dados para este gráfico.</div>';
+ const W=760,H=300,L=48,R=20,T=28,B=48,innerW=W-L-R,innerH=H-T-B;
+ const maxRaids=Math.max(1,...data.map(x=>x.raids||0));
+ const step=innerW/data.length,barW=Math.min(48,step*.48);
+ const grid=[0,25,50,75,100].map(v=>{
+  const y=T+innerH-v/100*innerH;
+  return '<line class="gridline" x1="'+L+'" y1="'+y+'" x2="'+(W-R)+'" y2="'+y+'"/><text x="'+(L-10)+'" y="'+(y+4)+'" text-anchor="end">'+v+'%</text>';
+ }).join('');
+ const bars=data.map((d,i)=>{
+  const x=L+step*i+step/2-barW/2;
+  const h=d.raids?Math.max(3,d.raids/maxRaids*innerH*.52):2;
+  const y=T+innerH-h;
+  return '<g class="chart-column"><rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+barW.toFixed(1)+'" height="'+h.toFixed(1)+'" rx="7" fill="url(#raidGradient)"/><text x="'+(x+barW/2).toFixed(1)+'" y="'+(y-9).toFixed(1)+'" text-anchor="middle" class="bar-label">'+d.raids+'</text><text x="'+(L+step*i+step/2).toFixed(1)+'" y="'+(H-14)+'" text-anchor="middle">'+esc(d.month.slice(0,3))+'</text></g>';
+ }).join('');
+ const pts=valid.map(d=>{
+  const i=data.indexOf(d),x=L+step*i+step/2,y=T+innerH-(d.adherence/100)*innerH;
+  return {x,y,d};
+ });
+ const path=pts.map((p,i)=>(i?'L':'M')+p.x.toFixed(1)+','+p.y.toFixed(1)).join(' ');
+ const line=pts.length?'<path class="trend-line" d="'+path+'"/>'+pts.map(p=>'<circle class="trend-dot" cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="6"><title>'+esc(p.d.month)+': '+pct(p.d.adherence)+'</title></circle><text class="line-label" x="'+p.x.toFixed(1)+'" y="'+(p.y-15).toFixed(1)+'" text-anchor="middle">'+fmt(p.d.adherence)+'%</text>').join(''):'';
+ return '<svg class="chart performance-chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Evolução mensal da aderência e das participações em raides"><defs><linearGradient id="raidGradient" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#ffad27"/><stop offset="100%" stop-color="#e56b08"/></linearGradient></defs>'+grid+bars+line+'</svg>';
+}
+function activityFeed(items){
+ return '<div class="activity-feed">'+items.map((x,i)=>'<div class="activity-feed-row" style="--feed-color:'+x.color+';--feed-delay:'+(i*90)+'ms"><span class="feed-icon">'+x.symbol+'</span><div class="feed-copy"><strong>'+x.name+'</strong><small>'+x.detail+'</small><div class="feed-track"><i style="--feed-width:'+Math.max(0,Math.min(100,x.rate||0))+'%"></i></div></div><b>'+ (x.active?pct(x.rate):'—') +'</b></div>').join('')+'</div>';
+}
+function raidMonthlyChart(data){
+ const max=Math.max(1,...data.map(x=>x.raids||0));
+ return '<div class="raid-month-chart">'+data.map((d,i)=>{
+  const h=d.raids?Math.max(4,d.raids/max*100):2;
+  return '<div class="raid-month-column" style="--column-height:'+h+'%;--column-delay:'+(i*80)+'ms"><b>'+d.raids+'</b><i></i><small>'+esc(d.month.slice(0,3))+'</small></div>';
+ }).join('')+'</div>';
+}
+function renderOverview(s){
+ const trend=monthlyTrend();
+ const groups=s.groups.map(g=>({name:g.name,count:g.count,share:s.players?g.count/s.players*100:0,color:g.color}));
+ const total=groups.reduce((n,g)=>n+g.share,0);
+ const stops=[];let acc=0;groups.forEach(g=>{const next=acc+(total?g.share/total*100:0);stops.push(g.color+' '+acc+'% '+next+'%');acc=next;});
+ const donutStyle='background:conic-gradient('+(total?stops.join(','):'#383842 0 100%')+')';
+ const best=s.top;
+ const recent=[
+  {symbol:'✓',name:'Guerras',detail:s.war.active?s.war.count+' participações em '+s.war.opportunities+' oportunidades':'Não previstas neste mês',rate:s.war.rate,color:'#399cff',active:s.war.active},
+  {symbol:'✣',name:'Raides',detail:s.raidActivity.count+' participações em '+s.raidActivity.opportunities+' oportunidades',rate:s.raidActivity.rate,color:'#ff9e21',active:s.raidActivity.active},
+  {symbol:'◈',name:'Jogos de clã',detail:s.games.active?s.games.count+' de '+s.games.opportunities+' jogadores':'Não previstos neste mês',rate:s.games.rate,color:'#9f67f4',active:s.games.active},
+  {symbol:'★',name:'Evento especial',detail:s.event.active?s.event.count+' participações registradas':'Não previsto neste mês',rate:s.event.rate,color:'#43ce85',active:s.event.active}
+ ];
+ $('view-overview').innerHTML=
+ '<div class="kpis">'+
+ kpi('Total de jogadores',fmt(s.players),'Jogadores com registro no mês','♟','#399cff')+
+ kpi('Total de raides',fmt(s.raids),s.slots+' oportunidades · '+pct(s.raidRate),'▦','#399cff')+
+ kpi('Aderência média',pct(s.avg),'Desempenho médio do mês','🏆','#43ce85')+
+ kpi('Top jogador',best?(best.Nick||'Sem Nick'):'—',best?pct(adherenceOf(best))+' de aderência · '+fmt(scoreOf(best))+' pts':'Sem registros','♛','#f1b83d')+
+ '</div>'+
+ '<div class="grid-main">'+
+ panel('Evolução do desempenho','Aderência média e participações em raides por mês','<div class="chart-wrap">'+comboChart(trend)+'</div><div class="legend"><span><i style="--c:#23a9ff"></i>Aderência</span><span><i style="--c:#ff9e21"></i>Raides realizadas</span></div>')+
+ panel('Ranking do clã','Destaques do mês · pontuação e aderência',podium(s),'<button class="link-btn" data-go="ranking">Ver ranking →</button>')+
+ '</div>'+
+ '<div class="overview-bottom">'+
+ panel('Atividades do mês','Resumo de participação nas atividades',activityFeed(recent))+
+ panel('Distribuição de aderência','Jogadores por faixa de desempenho','<div class="dist-layout"><div class="donut animated-donut" style="'+donutStyle+'"><div class="donut-center"><strong>'+s.players+'</strong><small>jogadores</small></div></div><div class="dist-legend">'+groups.map(g=>'<div class="dist-row" style="--c:'+g.color+'"><i></i><span>'+g.name+' ('+GROUPS.find(x=>x.name===g.name).range+')</span><b>'+g.count+' · '+pct(g.share)+'</b></div>').join('')+'</div></div>')+
+ panel('Raides e jogos de clã','Participações mensais · quatro etapas por jogador',raidMonthlyChart(trend))+
+ '</div>'+
+ '<div class="overview-footer"><span><i class="footer-dot"></i> Dados carregados da planilha</span><span>Jogadores no mês: <b>'+s.players+'</b></span><span>Raides: <b>'+s.raids+'/'+s.slots+'</b></span><span>Aderência média: <b>'+pct(s.avg)+'</b></span></div>';
+}
+function renderActivities(s){
+ const groups=[
+  {title:'Guerras',keys:SCORE_KEYS.slice(0,8),color:'#e64b61'},
+  {title:'Raides',keys:RAID_KEYS,color:'#399cff'},
+  {title:'Jogos de clã',keys:['Jogos de clã'],color:'#9f67f4'},
+  {title:'Evento especial',keys:['Evento especial'],color:'#e7cf50'}
+ ];
+ const cards=groups.map(g=>{
+ const stats=activityStats(s.rows,g.keys,s.month);
+ const items=g.keys.filter(k=>weightOf(s.month,k)>0).map(k=>({name:k,count:s.rows.filter(r=>participate(r,k)).length,total:s.players}));
+ return '<article class="group-card"><div class="group-head"><strong>'+g.title+'</strong><span>'+(stats.active?stats.count+'/'+stats.opportunities+' · '+pct(stats.rate):'Não prevista')+'</span></div>'+ (stats.active?barRows(items.map(x=>({...x,rate:x.total?x.count/x.total*100:0,value:x.count+'/'+x.total+' · '+pct(x.total?x.count/x.total*100:0),color:g.color}))).replace('class="bar-list"','class="bar-list"'):'<div class="empty">Atividade sem peso previsto neste mês.</div>')+'</article>';
+ }).join('');
+ $('view-activities').innerHTML='<div class="kpis">'+
+ kpi('Guerras',s.war.count+'/'+s.war.opportunities,s.war.active?pct(s.war.rate)+' de presença':'Não prevista','▥','#ff5267')+
+ kpi('Raides',s.raidActivity.count+'/'+s.raidActivity.opportunities,s.raidActivity.active?pct(s.raidActivity.rate)+' de presença':'Não prevista','✣','#399cff')+
+ kpi('Jogos de clã',s.games.active?s.games.count+'/'+s.games.opportunities:'—',s.games.active?pct(s.games.rate)+' de presença':'Não prevista','♜','#9f67f4')+
+ kpi('Evento especial',s.event.active?s.event.count+'/'+s.event.opportunities:'—',s.event.active?pct(s.event.rate)+' de presença':'Não prevista','◆','#e7cf50')+
+ '</div><div class="section-grid">'+cards+'</div><p class="note">Os percentuais consideram somente as atividades com peso maior que zero no mês selecionado.</p>';
+}
+function renderEvolution(s){
+ const trend=monthlyTrend();
+ const rows=trend.map(t=>'<tr><td><b>'+esc(t.month)+'</b></td><td>'+t.players+'</td><td>'+fmt(t.points)+'</td><td>'+pct(t.adherence)+'</td><td>'+t.raids+'/'+(t.players*4)+'</td><td>'+pct(t.raidRate)+'</td></tr>').join('');
+ $('view-evolution').innerHTML='<div class="section-grid">'+
+ panel('Aderência média','Evolução percentual por mês','<div class="chart-wrap">'+lineSvg(trend,'adherence','#ff5267',v=>fmt(v)+'%',0,100)+'</div>')+
+ panel('Pontuação acumulada','Soma dos pontos registrados por mês','<div class="chart-wrap">'+lineSvg(trend,'points','#399cff',v=>fmt(v),0)+'</div>')+
+ panel('Participações em raides','Total de participações nas quatro etapas','<div class="chart-wrap">'+lineSvg(trend,'raids','#9f67f4',v=>fmt(v),0)+'</div>')+
+ panel('Número de jogadores','Registros mensais da planilha','<div class="chart-wrap">'+lineSvg(trend,'players','#43ce85',v=>fmt(v),0)+'</div>')+
+ '</div><div style="margin-top:14px">'+panel('Histórico mensal','Resumo calculado com os dados de cada mês',table(['Mês','Jogadores','Pontos','Aderência média','Raides','Aderência de raides'],rows))+'</div>';
+}
+function renderRanking(s){
+ const rows=s.rank.map((r,i)=>'<tr><td><b>'+(i+1)+'º</b></td><td><b>'+esc(r.Nick||'Sem Nick')+'</b></td><td>'+esc(r.Nome||'—')+'</td><td>'+fmt(scoreOf(r))+'</td><td><span class="tag '+((adherenceOf(r)||0)>=70?'green':'')+'">'+pct(adherenceOf(r))+'</span></td><td>'+raidCount(r)+'/4</td><td>'+fmt(Number(r['Punição']||0))+'</td></tr>').join('');
+ $('view-ranking').innerHTML=panel('Classificação geral','Ordenação por pontos; desempate pela aderência',table(['Posição','Jogador','Nome','Pontos','Aderência','Raides','Penalidade'],rows)||'<div class="empty">Sem registros para este filtro.</div>')+'<p class="note">A ordem considera a pontuação calculada pelos pesos de cada mês e, em caso de empate, a aderência.</p>';
+}
+function renderAnalysis(s){
+ const top=s.rank.slice(0,10),max=Math.max(1,...top.map(scoreOf));
+ const topRows=top.map((r,i)=>'<div class="player-line"><span class="name">'+(i+1)+'. '+esc(r.Nick)+'</span><div class="track"><div class="fill" style="--w:'+Math.max(1,scoreOf(r)/max*100)+'%"></div></div><b>'+fmt(scoreOf(r))+'</b></div>').join('');
+ const penalty=s.rows.filter(r=>Number(r['Punição']||0)>0).sort((a,b)=>Number(b['Punição']||0)-Number(a['Punição']||0));
+ const hist=DATA.months.map(m=>{const rows=monthRows(m);return {m,players:rows.length,penalties:rows.filter(r=>Number(r['Punição']||0)>0).length};});
+ $('view-analysis').innerHTML='<div class="section-grid">'+
+ panel('Maiores pontuações','Top 10 do mês selecionado','<div class="player-bars">'+(topRows||'<div class="empty">Sem registros.</div>')+'</div>')+
+ panel('Indicadores do mês','Resumo do filtro atual','<div class="metric-grid">'+
+ '<div class="metric-mini"><small>Aderência média</small><strong>'+pct(s.avg)+'</strong></div>'+
+ '<div class="metric-mini"><small>100% de aderência</small><strong>'+s.perfect+'</strong></div>'+
+ '<div class="metric-mini"><small>Raides realizadas</small><strong>'+s.raids+'/'+s.slots+'</strong></div>'+
+ '<div class="metric-mini"><small>Jogadores com penalidade</small><strong>'+penalty.length+'</strong></div>'+
+ '</div>')+
+ panel('Jogadores com penalidade','Registros de penalidade na planilha',penalty.length?table(['Jogador','Penalidade'],penalty.map(r=>'<tr><td><b>'+esc(r.Nick)+'</b></td><td>'+fmt(r['Punição'])+'</td></tr>').join('')):'<div class="empty">Nenhuma penalidade registrada neste mês e filtro.</div>')+
+ panel('Evolução de participação','Quantidade de jogadores com penalidade por mês','<div class="chart-wrap">'+lineSvg(hist.map(x=>({month:x.m,penalties:x.penalties})),'penalties','#e7cf50',v=>fmt(v),0)+'</div>')+
+ '</div>';
+}
+function renderAdherence(s){
+ const total=Math.max(1,s.players);
+ const cards=s.groups.map(g=>{
+ const share=g.count/total*100;
+ const people=g.players.slice(0,15).map(r=>'<div class="player-line"><span class="name">'+esc(r.Nick||'Sem Nick')+'</span><div class="track"><div class="fill" style="--w:'+Math.min(100,adherenceOf(r))+'%;background:'+g.color+'"></div></div><b>'+pct(adherenceOf(r))+'</b></div>').join('');
+ return '<article class="group-card"><div class="group-head"><strong>'+g.name+' · '+g.range+'</strong><span>'+g.count+' jogador(es) · '+pct(share)+'</span></div><div class="player-bars">'+(people||'<div class="empty">Nenhum jogador nesta faixa.</div>')+'</div></article>';
+ }).join('');
+ $('view-adherence-analysis').innerHTML='<div class="kpis">'+
+ kpi('Aderência média',pct(s.avg),'Média dos registros válidos','◎','#43ce85')+
+ kpi('Excelente',s.groups[3].count,'Aderência de 70% a 100%','◆','#43ce85')+
+ kpi('Bom',s.groups[2].count,'Aderência de 50% a 70%','◈','#e7cf50')+
+ kpi('Regular ou ruim',s.groups[0].count+s.groups[1].count,'Aderência abaixo de 50%','◇','#f0a34b')+
+ '</div><div class="section-grid">'+cards+'</div><p class="note">Os limites são aplicados sem sobreposição: 30% entra em Regular, 50% em Bom e 70% em Excelente.</p>';
+}
+function renderRaids(s){
+ const stages=RAID_KEYS.map((key,i)=>{const count=s.rows.filter(r=>participate(r,key)).length;return {name:'Raide '+(i+1),count,total:s.players,rate:s.players?count/s.players*100:0,color:'#e50927'};});
+ const gamePlayers=s.rows.filter(r=>participate(r,'Jogos de clã')).length;
+ const gamesActive=s.games.active;
+ const rows=s.rank.map((r,i)=>'<tr><td>'+(i+1)+'º</td><td><b>'+esc(r.Nick||'Sem Nick')+'</b></td><td>'+raidCount(r)+'/4</td><td>'+pct(raidCount(r)/4*100)+'</td><td><span class="tag '+(participate(r,'Jogos de clã')?'green':'')+'">'+(gamesActive?(participate(r,'Jogos de clã')?'Participou':'Não participou'):'Não previsto')+'</span></td></tr>').join('');
+ $('view-raids').innerHTML='<div class="kpis">'+
+ kpi('Participações em raides',s.raids,s.slots+' oportunidades possíveis','✣','#399cff')+
+ kpi('Aderência de raides',pct(s.raidRate),'Divisão pelas quatro oportunidades','◎','#43ce85')+
+ kpi('Quatro raides',s.rows.filter(r=>raidCount(r)===4).length,'Jogadores com participação completa','♜','#f1b83d')+
+ kpi('Jogos de clã',gamesActive?gamePlayers+'/'+s.players:'—',gamesActive?pct(s.games.rate)+' dos jogadores':'Atividade não prevista','◆','#9f67f4')+
+ '</div><div class="section-grid">'+
+ panel('Participação por etapa','Cada raide conta como uma oportunidade para cada jogador',barRows(stages.map(x=>({...x,value:x.count+'/'+x.total+' · '+pct(x.rate)}))))+
+ panel('Jogos de clã','Participação registrada no mês',gamesActive?'<div class="metric-grid"><div class="metric-mini"><small>Participantes</small><strong>'+gamePlayers+'</strong></div><div class="metric-mini"><small>Total de jogadores</small><strong>'+s.players+'</strong></div></div><div style="margin-top:18px">'+barRows([{name:'Jogos de clã',count:gamePlayers,total:s.players,rate:s.games.rate,value:pct(s.games.rate),color:'#9f67f4'}])+'</div>':'<div class="empty">Jogos de clã não previstos neste mês.</div>')+
+ '</div><div style="margin-top:14px">'+panel('Detalhamento por jogador','Aderência de raides calculada sobre quatro oportunidades',table(['Posição','Jogador','Raides','Aderência','Jogos de clã'],rows))+'</div>';
+}
+function integrityIssues(){
+ const issues=[];
+ for(const m of DATA.months){
+  const rows=monthRows(m),nickCounts=new Map(),idCounts=new Map();
+  rows.forEach(r=>{const nick=String(r.Nick||'').trim();if(nick)nickCounts.set(nick,(nickCounts.get(nick)||0)+1);if(r.ID!==null&&r.ID!==undefined&&r.ID!=='')idCounts.set(String(r.ID),(idCounts.get(String(r.ID))||0)+1)});
+  nickCounts.forEach((n,nick)=>{if(n>1)issues.push({month:m,type:'Nick duplicado',nick,field:'Nick',value:n,detail:'O mesmo Nick aparece mais de uma vez no mês.'})});
+  idCounts.forEach((n,id)=>{if(n>1)issues.push({month:m,type:'ID duplicado',nick:'—',field:'ID',value:id,detail:'O mesmo ID aparece mais de uma vez no mês.'})});
+  const active=RAID_KEYS.filter(k=>weightOf(m,k)>0).length;
+  if(active!==4)issues.push({month:m,type:'Configuração das raides',nick:'—',field:'Pesos',value:active,detail:'O mês precisa prever quatro etapas ativas de raid.'});
+  rows.forEach(r=>{
+   SCORE_KEYS.forEach(k=>{const v=r[k];if(v!==null&&v!==undefined&&v!==''&&![0,1].includes(Number(v)))issues.push({month:m,type:'Valor fora do padrão',nick:r.Nick||'—',field:k,value:v,detail:'O campo aceita somente 0 ou 1.'})});
+   const expected=SCORE_KEYS.reduce((sum,k,i)=>sum+Number(r[k]||0)*Number((DATA.weights?.[m]?.values||[])[i]||0),0);
+   if(Math.abs(expected-scoreOf(r))>.01)issues.push({month:m,type:'Pontuação divergente',nick:r.Nick||'—',field:'Pontos',value:r.Pontos,detail:'A pontuação não corresponde aos pesos e presenças da linha.'});
+  });
+ }
+ return issues;
+}
 function renderIntegrity(){
-const month=$('month').value,player=$('player').value;
-const issues=INTEGRITY_ISSUES.filter(issue=>issue.Mes===month&&(player==='Todos'||!issue.Nick||issue.Nick===player));
-const invalid=issues.filter(x=>x.tipo==='Valor fora do padrão').length;
-const duplicates=issues.filter(x=>x.tipo.includes('duplicado')).length;
-const raidConfig=issues.filter(x=>x.tipo==='Configuração das raids').length;
-$('integrity-total').textContent=issues.length;
-$('integrity-invalid').textContent=invalid;
-$('integrity-duplicates').textContent=duplicates;
-$('integrity-raid-config').textContent=raidConfig?'Revisar':'4/4';
-$('integrity-issues').innerHTML=issues.map(issue=>'<tr><td>'+esc(issue.Mes)+'</td><td>'+esc(issue.tipo)+'</td><td>'+esc(issue.Nick||'—')+'</td><td>'+esc(issue.campo)+'</td><td>'+esc(issue.valor)+'</td><td>'+esc(issue.detalhe)+'</td></tr>').join('')||'<tr><td colspan="6" class="empty">Nenhuma inconsistência encontrada neste mês e filtro.</td></tr>';
+ const all=integrityIssues(),m=$('month').value,p=$('player').value;
+ const filtered=all.filter(x=>x.month===m&&(p==='Todos'||x.nick==='—'||x.nick===p));
+ const invalid=filtered.filter(x=>x.type==='Valor fora do padrão').length;
+ const duplicates=filtered.filter(x=>x.type.includes('duplicado')).length;
+ const raidProblems=filtered.filter(x=>x.type==='Configuração das raides').length;
+ const rows=filtered.map(x=>'<tr><td>'+esc(x.month)+'</td><td>'+esc(x.type)+'</td><td>'+esc(x.nick)+'</td><td>'+esc(x.field)+'</td><td>'+esc(x.value)+'</td><td>'+esc(x.detail)+'</td></tr>').join('');
+ $('view-integrity').innerHTML='<div class="kpis">'+
+ kpi('Inconsistências',filtered.length,'Ocorrências no filtro atual','⬡','#ff5267')+
+ kpi('Valores fora do padrão',invalid,'Campos diferentes de 0 ou 1','!', '#f0a34b')+
+ kpi('Duplicidades',duplicates,'Nick ou ID repetido','≡','#399cff')+
+ kpi('Configuração de raides',raidProblems?'Revisar':'4/4',raidProblems?'Etapas ativas fora do padrão':'Quatro etapas previstas','✓','#43ce85')+
+ '</div>'+panel('Detalhamento das inconsistências','Problemas encontrados na planilha original',rows?table(['Mês','Tipo','Jogador','Campo','Valor','Detalhe'],rows):'<div class="empty">Nenhuma inconsistência encontrada neste mês e filtro.</div>')+'<p class="note">Esta aba identifica inconsistências. Não altera nem corrige a planilha automaticamente.</p>';
 }
-
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}$('month').addEventListener('change',render);$('player').addEventListener('change',render);render();</script></body></html>
+const META={
+ overview:['Visão geral','Acompanhamento de participação, desempenho e consistência do clã.'],
+ activities:['Atividades','Participação por categoria e por etapa de atividade.'],
+ evolution:['Evolução','Histórico mensal dos indicadores calculados com a planilha.'],
+ ranking:['Ranking','Classificação de jogadores por pontuação e aderência.'],
+ analysis:['Análise de desempenho','Comparação de pontuação, participação e penalidades.'],
+ 'adherence-analysis':['Percentual de aderência','Distribuição dos jogadores nas quatro faixas de aderência.'],
+ raids:['Raides e jogos de clã','Participação nas quatro etapas de raid e nos jogos de clã.'],
+ integrity:['Consistência dos dados','Validação de duplicidades, campos e cálculos da planilha.']
+};
+function goTab(tab,update=true){
+ if(!META[tab])tab='overview';
+ activeTab=tab;
+ document.querySelectorAll('.nav [data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
+ document.querySelectorAll('[data-view]').forEach(v=>v.classList.toggle('active',v.dataset.view===tab));
+ $('page-title').textContent=META[tab][0];$('page-subtitle').textContent=META[tab][1];
+ if(update&&location.hash!=='#'+tab)history.pushState(null,'','#'+tab);
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function render(){
+ if(!DATA)return;
+ const s=currentStats();
+ renderOverview(s);renderActivities(s);renderEvolution(s);renderRanking(s);renderAnalysis(s);renderAdherence(s);renderRaids(s);renderIntegrity();
+}
+async function loadData(){
+ const response=await fetch('/index.html',{cache:'no-store'});
+ if(!response.ok)throw new Error('Não foi possível acessar a página original do dashboard.');
+ const html=await response.text();
+ const match=html.match(/atob\("([A-Za-z0-9+/=]+)"\)/);
+ if(!match)throw new Error('Não foi possível encontrar os dados incorporados no dashboard.');
+ if(!('DecompressionStream'in window))throw new Error('O navegador não oferece suporte à leitura dos dados compactados.');
+ const bytes=Uint8Array.from(atob(match[1]),c=>c.charCodeAt(0));
+ const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+ DATA=JSON.parse(new TextDecoder().decode(await new Response(stream).arrayBuffer()));
+ if(!DATA?.rows?.length||!DATA?.months?.length)throw new Error('A planilha não retornou registros válidos.');
+ const m=$('month');m.innerHTML='';
+ DATA.months.forEach(month=>{const o=document.createElement('option');o.value=month;o.textContent=month;m.append(o)});
+ m.value=DATA.months.includes('Dezembro')?'Dezembro':DATA.months[DATA.months.length-1];
+ playerFilterOptions();$('status-text').textContent=DATA.rows.length+' registros carregados';
+ render();goTab(location.hash.slice(1)||'overview',false);
+}
+document.querySelectorAll('.nav [data-tab]').forEach(b=>b.addEventListener('click',()=>goTab(b.dataset.tab)));
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)goTab(b.dataset.go)});
+$('month').addEventListener('change',render);
+$('player').addEventListener('change',render);
+window.addEventListener('popstate',()=>goTab(location.hash.slice(1)||'overview',false));
+window.addEventListener('hashchange',()=>goTab(location.hash.slice(1)||'overview',false));
+loadData().catch(error=>{$('error-area').innerHTML='<div class="error">Falha ao carregar o dashboard: '+esc(error.message)+'</div>';$('status-text').textContent='Falha ao carregar';});
+</script>
+<!-- DASHBOARD_DATA_SOURCE: atob("H4sIAAAAAAAC/+1d227bSBL9FcFPu0ASdPMiUfOWiScXJ57J2kGyi8Fg0bYYmWOKzFKSE2eQr5mHwe5v5MeW8kUsUt00JfWV3QScmJRMW6eL1XU7VX8czPJscTE/+OHXg2NSfP8rP3h08PSsSNLy/6NldpHf/J/e/P90ms8Xq29O40U8OytW3/6yXCxvv/s5v7q/eBh/vf32t0cH8+VsRorr8hf8cXAcl7+o+j3HN28qL/nBt0f3r97/8urFsHrx/i9ivJg2XhyB297/7dWr4+pV8IHWrwfgj6o+ZfXjUfUy+OjVj/vV62s86p+5ROdznEwvFuXpH/ewlN9dkXS5+rlf8RP0qO3rsVf+0/wKbr/Km8/Il4MfPPQEfbtfUy43R9XNcXRz89tl4f6X47ubpwJujoNbWG7Fgvvdb3FZixV33Ic3978XS0HLuhZr+v1D6hf1/qsX4P1HN/dfPxb1+4eP2r4e+4z7l1/r+5fXvpW/oMg/z2mK59Vh+Z7V55vFK9WQxl/mJJvExUqLJeeXzWsvlnFRkAEePB6cxtODH8pPUrv4jyWpX/Ro7/Ro7/Tv34kbFzfeGdDeGdTe+XaZJd//+v5nfnd+QpLJAN/9xM2JB098eBLcnRzl5RMxmMSD8/T7n3fXfrqKs0U+iOef4vOEpHdX35Ybx0qRrYSlfJBKqL7/LytfX/1yoFproHtr0E/yKcT7R3J2XcRneZFJwht1xhvphvdwE++Igbe/xvsFKTeAOAWIJ2k61064qWDjzmAjlWAHTOFOyfnlu4tSuOO+STd/wINNwEcMwMMOgD9/e8ofc6xUyPlrlDFFg4cM0Ics0J+RqzgpyMmRGTKuEu8RRamw8B6t8T58UYF9+KIgy39rJ9lYJtKIr/qO1kC/WV4ApPPsa5wS7YRaOzNwG6EeN+2SwYck/VjEkwr3nwoyzbNe75cIwo52hB1tws5CHaM17M/JWZIPfgfqG1wxHXG0O+IddArFQPFYgGMAeDFJMgj33bnpWgWJNQf9TbSHTPmu3MvnzwbP86LIz/LrOQC9flXG3mmwn7mNQsctnubdhReHT90myhXzAGKe1ACfz3tghSMm1ki6agkB1sUkzkhNwNdXeuVo8jdWtoK88jRfLqf54DQnRQyUef2iAX4QMsTDx5XLefSuwvvonV8efVPhiLvLiSkGORNq6HReEiDdry9IQs6IdlaKVAMRcfZ/KrfzDSmS+ZxUeL8hF3ZHUzpoEW8Da8zK81Se5lE+X8aDv5FZUqrry1up/jvAPc/nIpJsInZOU5JsGCiVczIfvMiz73+R9ArunnevPHHuPj9336v8z+N3p5PlNE7zCnF4yXme3Lwgr/I838aTAgB+c/rPVy4dwRXuyul8m8zK28bp4GUyTTII/N0LDnmuyIfsEMsJmWakcMlljsllb1grECr/+hPyNYGQf00+k6u4b0LOH/SQAjpTyEcgvTwpSpsRIL6+YLHF0gFwiqkYsOCu/M/TZZymMchQVBdcBo6XB+qNAd6Xy4xAuO/OLa5+6+Lve5QQIqv6DbH9/XdF/jvJXubFXJqIYzsMcr9yP1/HV8ltwf4d6u+T85VlaE+81ttRyrcCHKQ907yIyx8AkH8gCzLLF7HdepyOOapFtzYhZ4W3/Mrn/JCkaUJmAO/1BQOcfGxGRMuvnM4PMJ//4XruNsz9Nsx7upU0SgSWlZSQK9vowbLDxkFfAkeQ2Eni0UP+T+Oggy+fLdFd7jEfuUdi5Z4WX6kfDLm3kTuhj+DLIFJg/dhC/OWfEuqK/NrBWIG+sCqQQvBphk7joIMvjGKB93NVsegyOh5Kh1bvMsS1w6PDLpBwgfeTd9xvI9Mm9oVgg4cW+60fLF8LiaQGYJOwR7thP24Nu9ewxkp5AbrWqO+I++4KH/AzRJEE9LAyBSsdShX1yKsfjAXwNWAM4P12XGSieV+jagihD2AB+KPehBcAfUMol8DZnW12J2B0KK12x+ZiT8kLjjuFeACpg3vtO5Zl9RgZ2gEcD/G18NiGbXh3BTRmlyYcrxyAwSQfHMbZJDZjEYzURIAbIqxK3q1A6wpgkSXzegQ9tcXe065+XoN8C5Id8vd8C4rpdY19Ag6JuNJ6rHnjNqTUIQZkkh4Xfmv7AAxtLgNHHLKOFBfAbxwM6EeqasL3rPXRLt2+u+6JdKmetTEHACgorpZWmr0JqCiH+XKawuDn4Vx5E5uex30AJeXneAE8rZfzt0WeX7hYgzB/F5BTblpOgJh/cpkschd4FhZ4BiyVH4slDDAcLeeLhXZV/P2p5gR8lddxegWLe9bnynZaEQqHB6l2x+IeP2wPJrxOsukg/zh4lpI+1FR1dKuEwH4/fUnD8SnIpFDygzy4KBzhwKv+pS+BhVwhKR1B2BY9RF+T0SpIVjWPRtBbQhZCYvXOzvArG7tivlP1QDvFVVNWz49Q9S99BRxbSMhgp9EQj1FQ/UsHX+5AFhmwY3ntWimoew1rh466m87CvWi/oWoiOvDWjmrRSOWIJQsZ1WkRcWxCV/OxAsZeC8hDUidbSK9cRvI70EPJRwFDAdVZQzqRVnT1cDlp/hpbSMeZF1gq/vI1T2DEAAwzfC3c0rq+BnoonaNifnk+L00/NGs+gxFzXLshPzJnXgM2IrpGa+CI6tEdxlJEUjgqlo5uwI3ngRFtAEQhQ4YKGDHJrtMDAPhBChgS0mumkK7ZRWwbQ4J7R9nN+D4Das/QUQNYN1+LNl+wrvJZ0u5bx4fgn9ClVMc2VE3AQD/QqigfG1tMsntKERCCdCzK71eQAfB/XA0+hxr8jlpmpKAGHymNZupkT0YCa/CNmoq3oze7eyAfUH64F4IbpXKQ9CJBpHEheM9jOD6WVBhu6XAU1M2w9GvO7ccY7LnyCncMDiTvXDQC6D8/TZZA7t/jHpRmIrGBhN01fuXKHpNFvAQ25vrc4jBCB41PsTD9RuSYpWoqH/Zfy0ug6ldnk3j+Mc0/uUnjnC381FGCuLfUR9uVjKQ2U4JkTFFpiy+kPWMEibJ1OiA/eoB9mNrGANJU0JWNCzIpXox2aaHD2FkN5PtgmQXgIoVdV7oPVl58zFWj68vv6RnQ1g7/kVzekfaNvbOjYcij21+wHWswNYi8g5STd4Q6pFqQd5AS4AW1uQwaks9Q8+LJO9gCF4lSUD+sL8CYAX+gcOCMrW6SWO6OgxpCPZQ8Tsak3nI7Tk0ddTNplFN1kEEJD6E6PtJsmozIwm0ku7wANw0dxiIYx9TpTRhYQ6KOBsGEHVeBwlzwGo8AY0NwRB1pkRwpRB2sOVFHrV9rB1EHaxpVkELUwabX0Qu1/0UTdZybC8G2lKijWMtoQ9SxwKSRTsuxFejek3D0wNlRbqQhbRfBBgkt4Ng5xS2bX9M3U5ASeBnXkR8ygFfOr7FAxQB/M84zUkzAvgmuuAyHkAyHGkKNi6/foV85n7M6lSxbpmnP6PLcVczuAXW/cj8/xmnyCWypt+eD+MuiiGdxD7hkSB/Rf1refSGVSyai0EC7oZnbDbGDa6CETIZ71q1muzm9EP7KvHy1IGkO4U9JPjgm0+Q8t7sjFtqtXVDLyF64AIF0Pp/0IickvVVTR+xDJQQ/p3weZJw5it92SxC1ZJpqiFdG51k9PHwfLXZt4QTpmmiDEXVClmmtjOkZuSJpnBT5IIunRa6d5jF8aDVcjXFPZtthI/U+4KrxjiY7dV8DGhs/RhBr1SnCj2rHmIW7Z9YgwR7ts4CS5so6BCRO6mAHNpOOsZj6Jb9xsLAPZQSQsQ0eLCUtPqofEWsRhm5uo1pLHjDVNON+YwE2Do8elA8lT4LGwQI+0mdwIzKp1Tk33TM2l/2tnTNLsfXH3Z4DQFBTOsuxV7ULHXWQ54oDFVj9gKBmxATNPmXLfSWlarrOzdzR6KHxooa4drBCl4CbplNjBCQrmIkklA2GLOxDda0QsFLUtbJ3Kpf3LVkUK/jXq/BpfcEAc1PlDkAJ+0SNgwX/SHorCl1lH0l3uQCPTWwzCt19LsRjHXZPIHpj141ClrXvI/3nxmJDa8Vxx6QWIMG9mpNzAH6cxVOyp8nvYvytSh9w36xsBqI2xAMIcDpM7bWyWgoQ5OSN7XVPwCY/zs3xlVdIAohxjpaoAv9RF1+r/KS9szy14gdFLQHn50kymJDBp9ieMh/paXb/gSzv6UVpgZ7dBUMtrrXq8hhQBgyE9QMoo9N4Ec/OCpPmDiIjan0oW8IoZOJux7BB6dqHDTiTEXpGyt+XD2aCKKEWxdcaiAulgGL9itik2DcR9tgyHmo+2RELaKfOP49C2U6HLaArY3ui/hfLjv2WLXTE6gl4czo4TorSciF276I7Nk9jgx6JZRhi0/lX/C3FlpzgsytRlNq+7aTbQd57IieSXAaC2VDLpXJKr/kQO+JuKw8IsDfLuxaLHCT8VheuFxdJNnUeED8PCJA2becRSjFOAG9TNncQ6aNYRNUVRG07Ztghnv79v/Z0MuY4y6tN4IeggCaZQ8iLePA8/+K0OUdtPhJOinXWYQPyyKgJyAZ0+gjaIip4rGTuscUCDliWFow61gh34HaSbAEhP8rPL2NXaM1x44TESu1GSwsf8crDLKS1U2lLLvuOP6xE0APJDGIZBV1YXuptW3vFC/WhDSNZtGGkNsYCeJLaM4V7p19GmjGFsfosP8cZosO2CBfkSDb5wW9N4geblOL3+jGgXiXk28o55EWWt8iSGuiXl6RvkMuYRo9bEcdmsK9RL6uIAA1yI6qrnoeh3oLBvA1I39efeN3D3CggO9a51gUPrrWr8N8EvHJOnxUwNzf/lM1IGp87z4ifZwRYjT0ms+tEpxgBwC+XGYF43507M5GrmRiBeudrAgT8XZIP3uSXuTNU+O6YYwktGrDmVYpKbPKg8kGPyeICTm89eJ/nxUU8n5vRGsYk9lCAxbbDEOF+GtGCs02rB16fu2BoZLAEvoF9L3hGzUX1+mqV7sCx/KUI+y/LxVIyqR9rIe+CB+Bu1Vqhvgh2MPw16i5Vh9/vxQBipLCf7FbdxOvgB6KJ6NiGJlNbtTeqL0Co1QhiW/pr1tdg2JNhrGbq/9FDtGnXWEqk9RMJZq1jG/rb7aF8xuYz2FXaPls1lW04X0gUo33PLjBG5PxoBMjGwQQea8Rv10D2sQLZ9/pPeMfSu0913XNBuwEt6O8GPwNbDbJprEKgExVeWrEw9/w4RQ15HY0f0I1AAC1eD8KZxg/A0BKevOAliFrorA3ExQ2L1qPzIBaa1Rpvk1pRMx5aba9H7lY+rRCnY2TT5PHQBqsY0KjgKF/1Sz7JJ0UyXdaZ88Vk9RHMj+vILyRmT49orAPWYyy3GtMGCeLSNw4m+AInRLuMVrveVzQi2qKS+gbelRv7PsmS8wQWYb4pNT24aklDcRXqPuwX41uhlb9XLc9QLPkb2WBsbjWbu4H/SA8eOBZYDa5vLhG0PpBFCZfBSsaGoD+WRA9HWnSg0DeuCTojmMygNdT+B10SmKXkZ9f9qCTH2tqjoFuCUlIzttIHBq0TbGE5c08r7lFgAlooKOU8Y2PrObfJtID+CZLpt66YgdZXQQwT19X0tEceQJ8FK2fUK842gqYLVg2pR9LLx3/OrzSeSyyyIZpgCqP3JNywN/3QGwcYj4bBCIXRmLkKjsMohsOyQj3yqlVgLoB8FmPPnN3xpvSHdexHTPADzcfp9l/8ZdAYkQ1MIhqXt74MEXMRLOcx8gg60GpOaltw5LFNISuYjPruApHe83fNyD7uo3/G7BDEISkun2bTOO3bE8C99Z2/+QR4jV24xRkTNw9Zw8oHJIVRV1M+qAV7uQOSLap3awLtOfqoqMmxXt3aYa+BG5gsINbZNDXZ8EuZnyyt5lPUYPZdY591nY/Zy2DoMGXdCm9p2cb6k8COPCiYrIwNCjx3s3o2TM4xwH71KLDhFz9r2c6a2xatI3nWstoRnQJoRRvS7jfsnhYjf9yluM0NuxKo8AHB8WmxuFiCOOd09QnjpMgn5adKczM6R2KlBYZ7pByxHH6vU/8N3Cv392WcFcl/lsD6f7Ugk7xI3ICJhwDfFHzUOdIDGI5CKdYaJrwQ/0ble4Q74RhnSRxrtRM/kAyOded8lxdKnqKNe1Zhvtf2O9ScZo2V9xjo1Kw/bKlzbkI+MpVp3asyB8ByFEm1Rlq0T9VZ/Y8d11qm4Q9ojbK41bj/3OrOKS/AazR53rZCW5/K6BrV9T4bfk87drWa+BsPs2evGCggNxpCr+5VjQ8kN5LrGax+OImvv+ZFD/wu0RO6tjD6AbvxJDlbBZcB3usLLtwvKtwPiI2unYCy2lrAbuztjHSN0Y9cOwGJBYZgnrR+I9OxCUTqfRQ+mCktrp2Aiy00QMfatA/QoBf/7u0Dws1BjHUHl70ClX/7e07yQbo8hwmtz3n68WsyM6NvmGY9PBssRratD0ZPW9VEQLp9cxh/1aOHgK4ZRX4DEuDQ7wbsmjcNwCYgPqKofI8Nuc5tAvqIt+6dAfqIubKRxshmZa43+b+Pci6QbItNstQ5tnlnj69sYq8TBxQZq2KGrW0em5g7zid/zid7ok0T/cqUeS6Z8ild8WDRimdDz0ctO6sBLM/dccfyIvCPN4vu2ZjLZ3Wifkn5dtajBBonllVXYw7okomcGmX0sKByMnZ7/GZgIKgltBcJyQYUyZc6JlTaoETuqp1Cp8ItnpMZFE5Om6pGFrwsyia2wYr0WrKrTdyF8tQ0DBZw1/XRNpNQmuiHbhioxLCYeGIatsBZaitXagJuAi2tf+Ew0fQnt4k2Uqea0J/U0A54oE3p8xSEUbfwozT6DbYg0bRdmEAXvg3nTKpEJymg0J3a4jL4QcrH4NUvp2475bmdduDZDD48PTFTyWss64oammGrfSRHalKjY+SzmKwuMNWaSGNBjgOpGsxpdVpPIy6NrYJvD48DqahR+u3b/wGRZtz2UvkBAA==") -->
+</body>
+</html>

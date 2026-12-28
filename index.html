@@ -1878,7 +1878,7 @@ function renderLeague(s){
  $('view-league').innerHTML=
   '<div class="kpis">'+
    kpi('Elegíveis',eligible.length,pct(pctOf(eligible.length))+' dos registros com jogador','✓','#27cc88')+
-   kpi('Fora da elegibilidade',outside.length,'Abaixo de '+cutoff+'%','×','#e85b70')+
+   kpi('Fora da elegibilidade',outside.length,'Abaixo de '+cutoff+'% · '+zeroCount+' com 0%','×','#e85b70')+
    kpi('Sem cálculo',noCalc.length,'Não classificados automaticamente','—','#f0b34a')+
    kpi('Meta de elegibilidade',cutoff+'%','60% cravado também é elegível','♛','#edb943')+
   '</div>'+

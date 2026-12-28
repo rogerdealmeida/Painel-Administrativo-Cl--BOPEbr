@@ -55,12 +55,11 @@ footer{max-width:1500px;margin:auto;padding:0 22px 20px;color:#7e8999;font-size:
       <button data-view="adherence">Aderência</button>
       <button data-view="raids">Raides</button>
     </nav>
-    <div class="tools"><button id="rotate">Giro automático: desligado</button></div>
   </div>
   <section class="stage" aria-label="Painel 3D interativo">
     <div id="loading" class="loading">Carregando os dados do dashboard...</div>
     <canvas id="scene" aria-label="Painel BOPEbr em três dimensões"></canvas>
-    <div class="hint">Arraste para girar · Scroll para aproximar · Botão direito para deslocar</div>
+    <div class="hint">Perspectiva 3D fixa · Use o scroll para aproximar ou afastar</div>
     <div class="state"><span class="dot"></span><span id="connection">Inicializando cena 3D</span></div>
   </section>
 </main>
@@ -306,7 +305,7 @@ async function loadData(){
 function init3D(){
   scene=new THREE.Scene();scene.background=new THREE.Color('#080a10');
   camera=new THREE.PerspectiveCamera(37,canvas.clientWidth/canvas.clientHeight,.1,100);
-  camera.position.set(0,3.4,23);
+  camera.position.set(2.2,1.5,21.5);
   renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false});
   renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
   renderer.setSize(canvas.clientWidth,canvas.clientHeight,false);
@@ -330,7 +329,7 @@ function init3D(){
   const trim=new THREE.Mesh(new THREE.BoxGeometry(16.5,.09,.55),new THREE.MeshStandardMaterial({color:0x6b1729,emissive:0x3a0711,emissiveIntensity:1.2,metalness:.7,roughness:.28}));
   trim.position.set(0,-5.22,.02);scene.add(trim);
   const controlsTarget=new THREE.Vector3(0,0,0);
-  controls=new OrbitControls(camera,renderer.domElement);controls.target.copy(controlsTarget);controls.enableDamping=true;controls.dampingFactor=.06;controls.minDistance=13;controls.maxDistance=34;controls.maxPolarAngle=Math.PI*.48;controls.minPolarAngle=.55;controls.rotateSpeed=.55;controls.zoomSpeed=.75;controls.panSpeed=.62;
+  controls=new OrbitControls(camera,renderer.domElement);controls.target.copy(controlsTarget);controls.enableDamping=true;controls.dampingFactor=.06;controls.enableRotate=false;controls.enablePan=false;controls.enableZoom=true;controls.minDistance=15;controls.maxDistance=29;controls.zoomSpeed=.7;
   const animate=()=>{requestAnimationFrame(animate);controls.update();renderer.render(scene,camera);};
   animate();
 }
@@ -347,13 +346,7 @@ $('month').addEventListener('change',()=>{
   month=$('month').value;stats=getStats(month);renderSurface();
 });
 $('reset').addEventListener('click',()=>{
-  camera.position.set(0,3.4,23);controls.target.set(0,0,0);controls.update();
-});
-let rotating=false;
-$('rotate').addEventListener('click',()=>{
-  rotating=!rotating;controls.autoRotate=rotating;controls.autoRotateSpeed=.65;
-  $('rotate').textContent='Giro automático: '+(rotating?'ligado':'desligado');
-  $('rotate').classList.toggle('active',rotating);
+  camera.position.set(2.2,1.5,21.5);controls.target.set(0,0,0);controls.update();
 });
 try{init3D();window.addEventListener('resize',resize);await loadData();}
 catch(error){$('loading').textContent='Falha ao iniciar o protótipo: '+error.message;$('connection').textContent='Falha ao carregar';$('connection').style.color='#ff7183';}

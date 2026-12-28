@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08090d">
+<title>BOPEbr | Protótipo 3D interativo</title>
+<style>
+:root{color-scheme:dark;--bg:#07080c;--panel:#11141b;--line:#303744;--red:#e50927;--red2:#ff5267;--text:#f4f6fa;--muted:#9ca6b5;--blue:#42a5ff;--green:#35d58a}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% -20%,#40111b 0,#111019 38%,#07080c 75%);font:14px Inter,ui-sans-serif,system-ui,Segoe UI,Arial;color:var(--text);min-height:100vh}
+header{max-width:1500px;margin:auto;padding:18px 22px 12px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.mark{width:42px;height:42px;border:1px solid #b6293b;border-radius:12px;background:linear-gradient(145deg,#310b13,#0c0d12);display:grid;place-items:center;box-shadow:0 0 22px #e5092733;color:#fff;font-weight:950;font-size:13px;letter-spacing:-1px}
+h1{font-size:18px;line-height:1.1;margin:0 0 4px;letter-spacing:.4px}
+header p{margin:0;color:var(--muted);font-size:12px}
+.header-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap;justify-content:flex-end}
+a.back,button,select{font:inherit;color:var(--text);border:1px solid #343b49;background:#11151d;border-radius:10px;padding:10px 13px;text-decoration:none}
+a.back:hover,button:hover{border-color:#e50927;background:#201018}
+select{min-width:145px;cursor:pointer}
+button{cursor:pointer}
+button.active{background:#50101d;border-color:#ff5267;box-shadow:0 0 16px #e5092730}
+main{max-width:1500px;margin:auto;padding:0 18px 22px}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:7px 4px 12px}
+.tabs{display:flex;gap:7px;flex-wrap:wrap}
+.tabs button{font-size:12px;font-weight:750;padding:9px 14px}
+.tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.stage{height:min(76vh,850px);min-height:560px;position:relative;overflow:hidden;border:1px solid #35313d;border-radius:18px;background:radial-gradient(ellipse at 50% 55%,#20202b 0,#0b0d13 63%,#06070b 100%);box-shadow:0 24px 70px #000a,inset 0 0 45px #c31a3010}
+#scene{display:block;width:100%;height:100%;touch-action:none;outline:none}
+.hint{position:absolute;left:17px;bottom:15px;color:#c0c8d5;background:#090b10c9;border:1px solid #45404c;border-radius:9px;padding:8px 11px;font-size:11px;pointer-events:none;backdrop-filter:blur(8px)}
+.state{position:absolute;right:16px;bottom:15px;display:flex;align-items:center;gap:7px;background:#090b10c9;border:1px solid #3e4652;border-radius:9px;padding:8px 11px;color:#cbd5e1;font-size:11px;pointer-events:none}
+.dot{width:7px;height:7px;border-radius:50%;background:#35d58a;box-shadow:0 0 10px #35d58a}
+.loading{position:absolute;inset:0;display:grid;place-items:center;color:#d9e1ec;background:#080a10e8;font-size:14px;z-index:2}
+footer{max-width:1500px;margin:auto;padding:0 22px 20px;color:#7e8999;font-size:11px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media(max-width:700px){header{align-items:flex-start;padding:14px}.header-actions{width:100%;justify-content:flex-start}.brand{width:100%}header{flex-wrap:wrap}.stage{height:68vh;min-height:470px;border-radius:12px}main{padding:0 9px 15px}.toolbar{margin:6px 2px 9px}.tabs{width:100%}.tabs button{flex:1 1 40%;padding:8px}.tools{width:100%}.hint{left:8px;bottom:8px;font-size:10px}.state{right:8px;bottom:8px;font-size:10px}footer{padding:0 12px 18px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="mark">BOPE</div>
+    <div><h1>CLÃ BOPEbr · CENTRAL DE COMANDO 3D</h1><p>Protótipo interativo do painel administrativo</p></div>
+  </div>
+  <div class="header-actions">
+    <a class="back" href="/">← Dashboard original</a>
+    <select id="month" aria-label="Selecionar mês"><option>Carregando meses...</option></select>
+    <button id="reset">Recentrar visualização</button>
+  </div>
+</header>
+<main>
+  <div class="toolbar">
+    <nav class="tabs" aria-label="Visões do protótipo">
+      <button class="active" data-view="overview">Visão geral</button>
+      <button data-view="ranking">Ranking</button>
+      <button data-view="adherence">Aderência</button>
+      <button data-view="raids">Raides</button>
+    </nav>
+    <div class="tools"><button id="rotate">Giro automático: desligado</button></div>
+  </div>
+  <section class="stage" aria-label="Painel 3D interativo">
+    <div id="loading" class="loading">Carregando os dados do dashboard...</div>
+    <canvas id="scene" aria-label="Painel BOPEbr em três dimensões"></canvas>
+    <div class="hint">Arraste para girar · Scroll para aproximar · Botão direito para deslocar</div>
+    <div class="state"><span class="dot"></span><span id="connection">Inicializando cena 3D</span></div>
+  </section>
+</main>
+<footer><span>Visualização 3D demonstrativa · Os indicadores vêm da planilha integrada ao dashboard.</span><span>Use o botão “Dashboard original” para voltar ao painel habitual.</span></footer>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js';
+import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.161.0/examples/jsm/controls/OrbitControls.js';
+
+const canvas=document.getElementById('scene');
+const surface=document.createElement('canvas');
+surface.width=1600;surface.height=1000;
+const ctx=surface.getContext('2d');
+const $=id=>document.getElementById(id);
+const fmt=n=>Number(n||0).toLocaleString('pt-BR',{maximumFractionDigits:1});
+const percent=n=>n===null||n===undefined?'—':Number(n).toLocaleString('pt-BR',{maximumFractionDigits:1})+'%';
+const scoreKeys=['Guerra 1 - Seg','Guerra 1 - Qua','Guerra 2 - Seg','Guerra 2 - Qua','Guerra 3 - Seg','Guerra 3 - Qua','Guerra 4 - Seg','Guerra 4 - Qua','Punição','Raid 1','Raid 2','Raid 3','Raid 4','Jogos de clã','Evento especial'];
+const raidKeys=['Raid 1','Raid 2','Raid 3','Raid 4'];
+const groups=[
+  {name:'Ruim',min:0,max:30,color:'#ff5267',range:'0 a 30%'},
+  {name:'Regular',min:30,max:50,color:'#f0a34b',range:'30 a 50%'},
+  {name:'Bom',min:50,max:70,color:'#e7cf50',range:'50 a 70%'},
+  {name:'Excelente',min:70,max:100,color:'#37cf83',range:'70 a 100%'}
+];
+let DATA=null,month='Dezembro',view='overview',stats=null,renderer,scene,camera,controls,board;
+
+function rounded(x,y,w,h,r,fill,stroke){
+  ctx.beginPath();ctx.roundRect(x,y,w,h,r);
+  ctx.fillStyle=fill;ctx.fill();
+  if(stroke){ctx.lineWidth=1.5;ctx.strokeStyle=stroke;ctx.stroke();}
+}
+function label(t,x,y,size=18,color='#eff3f8',weight=600,align='left'){
+  ctx.fillStyle=color;ctx.font=weight+' '+size+'px Inter,system-ui,Arial';ctx.textAlign=align;ctx.textBaseline='middle';ctx.fillText(String(t),x,y);
+}
+function panel(x,y,w,h,title,sub){
+  rounded(x,y,w,h,17,'#11151d','#333d4d');
+  label(title,x+22,y+30,20,'#f5f6fa',750);
+  if(sub)label(sub,x+22,y+55,12,'#929eaf',500);
+  ctx.strokeStyle='#343b47';ctx.beginPath();ctx.moveTo(x+20,y+72);ctx.lineTo(x+w-20,y+72);ctx.stroke();
+}
+function metric(x,y,w,h,title,value,sub,accent){
+  rounded(x,y,w,h,16,'#171b25','#414959');
+  rounded(x+17,y+17,5,h-34,3,accent||'#e50927');
+  label(title.toUpperCase(),x+36,y+31,13,'#9ca9ba',700);
+  label(value,x+36,y+77,36,'#fff',850);
+  label(sub,x+36,y+h-24,12,'#a9b2c0',500);
+}
+function progress(x,y,w,h,value,color){
+  rounded(x,y,w,h,h/2,'#2a303b');
+  rounded(x,y,Math.max(2,w*Math.max(0,Math.min(100,value||0))/100),h,h/2,color);
+}
+function drawSidebar(active){
+  rounded(20,20,218,960,18,'#0c1017','#3d202b');
+  rounded(35,40,188,120,15,'#1b1119','#622536');
+  label('BOPEbr',129,88,36,'#fff',900,'center');
+  label('CLÃ · UNIÃO · EVOLUÇÃO',129,126,10,'#e5aab3',700,'center');
+  const items=[['overview','Visão geral'],['ranking','Ranking'],['adherence','Aderência'],['raids','Raides e jogos']];
+  items.forEach((item,i)=>{
+    const y=205+i*78;
+    if(active===item[0])rounded(34,y-23,190,56,10,'#48111d','#e83a50');
+    label(['◉','◆','◌','✦'][i],56,y+4,19,active===item[0]?'#ff6578':'#8794a6',800,'center');
+    label(item[1],80,y+4,15,active===item[0]?'#fff':'#b5bfcd',active===item[0]?750:550);
+  });
+  rounded(36,865,186,78,12,'#171b24','#384150');
+  label('CLÃ BOPEbr',129,893,12,'#fff',800,'center');
+  label('SEMPRE MAIS FORTE',129,918,10,'#ff6276',800,'center');
+}
+function baseFrame(title,subtitle){
+  const g=ctx.createLinearGradient(0,0,1600,1000);g.addColorStop(0,'#11151e');g.addColorStop(.52,'#090c12');g.addColorStop(1,'#190b12');
+  ctx.fillStyle=g;ctx.fillRect(0,0,1600,1000);
+  ctx.strokeStyle='#242b36';ctx.lineWidth=1;
+  for(let x=260;x<1600;x+=44){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,1000);ctx.stroke();}
+  for(let y=0;y<1000;y+=44){ctx.beginPath();ctx.moveTo(240,y);ctx.lineTo(1600,y);ctx.stroke();}
+  drawSidebar(view);
+  label(title,275,52,27,'#fff',850);
+  label(subtitle,276,82,12,'#a6b0bf',500);
+  rounded(1320,32,245,39,19,'#102219','#2a8a58');
+  ctx.fillStyle='#35d58a';ctx.beginPath();ctx.arc(1340,51,5,0,Math.PI*2);ctx.fill();
+  label('DADOS DA PLANILHA',1355,52,10,'#b3f1cd',750);
+}
+function drawOverview(s){
+  baseFrame('VISÃO GERAL','Indicadores do mês selecionado · '+s.month);
+  metric(270,118,300,128,'Jogadores',fmt(s.members),'Registros no mês','#e50927');
+  metric(590,118,300,128,'Pontuação total',fmt(s.points),'Pontos somados no mês','#e50927');
+  metric(910,118,300,128,'Aderência média',percent(s.avg),'Média sobre o máximo mensal','#37cf83');
+  metric(1230,118,330,128,'Raides realizadas',s.raidCount+'/'+s.raidSlots,percent(s.raidRate)+' das 4 oportunidades por jogador','#42a5ff');
+
+  panel(270,270,765,395,'EVOLUÇÃO DA ADERÊNCIA','Média mensal calculada com os registros disponíveis');
+  const chart=s.trend,px=322,py=365,pw=655,ph=220,max=100;
+  [0,25,50,75,100].forEach(v=>{const yy=py+ph-v/100*ph;ctx.strokeStyle='#2b3441';ctx.beginPath();ctx.moveTo(px,yy);ctx.lineTo(px+pw,yy);ctx.stroke();label(v+'%',px-15,yy,10,'#8995a6',500,'right');});
+  if(chart.length){
+    const pts=chart.map((d,i)=>({x:px+(chart.length===1?pw/2:i*pw/(chart.length-1)),y:py+ph-d.value/100*ph,d}));
+    ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.strokeStyle='#ff5267';ctx.lineWidth=4;ctx.stroke();
+    pts.forEach(p=>{ctx.fillStyle='#ff6478';ctx.beginPath();ctx.arc(p.x,p.y,7,0,Math.PI*2);ctx.fill();label(percent(p.d.value),p.x,p.y-22,12,'#fff',700,'center');label(p.d.month.slice(0,3),p.x,py+ph+27,12,'#aab4c2',600,'center');});
+  }else label('Sem dados para o período',px+pw/2,py+ph/2,16,'#9ca6b5',600,'center');
+
+  panel(1055,270,505,395,'DESTAQUES DO RANKING','Classificação por pontuação e aderência');
+  s.ranking.slice(0,5).forEach((r,i)=>{
+    const yy=375+i*52;
+    label(String(i+1).padStart(2,'0'),1085,yy,15,i===0?'#ffcb55':'#aab5c4',850);
+    label(r.nick,1130,yy,15,'#fff',700);
+    label(fmt(r.points)+' pts',1530,yy,13,'#cbd3de',700,'right');
+    label(percent(r.adherence)+' · '+r.raids+'/4 raides',1130,yy+20,11,'#9ca7b5',500);
+  });
+  panel(270,690,765,270,'PARTICIPAÇÃO NAS ATIVIDADES','Participações registradas ÷ oportunidades previstas');
+  s.activities.forEach((a,i)=>{
+    const yy=780+i*42;
+    label(a.name,295,yy,14,'#d9e0e9',700);
+    progress(470,yy-6,360,12,a.rate||0,a.color);
+    label(a.active?percent(a.rate):'Não prevista',1005,yy,12,'#c1cad6',700,'right');
+  });
+  panel(1055,690,505,270,'DISTRIBUIÇÃO DE ADERÊNCIA','Quantidade de jogadores por faixa');
+  s.distribution.forEach((g,i)=>{
+    const yy=785+i*39;
+    label(g.name,1080,yy,13,'#d8e0e9',650);
+    progress(1205,yy-6,220,12,g.share,g.color);
+    label(g.count+' · '+percent(g.share),1530,yy,12,'#c1cad6',700,'right');
+  });
+}
+function drawRanking(s){
+  baseFrame('RANKING DO CLÃ','Jogadores ordenados pela pontuação do mês selecionado');
+  panel(270,118,1290,820,'CLASSIFICAÇÃO GERAL','Desempate por aderência · Pontuação recalculada com os pesos da planilha');
+  label('POSIÇÃO',300,220,12,'#8794a5',800);
+  label('JOGADOR',390,220,12,'#8794a5',800);
+  label('PONTOS',1055,220,12,'#8794a5',800,'right');
+  label('ADERÊNCIA',1260,220,12,'#8794a5',800,'right');
+  label('RAIDES',1505,220,12,'#8794a5',800,'right');
+  s.ranking.slice(0,13).forEach((r,i)=>{
+    const yy=270+i*49;
+    if(i===0)rounded(292,yy-19,1218,42,8,'#2b2118','#765528');
+    else if(i%2===0)rounded(292,yy-19,1218,42,8,'#171c25','#252e3b');
+    label((i+1)+'º',320,yy,15,i===0?'#ffd36b':'#c1cad6',850,'center');
+    label(r.nick,390,yy,15,'#fff',700);
+    label(fmt(r.points),1055,yy,14,'#e0e6ef',700,'right');
+    label(percent(r.adherence),1260,yy,14,r.adherence>=70?'#54d995':'#d9e1eb',700,'right');
+    label(r.raids+'/4',1505,yy,14,'#d8e0e9',700,'right');
+  });
+}
+function drawAdherence(s){
+  baseFrame('PERCENTUAL DE ADERÊNCIA','Classificação individual nas quatro faixas do dashboard');
+  const xs=[270,600,930,1260];
+  s.distribution.forEach((g,i)=>{
+    const x=xs[i];
+    panel(x,150,300,760,g.name.toUpperCase(),g.range);
+    rounded(x+22,245,256,115,'#171c25','#343e4b');
+    label(g.count,x+42,290,42,g.color,850);
+    label('jogadores',x+44,330,13,'#aab4c2',550);
+    progress(x+22,382,256,13,g.share,g.color);
+    label(percent(g.share)+' do total',x+22,416,12,'#c0cad6',650);
+    const items=g.players.slice(0,10);
+    if(!items.length)label('Nenhum jogador nesta faixa',x+150,510,12,'#8491a2',550,'center');
+    items.forEach((p,j)=>{
+      const yy=475+j*38;
+      label(p.nick,x+23,yy,12,'#e6ebf2',650);
+      label(percent(p.adherence),x+276,yy,12,g.color,750,'right');
+    });
+  });
+}
+function drawRaids(s){
+  baseFrame('RAIDES E JOGOS DE CLÃ','Presença por etapa · Cada jogador possui quatro oportunidades de raid');
+  const xs=[270,600,930,1260];
+  s.stages.forEach((stage,i)=>{
+    const x=xs[i];
+    panel(x,160,300,640,'RAIDE '+(i+1),'Participação na etapa');
+    label(stage.count+'/'+s.members,x+28,290,35,'#fff',850);
+    label(percent(stage.rate),x+28,325,14,'#ff7183',750);
+    rounded(x+24,375,252,18,9,'#2a303b');
+    rounded(x+24,375,Math.max(2,252*stage.rate/100),18,9,'#e50927');
+    label('Jogadores participantes',x+24,430,12,'#aab4c2',550);
+    label(stage.count+' de '+s.members,x+24,462,17,'#f3f5f8',750);
+    label('Oportunidades disponíveis: '+s.members,x+24,510,11,'#8995a5',500);
+  });
+  panel(270,830,1290,110,'RESUMO DAS QUATRO ETAPAS','Aderência de raides calculada sobre 4 oportunidades por jogador');
+  label(s.raidCount+' participações em '+s.raidSlots+' oportunidades',300,895,21,'#fff',800);
+  label(percent(s.raidRate)+' de aderência',1530,895,21,'#ff657a',800,'right');
+}
+function renderSurface(){
+  if(!stats)return;
+  ctx.clearRect(0,0,surface.width,surface.height);
+  if(view==='overview')drawOverview(stats);
+  else if(view==='ranking')drawRanking(stats);
+  else if(view==='adherence')drawAdherence(stats);
+  else drawRaids(stats);
+  if(board?.material?.map){board.material.map.needsUpdate=true;}
+}
+function getStats(selectedMonth){
+  const weights=DATA.weights||{};
+  const monthRows=DATA.rows.filter(r=>r.Mes===selectedMonth);
+  const max=Number(weights[selectedMonth]?.max||0);
+  monthRows.forEach(row=>{
+    const values=weights[selectedMonth]?.values||[];
+    row.Pontos=scoreKeys.reduce((sum,key,index)=>sum+Number(row[key]||0)*Number(values[index]||0),0);
+    row._adh=max>0?Math.max(0,Math.min(1,row.Pontos/max)):null;
+    row._raids=raidKeys.filter(key=>Number(row[key])===1).length;
+  });
+  const valid=monthRows.map(r=>r._adh).filter(v=>v!==null);
+  const avg=valid.length?valid.reduce((a,v)=>a+v,0)/valid.length*100:null;
+  const raidCount=monthRows.reduce((n,r)=>n+r._raids,0);
+  const raidSlots=monthRows.length*4;
+  const ranking=[...monthRows].sort((a,b)=>b.Pontos-a.Pontos||(b._adh||0)-(a._adh||0));
+  const distribution=groups.map(g=>{
+    const players=monthRows.filter(r=>r._adh!==null&&r._adh*100>=g.min&&(g.max===100?r._adh*100<=100:r._adh*100<g.max)).map(r=>({nick:r.Nick||'Sem Nick',adherence:r._adh*100})).sort((a,b)=>b.adherence-a.adherence);
+    return {...g,players,count:players.length,share:monthRows.length?players.length/monthRows.length*100:0};
+  });
+  const trend=DATA.months.map(m=>{
+    const rows=DATA.rows.filter(r=>r.Mes===m),mMax=Number(weights[m]?.max||0);
+    const vals=rows.map(r=>mMax>0?Math.max(0,Math.min(1,scoreKeys.reduce((sum,key,index)=>sum+Number(r[key]||0)*Number((weights[m]?.values||[])[index]||0),0)/mMax)):null).filter(v=>v!==null);
+    return {month:m,value:vals.length?vals.reduce((a,v)=>a+v,0)/vals.length*100:null};
+  }).filter(x=>x.value!==null);
+  const activities=[
+    {name:'Guerras',keys:scoreKeys.slice(0,8),color:'#e64a61'},
+    {name:'Raides',keys:raidKeys,color:'#42a5ff'},
+    {name:'Jogos do clã',keys:['Jogos de clã'],color:'#bd8bff'},
+    {name:'Evento especial',keys:['Evento especial'],color:'#e7cf50'}
+  ].map(g=>{
+    const active=g.keys.filter(k=>Number((weights[selectedMonth]?.values||[])[scoreKeys.indexOf(k)]||0)>0);
+    const opportunities=monthRows.length*active.length;
+    const count=monthRows.reduce((n,r)=>n+active.filter(k=>Number(r[k])===1).length,0);
+    return {name:g.name,active:active.length>0,count,opportunities,rate:opportunities?count/opportunities*100:0,color:g.color};
+  });
+  return {month:selectedMonth,members:monthRows.length,points:monthRows.reduce((a,r)=>a+r.Pontos,0),avg,raidCount,raidSlots,raidRate:raidSlots?raidCount/raidSlots*100:0,ranking:ranking.map(r=>({nick:r.Nick||'Sem Nick',points:r.Pontos,adherence:r._adh===null?null:r._adh*100,raids:r._raids})),distribution,trend,activities,stages:raidKeys.map(k=>{const count=monthRows.filter(r=>Number(r[k])===1).length;return {count,rate:monthRows.length?count/monthRows.length*100:0};})};
+}
+async function loadData(){
+  const response=await fetch('/',{cache:'no-store'});
+  if(!response.ok)throw new Error('Não foi possível acessar o dashboard original.');
+  const html=await response.text();
+  const match=html.match(/atob\("([A-Za-z0-9+/=]+)"\)/);
+  if(!match)throw new Error('Não foi possível localizar os dados incorporados no dashboard.');
+  if(!('DecompressionStream' in window))throw new Error('Este navegador não oferece suporte à leitura dos dados compactados.');
+  const bytes=Uint8Array.from(atob(match[1]),c=>c.charCodeAt(0));
+  const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+  DATA=JSON.parse(new TextDecoder().decode(await new Response(stream).arrayBuffer()));
+  if(!DATA?.rows?.length||!DATA?.months?.length)throw new Error('A fonte de dados retornou registros vazios.');
+  const monthSelect=$('month');monthSelect.innerHTML='';
+  DATA.months.forEach(m=>{const option=document.createElement('option');option.value=m;option.textContent=m;monthSelect.append(option);});
+  month=DATA.months.includes('Dezembro')?'Dezembro':DATA.months[DATA.months.length-1];
+  monthSelect.value=month;
+  stats=getStats(month);
+  renderSurface();
+  $('connection').textContent='Fonte conectada · '+DATA.rows.length+' registros';
+  $('loading').style.display='none';
+}
+function init3D(){
+  scene=new THREE.Scene();scene.background=new THREE.Color('#080a10');
+  camera=new THREE.PerspectiveCamera(37,canvas.clientWidth/canvas.clientHeight,.1,100);
+  camera.position.set(0,3.4,23);
+  renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+  renderer.setSize(canvas.clientWidth,canvas.clientHeight,false);
+  renderer.outputColorSpace=THREE.SRGBColorSpace;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure=1.15;
+  scene.add(new THREE.AmbientLight(0x9eabc4,1.6));
+  const key=new THREE.DirectionalLight(0xffffff,2.7);key.position.set(-5,8,12);scene.add(key);
+  const red=new THREE.PointLight(0xe50927,85,28);red.position.set(-9,1,5);scene.add(red);
+  const blue=new THREE.PointLight(0x247dff,65,24);blue.position.set(9,3,4);scene.add(blue);
+  const grid=new THREE.GridHelper(42,42,0x3a2530,0x1b202b);grid.position.y=-6;scene.add(grid);
+  const floor=new THREE.Mesh(new THREE.PlaneGeometry(70,70),new THREE.MeshStandardMaterial({color:0x080a0e,metalness:.45,roughness:.7,transparent:true,opacity:.42}));
+  floor.rotation.x=-Math.PI/2;floor.position.y=-6.05;scene.add(floor);
+  const shell=new THREE.Mesh(new THREE.BoxGeometry(16.35,10.35,.42),new THREE.MeshStandardMaterial({color:0x161923,metalness:.82,roughness:.28}));
+  scene.add(shell);
+  const edges=new THREE.LineSegments(new THREE.EdgesGeometry(shell.geometry),new THREE.LineBasicMaterial({color:0xb52a40,transparent:true,opacity:.92}));
+  edges.position.copy(shell.position);scene.add(edges);
+  const texture=new THREE.CanvasTexture(surface);texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=renderer.capabilities.getMaxAnisotropy();
+  const screen=new THREE.Mesh(new THREE.PlaneGeometry(16.08,10.08),new THREE.MeshBasicMaterial({map:texture}));
+  screen.position.z=.221;scene.add(screen);board=screen;
+  const trim=new THREE.Mesh(new THREE.BoxGeometry(16.5,.09,.55),new THREE.MeshStandardMaterial({color:0x6b1729,emissive:0x3a0711,emissiveIntensity:1.2,metalness:.7,roughness:.28}));
+  trim.position.set(0,-5.22,.02);scene.add(trim);
+  const controlsTarget=new THREE.Vector3(0,0,0);
+  controls=new OrbitControls(camera,renderer.domElement);controls.target.copy(controlsTarget);controls.enableDamping=true;controls.dampingFactor=.06;controls.minDistance=13;controls.maxDistance=34;controls.maxPolarAngle=Math.PI*.48;controls.minPolarAngle=.55;controls.rotateSpeed=.55;controls.zoomSpeed=.75;controls.panSpeed=.62;
+  const animate=()=>{requestAnimationFrame(animate);controls.update();renderer.render(scene,camera);};
+  animate();
+}
+function resize(){
+  if(!renderer||!camera)return;
+  const w=canvas.clientWidth,h=canvas.clientHeight;
+  camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false);
+}
+document.querySelectorAll('[data-view]').forEach(button=>button.addEventListener('click',()=>{
+  document.querySelectorAll('[data-view]').forEach(b=>b.classList.remove('active'));
+  button.classList.add('active');view=button.dataset.view;renderSurface();
+}));
+$('month').addEventListener('change',()=>{
+  month=$('month').value;stats=getStats(month);renderSurface();
+});
+$('reset').addEventListener('click',()=>{
+  camera.position.set(0,3.4,23);controls.target.set(0,0,0);controls.update();
+});
+let rotating=false;
+$('rotate').addEventListener('click',()=>{
+  rotating=!rotating;controls.autoRotate=rotating;controls.autoRotateSpeed=.65;
+  $('rotate').textContent='Giro automático: '+(rotating?'ligado':'desligado');
+  $('rotate').classList.toggle('active',rotating);
+});
+try{init3D();window.addEventListener('resize',resize);await loadData();}
+catch(error){$('loading').textContent='Falha ao iniciar o protótipo: '+error.message;$('connection').textContent='Falha ao carregar';$('connection').style.color='#ff7183';}
+</script>
+</body>
+</html>

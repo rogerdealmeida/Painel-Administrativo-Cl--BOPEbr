@@ -701,7 +701,7 @@ function renderRaids(s){
 function renderWars(s){
  const battles=SCORE_KEYS.slice(0,8).map(key=>{
   const active=weightOf(s.month,key)>0,players=s.rows.filter(r=>participate(r,key)).length;
-  return {key,war:key.match(/^Guerra (\\d+)/)?.[1]||'',day:key.split(' - ')[1]||'',active,players,total:s.players,rate:active&&s.players?players/s.players*100:0};
+  return {key,war:key.slice(7).split(' - ')[0]||'',day:key.split(' - ')[1]||'',active,players,total:s.players,rate:active&&s.players?players/s.players*100:0};
  }).filter(x=>x.active);
  const warCount=new Set(battles.map(x=>x.war)).size,opportunities=battles.length*s.players;
  const participations=battles.reduce((n,x)=>n+x.players,0),rate=opportunities?participations/opportunities*100:null;

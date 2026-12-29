@@ -63,7 +63,7 @@ def main() -> None:
         raise SystemExit(f"Arquivo não encontrado: {DATA_JS}")
 
     # data_only=True usa os resultados armazenados das fórmulas do Excel.
-    wb = load_workbook(WORKBOOK, data_only=True, read_only=True)
+    wb = load_workbook(WORKBOOK, data_only=True, read_only=False)
     months: list[str] = []
     rows: list[dict[str, Any]] = []
     weights: dict[str, dict[str, Any]] = {}

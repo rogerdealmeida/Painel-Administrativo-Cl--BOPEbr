@@ -1407,6 +1407,65 @@ function closeMobileMenu() {
   document.body.classList.remove('menu-open');
 }
 
+function setupScrollReveal() {
+  const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  const selector = '.panel, .group-card, .hero-kpi, .kpi-card';
+
+  const reveal = element => {
+    if (!(element instanceof Element) || !element.matches(selector) || element.dataset.revealReady) return;
+    element.dataset.revealReady = 'true';
+    if (reduceMotion || !('IntersectionObserver' in window)) {
+      element.classList.add('reveal-on-scroll', 'is-visible');
+      return;
+    }
+    element.classList.add('reveal-on-scroll');
+    revealObserver.observe(element);
+  };
+
+  const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const element = entry.target;
+      element.classList.add('is-visible');
+
+      element.querySelectorAll('.chart .chart-bar-rect').forEach(bar => {
+        bar.classList.add('chart-bar-revealed');
+      });
+      element.querySelectorAll('.chart .trend-path, .chart .line-path-generic').forEach(path => {
+        try {
+          const length = path.getTotalLength();
+          path.style.strokeDasharray = String(length);
+          path.style.strokeDashoffset = String(length);
+          requestAnimationFrame(() => {
+            path.classList.add('chart-line-revealed');
+            path.style.strokeDashoffset = '0';
+          });
+        } catch (_) {
+          path.classList.add('chart-line-revealed');
+        }
+      });
+      element.querySelectorAll('.donut-svg-wrap svg').forEach(svg => {
+        svg.classList.add('chart-svg-revealed');
+      });
+
+      revealObserver.unobserve(element);
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
+
+  const scan = node => {
+    if (!(node instanceof Element)) return;
+    reveal(node);
+    node.querySelectorAll(selector).forEach(reveal);
+  };
+
+  document.querySelectorAll(selector).forEach(reveal);
+  const contentObserver = new MutationObserver(records => {
+    records.forEach(record => record.addedNodes.forEach(scan));
+  });
+  const main = document.querySelector('.main');
+  if (main) contentObserver.observe(main, { childList: true, subtree: true });
+}
+
 async function init() {
   if (!EMBEDDED_DATA_B64) throw new Error('Os dados incorporados não foram encontrados.');
   if (!('DecompressionStream' in window)) throw new Error('Este navegador não oferece suporte à descompactação dos dados.');
@@ -1489,6 +1548,8 @@ $('nav-backdrop').addEventListener('click', closeMobileMenu);
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMobileMenu(); });
 window.addEventListener('popstate', () => goTab(location.hash.slice(1) || 'overview', false));
 window.addEventListener('hashchange', () => goTab(location.hash.slice(1) || 'overview', false));
+
+setupScrollReveal();
 
 init().catch(err => {
   console.error('Falha ao carregar o dashboard:', err);

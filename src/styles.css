@@ -2050,3 +2050,92 @@ tbody tr:last-child td {
     scroll-behavior: auto !important;
   }
 }
+
+
+/* ==================== MOBILE ORIENTATION HINT ==================== */
+.orientation-hint {
+  display: none;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 13px;
+  padding: 12px 14px;
+  border: 1px solid rgba(245, 158, 11, 0.38);
+  border-radius: 11px;
+  background: linear-gradient(110deg, rgba(120, 53, 15, 0.28), rgba(15, 23, 42, 0.88));
+  color: #fde68a;
+}
+.orientation-hint svg {
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.orientation-hint span { display: flex; flex-direction: column; gap: 2px; }
+.orientation-hint strong { font-size: 12px; font-weight: 800; }
+.orientation-hint small { color: #cbd5e1; font-size: 11px; line-height: 1.4; }
+
+@media screen and (max-width: 780px) and (orientation: portrait) {
+  .orientation-hint { display: flex; }
+}
+
+/* ==================== SCROLL-TRIGGERED CHART REVEALS ==================== */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+  transition: opacity 520ms ease, transform 620ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  will-change: auto;
+}
+.reveal-on-scroll:not(.is-visible) .fill,
+.reveal-on-scroll:not(.is-visible) .raid-stage-fill {
+  width: 0 !important;
+}
+.chart .chart-bar-rect {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+.chart .chart-bar-rect.chart-bar-revealed {
+  animation: chartBarRise 760ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.chart .trend-path,
+.chart .line-path-generic {
+  transition: stroke-dashoffset 1050ms cubic-bezier(0.16, 1, 0.3, 1), opacity 450ms ease;
+  opacity: 0.35;
+}
+.chart .trend-path.chart-line-revealed,
+.chart .line-path-generic.chart-line-revealed {
+  opacity: 1;
+}
+.donut-svg-wrap svg {
+  opacity: 0.72;
+  transition: opacity 700ms ease, filter 700ms ease;
+}
+.donut-svg-wrap svg.chart-svg-revealed {
+  opacity: 1;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.5));
+}
+@keyframes chartBarRise {
+  from { transform: scaleY(0.06); opacity: 0.45; }
+  to { transform: scaleY(1); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal-on-scroll {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    will-change: auto;
+  }
+  .chart .chart-bar-rect.chart-bar-revealed { animation: none; }
+  .chart .trend-path, .chart .line-path-generic, .donut-svg-wrap svg {
+    transition: none;
+    opacity: 1;
+  }
+}

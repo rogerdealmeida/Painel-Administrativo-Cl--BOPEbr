@@ -954,6 +954,17 @@ function renderRanking(s) {
     </tr>`;
   }).join('');
 
+  const penalized = s.penalties
+    .filter(r => !q || String(r.Nick || '').toLowerCase().includes(q) || String(r.Nome || '').toLowerCase().includes(q))
+    .sort((a, b) => Number(b['Punição'] || 0) - Number(a['Punição'] || 0) || String(a.Nick || '').localeCompare(String(b.Nick || ''), 'pt-BR'));
+  const penaltyRows = penalized.map(r => `<tr>
+    <td>${playerJump(r.Nick)}</td>
+    <td>${esc(r.Nome || '—')}</td>
+    <td class="num"><strong>${fmt(Number(r['Punição'] || 0))}</strong></td>
+    <td class="num">${fmt(scoreOf(r))}</td>
+    <td class="center"><span class="adh-bar-val ${adherenceBadgeClass(adherenceOf(r))}">${pct(adherenceOf(r))}</span></td>
+  </tr>`).join('');
+
   $('view-ranking').innerHTML = `
     ${panelBox(
       `Classificação Geral · ${esc(s.month)}`,
@@ -963,6 +974,16 @@ function renderRanking(s) {
         : '<div class="empty">Nenhum jogador encontrado para esta busca.</div>'),
       { gold: true, icon: `<span style="color:#fbbf24">${ICONS.trophy}</span>` }
     )}
+    <div style="margin-top:13px">
+      ${panelBox(
+        `Jogadores Penalizados · ${esc(s.month)}`,
+        'Relação dos jogadores com punição registrada no mês selecionado',
+        penaltyRows
+          ? tableHtml(['Jogador', 'Nome', { label: 'Punição', cls: 'num' }, { label: 'Pontos', cls: 'num' }, { label: 'Aderência', cls: 'center' }], penaltyRows)
+          : '<div class="empty">Nenhum jogador penalizado neste mês.</div>',
+        { icon: `<span style="color:#f87171">${ICONS.alert}</span>` }
+      )}
+    </div>
   `;
 }
 

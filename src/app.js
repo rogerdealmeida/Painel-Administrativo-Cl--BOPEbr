@@ -1198,13 +1198,21 @@ function renderClanGames(s) {
 
 function renderLeague(s) {
   const cutoff = 60;
-  const rated = s.rows.map(row => ({ row, rate: leagueAdherenceOf(row) }));
+  const rated = s.rows.map(row => ({
+    row,
+    rate: leagueAdherenceOf(row),
+    penalty: Number(row['Punição'] || 0)
+  }));
   const q = tableSearch.trim().toLowerCase();
   const match = x => !q || String(x.row.Nick || '').toLowerCase().includes(q) || String(x.row.Nome || '').toLowerCase().includes(q);
 
-  const eligible = rated.filter(x => x.rate !== null && x.rate >= cutoff).sort((a, b) => b.rate - a.rate || String(a.row.Nick || '').localeCompare(String(b.row.Nick || ''), 'pt-BR'));
-  const outside = rated.filter(x => x.rate !== null && x.rate < cutoff).sort((a, b) => a.rate - b.rate || String(a.row.Nick || '').localeCompare(String(b.row.Nick || ''), 'pt-BR'));
-  const noCalc = rated.filter(x => x.rate === null);
+  // Penalidade registrada impede a participação na Liga, independentemente da aderência.
+  const penalized = rated.filter(x => x.penalty > 0)
+    .sort((a, b) => b.penalty - a.penalty || String(a.row.Nick || '').localeCompare(String(b.row.Nick || ''), 'pt-BR'));
+  const unpenalized = rated.filter(x => x.penalty <= 0);
+  const eligible = unpenalized.filter(x => x.rate !== null && x.rate >= cutoff).sort((a, b) => b.rate - a.rate || String(a.row.Nick || '').localeCompare(String(b.row.Nick || ''), 'pt-BR'));
+  const outside = unpenalized.filter(x => x.rate !== null && x.rate < cutoff).sort((a, b) => a.rate - b.rate || String(a.row.Nick || '').localeCompare(String(b.row.Nick || ''), 'pt-BR'));
+  const noCalc = unpenalized.filter(x => x.rate === null);
 
   const makeRows = list => list.filter(match).map((x, i) => `<tr>
     <td class="num"><strong>${i + 1}º</strong></td>
@@ -1214,17 +1222,34 @@ function renderLeague(s) {
     <td class="num">${fmt(scoreOf(x.row))}</td>
   </tr>`).join('');
 
+  const penaltyRows = penalized.filter(match).map(x => `<tr>
+    <td>${playerJump(x.row.Nick)}</td>
+    <td>${esc(x.row.Nome || '—')}</td>
+    <td class="num"><strong>${fmt(x.penalty)}</strong></td>
+    <td class="center"><span class="adh-bar-val ${adherenceBadgeClass(x.rate)}">${pct(x.rate)}</span></td>
+  </tr>`).join('');
+
   $('view-league').innerHTML = `
     <div class="kpis">
       ${secondaryKpi('Elegíveis (≥60%)', fmtInt(eligible.length), `${pctShort(rated.length ? (eligible.length / rated.length) * 100 : 0)} dos registros`, 'royalChampion', 'rgba(34,197,94,0.6)')}
       ${secondaryKpi('Fora (<60%)', fmtInt(outside.length), `${outside.filter(x => x.rate === 0).length} com 0%`, 'pekka', 'rgba(239,68,68,0.6)')}
-      ${secondaryKpi('Sem Cálculo', fmtInt(noCalc.length), 'Sem aderência válida', 'archer', 'rgba(245,158,11,0.58)')}
-      ${secondaryKpi('Critério', `${cutoff}%`, '60% exato é elegível', 'grandWarden', 'rgba(245,158,11,0.62)')}
+      ${secondaryKpi('Penalizados', fmtInt(penalized.length), 'Inelegíveis para a Liga', 'archer', 'rgba(239,68,68,0.7)')}
+      ${secondaryKpi('Sem Cálculo', fmtInt(noCalc.length), 'Sem aderência válida', 'grandWarden', 'rgba(245,158,11,0.58)')}
     </div>
     ${searchBarHtml()}
     <div class="section-grid">
-      ${panelBox(`Elegíveis (${eligible.length})`, `Aderência igual ou superior a ${cutoff}%`, makeRows(eligible) ? tableHtml([{ label: 'Pos.', cls: 'num' }, 'Jogador', 'Nome', { label: 'Aderência', cls: 'center' }, { label: 'Pontos', cls: 'num' }], makeRows(eligible)) : '<div class="empty">Nenhum jogador elegível.</div>', { gold: true })}
-      ${panelBox(`Fora da elegibilidade (${outside.length})`, `Aderência inferior a ${cutoff}%`, makeRows(outside) ? tableHtml([{ label: 'Pos.', cls: 'num' }, 'Jogador', 'Nome', { label: 'Aderência', cls: 'center' }, { label: 'Pontos', cls: 'num' }], makeRows(outside)) : '<div class="empty">Nenhum jogador abaixo de 60%.</div>')}
+      ${panelBox(`Elegíveis (${eligible.length})`, `Aderência igual ou superior a ${cutoff}% e sem penalidade`, makeRows(eligible) ? tableHtml([{ label: 'Pos.', cls: 'num' }, 'Jogador', 'Nome', { label: 'Aderência', cls: 'center' }, { label: 'Pontos', cls: 'num' }], makeRows(eligible)) : '<div class="empty">Nenhum jogador elegível.</div>', { gold: true })}
+      ${panelBox(`Fora da elegibilidade (${outside.length})`, `Aderência inferior a ${cutoff}% e sem penalidade`, makeRows(outside) ? tableHtml([{ label: 'Pos.', cls: 'num' }, 'Jogador', 'Nome', { label: 'Aderência', cls: 'center' }, { label: 'Pontos', cls: 'num' }], makeRows(outside)) : '<div class="empty">Nenhum jogador abaixo de 60%.</div>')}
+    </div>
+    <div style="margin-top:13px">
+      ${panelBox(
+        `Inelegíveis por penalidade (${penalized.length})`,
+        'Jogadores com penalidade registrada não podem participar da Liga de Clãs, mesmo que tenham 60% ou mais de aderência.',
+        penaltyRows
+          ? tableHtml(['Jogador', 'Nome', { label: 'Penalidade', cls: 'num' }, { label: 'Aderência', cls: 'center' }], penaltyRows)
+          : '<div class="empty">Nenhum jogador penalizado neste mês.</div>',
+        { icon: `<span style="color:#f87171">${ICONS.alert}</span>` }
+      )}
     </div>
   `;
 }
